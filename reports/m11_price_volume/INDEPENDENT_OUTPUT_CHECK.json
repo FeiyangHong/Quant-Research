@@ -1,0 +1,112 @@
+{
+  "status": "PASS_FROZEN_OUTPUT_CONSISTENCY_ONLY",
+  "reviewer": "non-author AI; not human acceptance",
+  "code_commit_from_provenance": "7196f9f6b81995f459aac1ba84a163be07ffb7db",
+  "production_code_hashes": {
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "scripts/m11_run.py": "59644d14c0db2a42b80dc73a7c8b481cebd51f74f156478c3daa606356c1e1a2",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832"
+  },
+  "config_sha256": "11791faa8a950ad0161cc5f5b200a7d84d22336750e6d8153a40370ea056d5f6",
+  "data_version_sha256": "04821a3c9db4b4754c536063888478034ec93eba80c28dbfcda53bc1e93e3b66",
+  "artifact_hashes_verified": {
+    "COHORT_SELECTION.json": "2a3b167aa8554e32622d64e342d141413b1d6ad67f53d5bf05b4ea28a9da409b",
+    "COVERAGE.csv": "a27385309e382f0f7346a0efc96c2a837bfbf20c8e11786231f0947a3f1cf4cb",
+    "DATA_AUDIT.json": "80f5565dc768a637319293b4a9c0a2e60f37bf962c76e4deb3dfa98d220deb56",
+    "MONTHLY_IC.csv": "b49bdbabef94fdca688a97f159678a3333f6973534848fd45af7404d81c41aae",
+    "OBSERVATIONS.csv": "648e364760448955ea0406ff21bbfd29e7480425286b382e29f9c8d77fa3181b",
+    "PROVENANCE.json": "79e0f0e0f61c4fd7760324bfb0bdc55581fcdd6d78447bf6b8b33fbd1acae730",
+    "SUMMARY.json": "cfc6f147631b989ca1d4517d84c8d8fee6fb76ae47b7214dfca913d312fcecb0"
+  },
+  "observation_rows": 2160,
+  "months": 108,
+  "fixed_instruments": 20,
+  "clock_rows_checked": 2160,
+  "monthly_spearman": {
+    "implementation": "scipy.stats.spearmanr",
+    "scipy_version": "1.13.1",
+    "csv_float_precision": "round_trip",
+    "absolute_tolerance": 1e-12,
+    "months_checked": 108,
+    "maximum_absolute_difference": 1.1102230246251565e-16
+  },
+  "periods": {
+    "development": {
+      "calendar_months": 72,
+      "valid_months": 71,
+      "independent_mean_rank_ic": 0.006897976367736105,
+      "reported_mean_rank_ic": 0.006897976367736104,
+      "minimum_pairs_valid_month": 9,
+      "maximum_pairs_valid_month": 16,
+      "existing_ci_read_not_recomputed": [
+        -0.0517229194445433,
+        0.06618784071029343
+      ],
+      "reported_conclusion": "INCONCLUSIVE"
+    },
+    "validation": {
+      "calendar_months": 36,
+      "valid_months": 35,
+      "independent_mean_rank_ic": -0.06926644783787643,
+      "reported_mean_rank_ic": -0.06926644783787642,
+      "minimum_pairs_valid_month": 12,
+      "maximum_pairs_valid_month": 15,
+      "existing_ci_read_not_recomputed": [
+        -0.17657857767232768,
+        0.036503871128871115
+      ],
+      "reported_conclusion": "INCONCLUSIVE"
+    }
+  },
+  "source_unknown_codes": [
+    "sz.000786",
+    "sz.000923",
+    "sz.002513",
+    "sz.300383"
+  ],
+  "source_unknown_rows": 432,
+  "boundary_statuses": {
+    "2021-12": {
+      "PURGED_CROSS_PERIOD": 16,
+      "UNKNOWN_SOURCE_QUERY": 4
+    },
+    "2024-12": {
+      "CENSORED_HOLDOUT": 16,
+      "UNKNOWN_SOURCE_QUERY": 4
+    }
+  },
+  "exit_censoring": {
+    "code": "sh.600393",
+    "retained_months": 108,
+    "last_quote_as_reported": "2023-07-18",
+    "anchors_after_last_quote": 18,
+    "post_last_quote_labels_all_null": true,
+    "official_delisting_date_or_recovery_independently_verified": false
+  },
+  "reported_source_status_counts": {
+    "SUCCESS": 55,
+    "FAILED": 7
+  },
+  "reported_source_usage": {
+    "connect": 5,
+    "saved_response_bytes": 13027611,
+    "send_msg": 111,
+    "source_attempts": 116
+  },
+  "source_audit_not_raw_refetch": true,
+  "new_provider_calls": 0,
+  "new_sdk_authentication": 0,
+  "raw_source_files_read": 0,
+  "bootstrap_recomputed": false,
+  "additional_significance_tests": 0,
+  "strategy_accounts_run": 0,
+  "limitations": [
+    "Checks published derived records against each other and frozen code/configuration; no independent raw vendor refetch.",
+    "Missing-source and exit outcomes are unknown, not zero; IC is conditional on observable pairs.",
+    "This is price-signal evidence, not transaction-cost-adjusted return or full-cohort confirmation."
+  ],
+  "review_started_at_utc": "2026-12-01T14:56:08Z",
+  "review_checked_at_utc": "2026-12-01T15:00:13.467284+00:00",
+  "verifier_sha256": "40933728fcad7d67a593d8ebb028e046c5e964686fde2c839ec4c8f1bd2ef7e0",
+  "reproduction_command": "python review_code/m11/verify_frozen_outputs.py --results reports/m11_price_volume"
+}

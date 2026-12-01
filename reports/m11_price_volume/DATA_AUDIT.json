@@ -1,0 +1,1105 @@
+{
+  "status": "PARTIAL_SOURCE",
+  "blockers": [],
+  "data_gaps": [
+    {
+      "code": "sz.002513",
+      "field": "raw",
+      "reason": "FAILED"
+    },
+    {
+      "code": "sz.000923",
+      "field": "raw",
+      "reason": "FAILED"
+    },
+    {
+      "code": "sz.000923",
+      "field": "adjusted",
+      "reason": "FAILED"
+    },
+    {
+      "code": "sz.000923",
+      "field": "factors",
+      "reason": "FAILED"
+    },
+    {
+      "code": "sz.300383",
+      "field": "raw",
+      "reason": "FAILED"
+    },
+    {
+      "code": "sz.300383",
+      "field": "adjusted",
+      "reason": "FAILED"
+    },
+    {
+      "code": "sz.000786",
+      "field": "adjusted",
+      "reason": "FAILED"
+    }
+  ],
+  "prefix_checks": [
+    {
+      "code": "sh.600981",
+      "status": "PASS",
+      "rows": 1705,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "code": "sz.002313",
+      "status": "PASS",
+      "rows": 1705,
+      "maximum_absolute_difference": 0.0
+    }
+  ],
+  "coverage": [
+    {
+      "code": "sh.600981",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 10,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 22,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.002313",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 3,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 133,
+      "st_rows": 365,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.002513",
+      "raw_rows": 0,
+      "adjusted_rows": 2431,
+      "factor_rows": 1,
+      "first_quote": null,
+      "last_quote": null,
+      "suspended_rows": null,
+      "st_rows": null,
+      "absent_calendar_rows": null
+    },
+    {
+      "code": "sz.000923",
+      "raw_rows": 0,
+      "adjusted_rows": 0,
+      "factor_rows": null,
+      "first_quote": null,
+      "last_quote": null,
+      "suspended_rows": null,
+      "st_rows": null,
+      "absent_calendar_rows": null
+    },
+    {
+      "code": "sz.300383",
+      "raw_rows": 0,
+      "adjusted_rows": 0,
+      "factor_rows": 10,
+      "first_quote": null,
+      "last_quote": null,
+      "suspended_rows": null,
+      "st_rows": null,
+      "absent_calendar_rows": null
+    },
+    {
+      "code": "sz.002414",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 10,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 85,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.000786",
+      "raw_rows": 2431,
+      "adjusted_rows": 0,
+      "factor_rows": 10,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 139,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.000065",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 13,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 109,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.002649",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 10,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 55,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sh.600584",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 8,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 169,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.002760",
+      "raw_rows": 2325,
+      "adjusted_rows": 2325,
+      "factor_rows": 6,
+      "first_quote": "2015-06-11",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 23,
+      "st_rows": 0,
+      "absent_calendar_rows": 106
+    },
+    {
+      "code": "sh.600161",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 8,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 121,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.002630",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 4,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 228,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.300394",
+      "raw_rows": 2400,
+      "adjusted_rows": 2400,
+      "factor_rows": 12,
+      "first_quote": "2015-02-17",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 12,
+      "st_rows": 0,
+      "absent_calendar_rows": 31
+    },
+    {
+      "code": "sh.600386",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 10,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 2,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sz.000737",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 2,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 61,
+      "st_rows": 768,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sh.600533",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 9,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 100,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sh.600315",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 11,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 56,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    },
+    {
+      "code": "sh.600393",
+      "raw_rows": 2077,
+      "adjusted_rows": 2077,
+      "factor_rows": 4,
+      "first_quote": "2015-01-05",
+      "last_quote": "2023-07-18",
+      "suspended_rows": 172,
+      "st_rows": 320,
+      "absent_calendar_rows": 354
+    },
+    {
+      "code": "sh.600988",
+      "raw_rows": 2431,
+      "adjusted_rows": 2431,
+      "factor_rows": 2,
+      "first_quote": "2015-01-05",
+      "last_quote": "2024-12-31",
+      "suspended_rows": 101,
+      "st_rows": 0,
+      "absent_calendar_rows": 0
+    }
+  ],
+  "source_manifest": [
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600981",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "18713c0ca5a23bdb89a0a95c7fc9218db82ba39ef0935033f380abaee5902143",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600981",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "95df440dcd0bab88e51e01c3b0e43e0eb25224c2ca01add7799eaff2e6167f1d",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600981",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "4caaeaf998466f9ad36aaa2d0379a8dcf6880278061d0c3944ecf923511fe60c",
+      "row_count": 10
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.002313",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "a52c0c2f68a3acd969749f95ab8281ee3ecbcd52e087bd5d590123541fd91662",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002313",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "83943f4d0123af1c39b3eeede0721d499210fb1fdeebae355bcfa4c70ba9106c",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.002313",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "b4040464f81cdbd4f651f83cbe8dcc14d3165c51466c3f72415210f21c6b6193",
+      "row_count": 3
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.002513",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "44f3538e0c84d5b83c5b259f7cff95a3dd55130ad7024a4fb0a2e27925474d17",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002513",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "947f7bed22510af8fad66a12fea10cda9b78ed62f511ccf29dc46786cbf97055",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.002513",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "1104f46a67cdfd46c48d5bbe3cdd886e64d0bb83ede7e592d886945f9253c9b5",
+      "row_count": 1
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.000923",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "9da53f537eced417bfc2af41ed11a6fb8d4f04bc7bba0e1b007d8a32fa5dbfbb",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.000923",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "96fc8c6ee0678d12772f1ac6f9215cd5ce5a893d300732adc117a051aa94b055",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "code": "sz.000923",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "193a3f7fd9ee8f9934ee755668b899ff2c535545692ddf56f72a2de80260338c",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.300383",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "e993714efd31b7ec851286095dc73228b1c01e58d816266451c1ef04adda1cf7",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.300383",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "83d97c2d26341a4ffd3e59b49fc2eff7c4b524036fab34ace4531842d7e8a3dd",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "code": "sz.300383",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "469e7d032efcbb86b7505feacd2bcae7f308375735f6aa8e218faf01b36d4b75",
+      "row_count": 10
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.002414",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "be7f6764a459a1ae193c184b60866947acd222d0e3e0c8ed86002bdf21dac849",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002414",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "d57f4b56bcb40253c2accbbbdf14d400e84710ad9c7482234d2c1459d97ab43e",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.002414",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "8a56cd086474909e2cda93b1cccb69c8a5d5c14799867e65323d1863b50b8da5",
+      "row_count": 10
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.000786",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "7313d2306a84f93a7478787a6b01364cc6a466fd2a79dd25dc8e151d29524c61",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.000786",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "FAILED",
+      "sha256": "e2f6bba4548aa57cf7d5ee6e6b37c04061f571a3f0375cbb0617c4c3fd54133a",
+      "row_count": 0
+    },
+    {
+      "query": {
+        "code": "sz.000786",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "599d23d29b77a0dd9c27117e13cf62020311807b2939ce95996b5af6d2bd4bff",
+      "row_count": 10
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.000065",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "2b9e86fa02c97364af90906a15d4c6ce6a2ea24f297e0dd475fbc82146e7631c",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.000065",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "d5bda4230dbe223af17e31da2dea08b3c80b8ae158e9f167f788ce0601f9fbac",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.000065",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "4617f942e3d4a01dba88b588a05af82efe155dbfcbdc6608d7234501798c83e5",
+      "row_count": 13
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.002649",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "bbe228927f63c2af024f3b0114a91bac50033c3aa417cf8cf1d8de3aa9ea96d9",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002649",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "7e9df2b6ed8ccc2c21b0cf953fcbaf4970508edf64b69719e7bd4514e6db7bd3",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.002649",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "94adb595a6ed8a147b0ad68528c668bf5c557e1851158b33441088140822cd0d",
+      "row_count": 10
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600584",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "386487b77782a7e058ccfa1fbd4219d1c0b4a954c87a56e416622c8ac93deaa4",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600584",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "a903c1d7164e34361b167f7180353d201422123a07b1a404703ee7a422f979fa",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600584",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "7e3007bc02a51a7fc85eb6194202f81d4847d69271c900020dda63626fc8d2c1",
+      "row_count": 8
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.002760",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "82ed68d78537f5c74724cf221e92983c8a1dbedb4488dc68fe5becf64cd740e4",
+      "row_count": 2325
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002760",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "830aeac0a78039f2f66029f796a5c0ea7e522e79c3d4269d9582dafa79ecbca8",
+      "row_count": 2325
+    },
+    {
+      "query": {
+        "code": "sz.002760",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "0a87f669ecc18bf95ac7afa05f61a555e54b1d6b75645f82b642fbcc8f4d4341",
+      "row_count": 6
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600161",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "eeeb3405aaa1d4e4d201c48581e6aa16247d082ac1063c223c20591043ced0c7",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600161",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "d3fed4a6ca5a09f23e5763cc12ff3a7663b508d889f9559f5fce70a904a8b97a",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600161",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "e38af357580165b65b71fc1bf52df8278401d5000815560a3075437802659d7f",
+      "row_count": 8
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.002630",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "db3775d0561171cef840be039f261b7f8d8bf34f959363ddd982a8a7f3807621",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002630",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "fd034166dd67399bafbe265e0fc10df30ffeeea5c92d326a376f32ac115f483b",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.002630",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "62377e24f4dd50fdbf782257e2188a24c2ea2f5ca54449840dbaa1b6a97814d9",
+      "row_count": 4
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.300394",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "39dc30207123b14d79eb41579c9265a9b5ef72b0135f1d0252e39551010ccb96",
+      "row_count": 2400
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.300394",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "23583e3b9ff5ba42e9e2ef7d28379304d25e302585259e193ad1a5789c277ec3",
+      "row_count": 2400
+    },
+    {
+      "query": {
+        "code": "sz.300394",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "3085d30ce171554c6f3d11ef5fdcc47fd1238bd9ee37566f27a5c725cbd371c4",
+      "row_count": 12
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600386",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "a4e3fc480bf5a2ce8fb4bc158d4176f1febcc8f0d14234ff2f1d47ab28a6a276",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600386",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "87acc2e54fdf52a0359f465ccd8d45903034c3cab04bb685a25e2869d5e25765",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600386",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "bcb0f208bfa5d586e9080d9b019b94509dba92015e07ff7fec778294022621ae",
+      "row_count": 10
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sz.000737",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "fcd65becd558b7f3b654775427dce554aeadd90a101543d00ed61a548c871569",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.000737",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "241ba9a539ff9ee2aa47b5d989e35f08ffdb855491bca5284386ee9756cd357c",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sz.000737",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "c3e358c20e8198af2fc8a3eeba6069abc9a9513728110fd5272962e9eef33882",
+      "row_count": 2
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600533",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "5ce6e250dc406b8c05f7b46c1617b9c81f3877ca2a5c2b51d4549a3c645476dd",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600533",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "77ba86e9130d8e1fe0c861a79f65e2cee32c3ff7c1879e6ed03a273cef649618",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600533",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "73866c13e5ca0a7a585627fdb0c830119df84be24c43674d23f6a14d65305a88",
+      "row_count": 9
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600315",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "de54fe0ca4dd9fed8b3a2797e7eb2f2fe8e99710955061fcd13b27eb8b6739a8",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600315",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "48e2744b1d4eed5eba867723bea6545f4134882e64da979e2e69ad55b3224643",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600315",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "b8abf89ef396b621e202a18808d5d0a3abb2df955553a6fe3eb7e956062dc310",
+      "row_count": 11
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600393",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "0397703980d2d3810c5367b7e5178d957b8165246568690d2943fc980630d3ec",
+      "row_count": 2077
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600393",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "c4fe31d699de7caa29f0fe36fa2d538509307050104c979622ed88775da8494d",
+      "row_count": 2077
+    },
+    {
+      "query": {
+        "code": "sh.600393",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "1652351fce53f065127c7ecdc8c3a2a8d8de5fb6cba36ad43df9ddaeb753252d",
+      "row_count": 4
+    },
+    {
+      "query": {
+        "adjustflag": "3",
+        "code": "sh.600988",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "raw",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "b9fdea3b5104217c0b34330680f36fa27d0ab989bf25f86a1fab97482bc2ee9a",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600988",
+        "end": "2024-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "adjusted",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "64467487991d4937eee0bef3436a9c8b13b4b96cb1aa6c70c013f6105c70067d",
+      "row_count": 2431
+    },
+    {
+      "query": {
+        "code": "sh.600988",
+        "end": "2024-12-31",
+        "kind": "factors",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "e42458f047794565ce9ec94ed99e9f266758c2d3dfb38dd495f4584f064f0ed6",
+      "row_count": 2
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sh.600981",
+        "end": "2021-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "prefix",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "6005ec9d4851d32801bdd98c6f8e944bb0a2effbefce373f982d3bc069c13e57",
+      "row_count": 1705
+    },
+    {
+      "query": {
+        "adjustflag": "1",
+        "code": "sz.002313",
+        "end": "2021-12-31",
+        "fields": "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST",
+        "frequency": "d",
+        "kind": "prefix",
+        "start": "2015-01-01"
+      },
+      "status": "SUCCESS",
+      "sha256": "ff5ddda27322b7b956444c5cc4821e4984b8b36b9c50ea5dc79b53441202b054",
+      "row_count": 1705
+    }
+  ],
+  "source_receipt_sha256": "e4a9ec76409361ab2e11b44c9cba8f4edcf53b15ad4ad70d954212a464a9bd7a",
+  "source_used": {
+    "connect": 5,
+    "saved_response_bytes": 13027611,
+    "send_msg": 111,
+    "source_attempts": 116
+  },
+  "source_status": "INCOMPLETE",
+  "sdk_source_sha256": "eba9950987deb1f9ac8cdad88f5062b631bda51932bf9fc14304ffbbdcc1d067",
+  "availability": "CURRENT_VENDOR_RETRIEVAL_NOT_ORIGINAL_PIT",
+  "original_market_release_clock_verified": false,
+  "accounting_total_return_verified": false,
+  "raw_redistribution": false,
+  "limitations": [
+    "Forward outcomes unavailable after exit remain censored, never zero.",
+    "Adjusted factor records diagnose price convention; rights, taxes and liquidation are not audited accounts.",
+    "Historical vendor revisions and retroactive ST corrections are not independently exhausted."
+  ]
+}

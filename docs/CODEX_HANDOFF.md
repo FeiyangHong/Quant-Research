@@ -1,4 +1,14 @@
-# 当前恢复入口：替代接口部分实证，64请求子预算已用满
+# 当前交接：M11量价信号有限研究（2026-12-01）
+
+先读[M11结果](../reports/m11_price_volume/RESULTS.md)、[冻结计划](M11_PLAN.md)、[数据审计](../reports/m11_price_volume/DATA_AUDIT.json)、[核验](../reports/m11_price_volume/VERIFICATION.json)与[独立检查](../reports/m11_price_volume/INDEPENDENT_REVIEW.md)。当前路线由用户改为价格/量额/趋势/风险，不含财务、新闻、行业分类，不是R2/R3删门槛。
+
+真实价格信号分析运行1次；固定20×108格，16股取得成对日线、4股传输失败保留UNKNOWN。开发0.006898、验证-0.069266月度RankIC均值，各期区间跨零，PARTIAL_SOURCE / INCONCLUSIVE。不要把IC当收益；无真实股票账户、无净值/成本后Alpha。不要因验证为负改做反转、调窗或换池。
+
+已停止本段来源调用：116/128等价，13,027,611保存响应字节，55成功/7失败；旧失败和累计预算不重置。受限原件在原F:/QuantTrade/Quant-Research/data/raw_m11/，公开代码/派生结果在安全工作区F:/QuantTrade/Quant-Research-M9。源码本地7196f9与公开035680981b13fa0c4c8f23d2255a86c69b54d5c9完整树相同；Git传输失败后用GitHub对象接口安全快进发布，最终报告HEAD以远端codex/m11-price-volume为准。本地原提交链保留，不force、不合并main。继续前先核对远端增量，不覆盖本地档案。
+
+后续最小需求是同一4只失败股票/同一区间的稳定源与退出缺失说明，另登记有限修复范围；不自动开启剩余额度。原M10数据缺项、人验0、R2/R3真实Alpha0和ETF归档不变。2025以后留出、paper/live、采购保持关闭。
+
+# 先前恢复入口：替代接口部分实证，64请求子预算已用满
 
 2026-11-18后续复核：已离线检查SDK的24个相关接口，不能从get_shares或一份行业响应缺字段推断整个RQData能力不足。随后按预登记剩余额度查询原五身份的PIT股本字段，真实返回15行，total_shares/total_a_shares各10行非空；茅台2019q4股本锚点与按旧manifest补取的官方原件一致。原四困难财务案例、冲突和研究定义不改。
 

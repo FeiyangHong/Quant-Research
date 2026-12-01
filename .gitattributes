@@ -81,3 +81,6 @@ docs/M10_INDEPENDENT_REVIEW_AND_DATA_ACTIVATION_HANDOFF_2026-11-16.md -text whit
 reports/m10_activation/** -text whitespace=cr-at-eol
 scripts/m10_rqdata_access.py -text whitespace=cr-at-eol
 review_code/m10_activation/** -text whitespace=cr-at-eol
+docs/M11_PLAN.md -text whitespace=cr-at-eol
+reports/m11_price_volume/** -text whitespace=cr-at-eol
+review_code/m11/** -text whitespace=cr-at-eol
