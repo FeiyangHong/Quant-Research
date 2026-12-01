@@ -48,6 +48,8 @@ F10固定为`ln(P[D-21]/P[D-126])`。月末D计算，标签从D+2开盘到D+21�
 
 本地完整离线回归1028通过、10个缺原件集成检查跳过、1个既有警告；随后变更用M11定向检查与非作者独立检查覆盖，数量有重叠、不相加。首次真实分析有2个pandas未来版本警告，当前锁定环境结果不受其影响，未为消除警告重新计算结果。最新具体检查及CI跳过项以[独立审查](INDEPENDENT_REVIEW.md)和[VERIFICATION](VERIFICATION.json)为准。
 
+首次公开CI另发现M11说明影响了M10冻结策略文档的整文件哈希：2项保护失败，1033通过、12原件依赖跳过。已恢复STRATEGY_SPEC原字节，不改M10登记hash；相关51项本地核验通过，新CI打印各项跳过原因。生产信号/数据/配置和本页结果未改、未重跑。
+
 ## 复现与下一步
 
 - [每月IC](MONTHLY_IC.csv)、[全部观测](OBSERVATIONS.csv)、[摘要](SUMMARY.json)、[源/代码/规则哈希](PROVENANCE.json)、[产物哈希](ARTIFACT_HASHES.json)。真实股票账户运行数0，未生成净值、CAGR、Sharpe或成本后业绩。
