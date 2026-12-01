@@ -11,6 +11,8 @@
   "development": ["2016-01-01", "2021-12-31"],
   "validation": ["2022-01-01", "2024-12-31"],
   "calendar": "tests/fixtures/m5_verified_calendar_2015_2024.json",
+  "calendar_sha256": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+  "prior_global_used": {"source_attempts": 186, "saved_response_bytes": 44148293, "agent_hours_upper_bound_reserved": 8.851223},
   "universe_mode": "HISTORICAL_DAILY_UNION_WITH_MONTHLY_MEMBERSHIP",
   "price_basis": "EX_REFERENCE_CHAIN_PRICE_PROXY",
   "sample_dates": ["2015-01-05", "2016-01-04", "2017-01-26", "2018-11-16", "2020-07-31", "2022-04-08", "2023-07-18", "2024-12-31"],
