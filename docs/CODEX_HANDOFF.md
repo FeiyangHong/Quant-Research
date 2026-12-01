@@ -1,4 +1,12 @@
-# 当前交接：M12全市场量价路线，来源样本与时间门禁未通过
+# 当前交接：M12局部缺口续作，采集已实际启动
+
+恢复先读[M12_CONTINUATION_PLAN](M12_CONTINUATION_PLAN.md)、configs/m12_continuation.json及[独立预结果审查](../reports/m12_continuation/INDEPENDENT_REVIEW.md)。用户授权已改变“完整分区才可分析”的保守工程前提：允许局部UNKNOWN，继续获取数据后对具备条件的原F10研究；不改窗口/参数/时期、不删日期和股票、不补假值。旧M12配置与结果保留于reports/m12_market。
+
+安全检出F:/QuantTrade/Quant-Research-M9，同分支codex/m12-market-price-volume。新真实采集在F:/QuantTrade/Quant-Research/data/raw_m12/continuation_v1，开始2026-12-01T17:10:46 UTC；只读SOURCE_RECEIPT核对现状，不能另起重复下载/删除目录/清零预算。四SDK进程由唯一父账本计数，先名单后四段日线；登记墙钟14400秒、继承77调用及原总额度。运行中不计算IC；归档终态后用scripts/m12_continue_run.py做来源完整台账验证、局部依赖隔离和固定两期统计。新增源/研究产物须保存哈希，更新本段和状态，并安全推送验证真实CI。
+
+本轮局部缺口、预算并发、旧保护与运行入口相关140项测试已通过，无跳过。新版本analysis_id=M12_LOCAL_GAPS_V1，eligibility_version=F10_LOCAL_DEPENDENCIES_V1；只将描述趋势/风险完整性从主F10资格中分离，252观察行及量额/锚点状态仍要求。原2017-01-26不第四次重试；NOT_ATTEMPTED不当FAILED，更不当资格失败。采集早停造成的时段选择不是随机抽样，条件IC不当账户收益。最终留出、账户交易、采购和原R2/R3保持关闭。
+
+# 历史交接：M12全市场量价路线，来源样本与时间门禁未通过
 
 先读[M12结果](../reports/m12_market/RESULTS.md)、[计划](M12_PLAN.md)、[实际来源门禁](../reports/m12_market/SOURCE_GATE.json)、[独立核验](../reports/m12_market/INDEPENDENT_REVIEW.md)、[运行说明](../reports/m12_market/REPRODUCE.md)和[下一数据输入规格](../reports/m12_market/SOURCE_DELIVERY_REQUIREMENTS.md)。安全工作目录F:/QuantTrade/Quant-Research-M9，分支codex/m12-market-price-volume，公开基线188b1d19；本地/公开登记等树映射见REGISTRATION_COMMITS.json。先读最新远端增量，不覆盖或回退旧档。
 

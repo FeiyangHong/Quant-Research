@@ -1,0 +1,59 @@
+{
+  "analysis_id": "M12_LOCAL_GAPS_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "research_status": "EXPLORATORY_AFTER_OBSERVED_M11",
+  "status": "REGISTERED_AWAITING_FROZEN_SOURCE",
+  "configuration_sha256": "57992d8532acf51ac2b72adba20f0c60dee9c6c4a354959c9aae2c59ee286879",
+  "plan_sha256": "e92d1431c6fef8e52331532d53311cf794987b6e71e7df84dd73ea2cb672b4f2",
+  "code_hashes": {
+    "scripts/m12_continue_collect.py": "70b2976527a57fc03ad972f85403f91341b5102d3a97d89f4fcafa70c8ab674b",
+    "scripts/m12_continue_run.py": "69ec7c201683f27cfa2d5977d05c6388a092d6f0acfd9948bd70d64ca026a9e7",
+    "scripts/m12_collect.py": "1f0d0c975b21fcd4a1efaf797a99cf53a43805d021c369bdbc83cc3c07928521",
+    "scripts/m12_run.py": "9f28846922abcaac583218f5df257d1ecb5a6be110aa484c6efe0814e6012eda",
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f",
+    "src/quant_research/market_price_volume_partial.py": "759d61ea07f0a156ef2bddb51963be3b6aac5df3580785c168a1617766e12026",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832"
+  },
+  "code_commit": "889dd1e58917fa6b4052354a71d587ca5e890483",
+  "source_collection_code_commit": "3b942c3666aee7a4ab61e8ba18e94bec7809dd18",
+  "source_initial_receipt_sha256": "88b4a78db8e21a0e83014226731ca9b47a372a430fa3b2e95786081a838aa5c2",
+  "actual_final_data_hash": null,
+  "label": "Pclose[D+21]/Popen[D+2]-1",
+  "signal": "ln(P[D-21]/P[D-126])",
+  "inference": {
+    "block_months": 6,
+    "draws": 5000,
+    "seed": 20261201,
+    "minimum_valid_months": 12,
+    "confidence_level": 0.95
+  },
+  "eligibility_version": "F10_LOCAL_DEPENDENCIES_V1",
+  "periods": {
+    "development": {
+      "dates": [
+        "2016-01-01",
+        "2021-12-31"
+      ],
+      "result_status": "NOT_RUN_YET",
+      "mean_monthly_rank_ic": null,
+      "confidence_interval": null
+    },
+    "validation": {
+      "dates": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "result_status": "NOT_RUN_YET",
+      "mean_monthly_rank_ic": null,
+      "confidence_interval": null
+    }
+  },
+  "actual_price_research_runs": 0,
+  "actual_stock_accounts": 0,
+  "actual_r2_r3_alpha_accounts": 0,
+  "missing_date_policy": "Local UNKNOWN, complete 108-month axis, all registered source dates retained",
+  "history_classification": "Below252 observed rows with prior missing source dates is UNKNOWN_HISTORY_SOURCE_COVERAGE; does not admit pairs",
+  "holdout_open": false,
+  "paper_live": false
+}
