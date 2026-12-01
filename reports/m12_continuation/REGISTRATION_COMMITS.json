@@ -1,0 +1,51 @@
+{
+  "base_public_commit": "b0f219439cc789a09a0d04f387b1820ea5eb0dbd",
+  "branch": "codex/m12-market-price-volume",
+  "method": "Public fast-forward commits use the verified public parent and exact local Git tree; local history retained, no force push or restricted-data ancestors",
+  "registrations": [
+    {
+      "local": "9255de392de089983140db9667cca65def1f1311",
+      "remote": "25b0cedb959373ede86efb19a6aa3e910470c9bc",
+      "tree": "fa9858c668bf21eb055c95be688b74c2f7d664bb"
+    },
+    {
+      "local": "3b942c3666aee7a4ab61e8ba18e94bec7809dd18",
+      "remote": "540e0f9a8a9b29ff081442b30df01aeab4f294f4",
+      "tree": "80082906892177d0afef13d24ef559c387d4d847"
+    },
+    {
+      "local": "889dd1e58917fa6b4052354a71d587ca5e890483",
+      "remote": "69c31a3f28d7a389bc9b8793c60af8f9ad8b38fe",
+      "tree": "81be3ee04bc2aa8d2245b96af63ba30f54777047"
+    },
+    {
+      "local": "5b7c2a95dd256517a886cfc806e8fdec38bdae3f",
+      "remote": "e89c62ed0a3af93ea17c281bf8e4aab0015e973a",
+      "tree": "ac4adaee443f6dc7e94db6c5de39df6fbf4ea54d"
+    },
+    {
+      "local": "abcf7e6e25251024e26b4a38c0ba4ec03a3bf3ff",
+      "remote": "7b5b11b8a4502cd63df336474501e353df79929d",
+      "tree": "dc2544f91c8ec3f376f55d53c15a61b47b18c38c"
+    },
+    {
+      "local": "56d2ecc1bfa43740160153759df43e0da39be040",
+      "remote": "55b370e912487cb2944c73c46629c8ed9b03ff64",
+      "tree": "8a5a24e7d9ce078892b64644f19af21d9e5c13d9"
+    },
+    {
+      "local": "3e8fa55a4b4fd6f9ab0e8edd4e5c339e9a2368dc",
+      "remote": "23a22fe565a62297dfea009e3cd87afc829e9503",
+      "tree": "17a1e5fecff3fb192c25eca266f5d757de1da4f2"
+    },
+    {
+      "local": "27f1f2ff1df12904ad06db43ff25349f32193c84",
+      "remote": "d29cc6335156fd229635709c217572c3e80239d7",
+      "tree": "df5474917f5ab796a1e315aacb1eb910d8f043de"
+    }
+  ],
+  "actual_successful_local_code": "27f1f2ff1df12904ad06db43ff25349f32193c84",
+  "actual_successful_public_code": "d29cc6335156fd229635709c217572c3e80239d7",
+  "actual_successful_tree": "df5474917f5ab796a1e315aacb1eb910d8f043de",
+  "final_delivery_commit": "See verified remote HEAD, PR5 and final delivery reply; no self-referential SHA claimed"
+}

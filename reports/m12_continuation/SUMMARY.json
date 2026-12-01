@@ -1,0 +1,239 @@
+{
+  "study_id": "M12_MARKET_PRICE_VOLUME_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "price_basis": "EX_REFERENCE_CHAIN_PRICE_PROXY",
+  "primary_period": "validation",
+  "observation_count": 512460,
+  "month_count": 108,
+  "periods": {
+    "development": {
+      "bootstrap": {
+        "n_months": 72,
+        "n_valid_months": 31,
+        "n_missing_months": 41,
+        "mean": 0.010512861753263767,
+        "confidence_level": 0.95,
+        "ci_low": -0.044404797422062575,
+        "ci_high": 0.05324369154489808,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 4999,
+        "n_undefined_draws": 1,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "conclusion": "INCONCLUSIVE",
+      "positive_ic_fraction": 0.6129032258064516,
+      "zero_ic_months": 0,
+      "negative_ic_months": 12,
+      "eligibility_counts": {
+        "ELIGIBLE": 89998,
+        "NOT_HISTORICAL_MEMBER": 86159,
+        "INELIGIBLE": 27675,
+        "UNKNOWN": 137808
+      },
+      "label_counts": {
+        "LABEL_ENDPOINT_SUSPENDED": 10054,
+        "VALID": 212221,
+        "UNKNOWN_LABEL_ROWS": 114620,
+        "PURGED_CROSS_PERIOD": 4745
+      },
+      "reason_counts": {
+        "ANCHOR_SUSPENDED": 8307,
+        "UNKNOWN_AMOUNT_WINDOW": 120006,
+        "UNKNOWN_F10_DEPENDENCIES": 209371,
+        "MISSING_ANCHOR_QUOTE": 89921,
+        "UNKNOWN_RAW_ANCHOR_TRADESTATUS": 89921,
+        "UNKNOWN_RAW_ANCHOR_IS_ST": 89921,
+        "UNKNOWN_MEMBERSHIP": 4745,
+        "LOW_MEDIAN_AMOUNT": 39575,
+        "NOT_HISTORICAL_MEMBER": 86159,
+        "INSUFFICIENT_OBSERVED_HISTORY": 87008,
+        "UNKNOWN_HISTORY_SOURCE_COVERAGE": 15947,
+        "ANCHOR_ST": 8689,
+        "UNKNOWN_IDENTITY": 72
+      },
+      "feature_distributions": {
+        "f10": {
+          "count": 132269,
+          "mean": -0.03502452754901545,
+          "minimum": -2.7150432365931803,
+          "q25": -0.19847661599759817,
+          "median": -0.04818289180674094,
+          "q75": 0.10984969849198511,
+          "maximum": 2.2335922215070947
+        },
+        "trend200": {
+          "count": 80679,
+          "mean": -0.07428204281653623,
+          "minimum": -0.8837620660029313,
+          "q25": -0.1869610098218043,
+          "median": -0.09065623344164464,
+          "q75": 0.013645460968728873,
+          "maximum": 3.7276418594941294
+        },
+        "volatility60": {
+          "count": 173842,
+          "mean": 0.41515452096175215,
+          "minimum": 0.0,
+          "q25": 0.29612931930200237,
+          "median": 0.39392293434808157,
+          "q75": 0.5144600460068656,
+          "maximum": 15.169420053136875
+        },
+        "median_amount20": {
+          "count": 221634,
+          "mean": 153086055.03102738,
+          "minimum": 0.0,
+          "q25": 27151158.07875,
+          "median": 62631738.325,
+          "q75": 146827020.125,
+          "maximum": 13695376486.455
+        }
+      },
+      "paired_count_distribution": {
+        "count": 72,
+        "mean": 1046.9166666666667,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 2275.25,
+        "maximum": 3301.0
+      }
+    },
+    "validation": {
+      "bootstrap": {
+        "n_months": 36,
+        "n_valid_months": 6,
+        "n_missing_months": 30,
+        "mean": 0.039070696338555665,
+        "confidence_level": 0.95,
+        "ci_low": null,
+        "ci_high": null,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 0,
+        "n_undefined_draws": 0,
+        "status": "INSUFFICIENT_VALID_MONTHS",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "conclusion": "INSUFFICIENT_VALID_MONTHS",
+      "positive_ic_fraction": 0.8333333333333334,
+      "zero_ic_months": 0,
+      "negative_ic_months": 1,
+      "eligibility_counts": {
+        "ELIGIBLE": 34070,
+        "NOT_HISTORICAL_MEMBER": 10844,
+        "UNKNOWN": 122453,
+        "INELIGIBLE": 3453
+      },
+      "label_counts": {
+        "VALID": 84177,
+        "UNKNOWN_LABEL_ROWS": 81679,
+        "LABEL_ENDPOINT_SUSPENDED": 219,
+        "CENSORED_HOLDOUT": 4745
+      },
+      "reason_counts": {
+        "MISSING_ANCHOR_QUOTE": 64295,
+        "UNKNOWN_RAW_ANCHOR_TRADESTATUS": 64295,
+        "UNKNOWN_RAW_ANCHOR_IS_ST": 64295,
+        "UNKNOWN_AMOUNT_WINDOW": 82764,
+        "UNKNOWN_F10_DEPENDENCIES": 118581,
+        "NOT_HISTORICAL_MEMBER": 10844,
+        "ANCHOR_SUSPENDED": 203,
+        "LOW_MEDIAN_AMOUNT": 8688,
+        "UNKNOWN_HISTORY_SOURCE_COVERAGE": 9196,
+        "ANCHOR_ST": 3165,
+        "INSUFFICIENT_OBSERVED_HISTORY": 6267,
+        "UNKNOWN_IDENTITY": 36
+      },
+      "feature_distributions": {
+        "f10": {
+          "count": 52239,
+          "mean": -0.01051058151474213,
+          "minimum": -3.2716142284284833,
+          "q25": -0.14669346634137806,
+          "median": -0.01850001374392031,
+          "q75": 0.10908249690806003,
+          "maximum": 2.271453626192179
+        },
+        "trend200": {
+          "count": 7981,
+          "mean": 0.004678747543512293,
+          "minimum": -0.6067301451998797,
+          "q25": -0.09574123290335124,
+          "median": -0.017029334638279825,
+          "q75": 0.07787519339865856,
+          "maximum": 2.9613615863047205
+        },
+        "volatility60": {
+          "count": 70504,
+          "mean": 0.4006946256569983,
+          "minimum": 0.0,
+          "q25": 0.27475518336205446,
+          "median": 0.36653755575498836,
+          "q75": 0.49429674334823276,
+          "maximum": 1.9450387161084546
+        },
+        "median_amount20": {
+          "count": 88056,
+          "mean": 158732971.964787,
+          "minimum": 536122.5,
+          "q25": 34099101.54875,
+          "median": 67986491.36,
+          "q75": 154453078.6475,
+          "maximum": 8777833702.01
+        }
+      },
+      "paired_count_distribution": {
+        "count": 36,
+        "mean": 640.8055555555555,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "maximum": 4204.0
+      }
+    }
+  },
+  "definitions": {
+    "chain": "Pclose[t]=Pclose[t-1]*raw_close[t]/raw_preclose[t]; Popen similarly; independent positive scale after each break",
+    "f10": "fsum(log(raw_close/raw_preclose)[D-125..D-21]); exactly105 observed increments",
+    "label": "expm1(log(close[lo]/open[lo])+fsum(log(close/preclose)[lo+1..hi])); lo=D+2, hi=D+21",
+    "history": "252 raw observed rows including suspensions, not statutory listing age",
+    "clock": "D+1 trading session 21:00 release; D+2 open through D+21 close price proxy",
+    "interval": "95% percentile circular 6-month block bootstrap, original 72/36 calendar-month grids including NaN",
+    "eligibility": "F10, membership/identity, anchor status,252 raw rows and amount20; unknown trend/risk do not reject F10",
+    "diagnostics": "trend200, volatility60 and legacy chain columns are descriptive; n_features_known counts all four known descriptors, not primary qualification"
+  },
+  "limitations": [
+    "Historical provider union and membership need separate completeness and identity audit.",
+    "Ex-reference chain prices are not vendor adjusted prices, investor total returns or executable trades.",
+    "Missing, non-member and censored observations are retained; observed pairs can have nonrandom missing outcomes.",
+    "No accounts, costs, CAGR, Sharpe, wealth or cost-after alpha; validation is already observed and 2025+ remains closed.",
+    "Explicit continuation changes the prior all-feature eligibility policy; old M12 observations/results are not rewritten or pooled with this version."
+  ],
+  "eligibility_version": "F10_LOCAL_DEPENDENCIES_V1",
+  "analysis_id": "M12_LOCAL_GAPS_V1",
+  "prior_implementation": "quant_research.market_price_volume (unchanged)",
+  "data_origin": "REAL_DERIVED",
+  "research_status": "EXPLORATORY_AFTER_OBSERVED_M11",
+  "study_status": "CONDITIONAL_OBSERVED_PRICE_SAMPLE",
+  "source_partition_status": "PARTIAL_SOURCE",
+  "partition_status_counts": {
+    "SUCCESS": 2279,
+    "INTERRUPTED": 4,
+    "ISOLATED_EXHAUSTED": 1,
+    "FAILED": 230,
+    "BUDGET_STOP": 1,
+    "NOT_ATTEMPTED": 24
+  },
+  "identity_status": "UNRESOLVED_IDENTITIES",
+  "independent_exchange_pit_certification": false,
+  "real_accounts": 0,
+  "source_missingness": "Not random: fixed calendar shards can have uneven coverage when collection stops. Conditions and all NaN months are retained.",
+  "candidate_count": 4745,
+  "full_local_summary_sha256": "e6ecfe4b680f851e070ded8839023d5ce69cfbfac0e90a790d572203b6a0b117"
+}

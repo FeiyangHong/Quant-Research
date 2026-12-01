@@ -1,10 +1,14 @@
-# 当前交接：M12局部缺口续作，采集已实际启动
+# 当前交接：M12完成一次条件研究，来源请求已停止
 
-恢复先读[M12_CONTINUATION_PLAN](M12_CONTINUATION_PLAN.md)、configs/m12_continuation.json及[独立预结果审查](../reports/m12_continuation/INDEPENDENT_REVIEW.md)。用户授权已改变“完整分区才可分析”的保守工程前提：允许局部UNKNOWN，继续获取数据后对具备条件的原F10研究；不改窗口/参数/时期、不删日期和股票、不补假值。旧M12配置与结果保留于reports/m12_market。
+2026-12-02按用户授权保留局部UNKNOWN后，已完成一次固定F10真实价格研究：历史候选4745，完整108月网格512460格，合法配对98447。开发31/72有效月，平均RankIC 0.010513，95%[-0.044405,0.053244]（INCONCLUSIVE）；已观察验证6/36有效月，平均RankIC 0.039071，95%[null,null]（INSUFFICIENT_VALID_MONTHS）。这些是条件价格排序统计，不能当作账户收益或成本后Alpha；验证已观察，最终留出未打开。
 
-安全检出F:/QuantTrade/Quant-Research-M9，同分支codex/m12-market-price-volume。新真实采集在F:/QuantTrade/Quant-Research/data/raw_m12/continuation_v1，开始2026-12-01T17:10:46 UTC；只读SOURCE_RECEIPT核对现状，不能另起重复下载/删除目录/清零预算。四SDK进程由唯一父账本计数，先名单后四段日线；登记墙钟14400秒、继承77调用及原总额度。运行中不计算IC；归档终态后用scripts/m12_continue_run.py做来源完整台账验证、局部依赖隔离和固定两期统计。新增源/研究产物须保存哈希，更新本段和状态，并安全推送验证真实CI。
+固定来源取得2172/2431完整日线、107/108月末名单；日线229失败、4中断、1原隔离、1预算拒绝、24未尝试全部保留。后段222次未登录错误是采集失败，不证明当年无行情。源累计3192调用已停止；预算扣记1527936176字节（88已扣未归档），可核已归档1527936088字节，未知网络仍null。原WinError5档普通验收FAIL保持，仅具名哈希例外恢复原未尝试日期，未重置预算/截止。
 
-本轮局部缺口、预算并发、旧保护与运行入口相关140项测试已通过，无跳过。新版本analysis_id=M12_LOCAL_GAPS_V1，eligibility_version=F10_LOCAL_DEPENDENCIES_V1；只将描述趋势/风险完整性从主F10资格中分离，252观察行及量额/锚点状态仍要求。原2017-01-26不第四次重试；NOT_ATTEMPTED不当FAILED，更不当资格失败。采集早停造成的时段选择不是随机抽样，条件IC不当账户收益。最终留出、账户交易、采购和原R2/R3保持关闭。
+串行离线尝试保留为ABORTED_COMPUTE_TIME_FEASIBILITY，没有SUMMARY/月度IC；唯一计算恢复用四工作进程按原排序汇总相同公式。旧partial、原M12/M11及ETF结果都保留。最后完整结果以本轮RUN_STATUS/SUMMARY为准，原EXPERIMENT_REGISTRY和RUN_REGISTRATION是当时冻结快照，不改写成事后注册。
+
+详情见[本轮结果](../reports/m12_continuation/RESULTS.md)、[独立核验](../reports/m12_continuation/FINAL_INDEPENDENT_REVIEW.md)、[覆盖与复现](../reports/m12_continuation/REPRODUCE.md)。原始来源/全长OBSERVATIONS/SQLite只在本地，公开派生表和代码/配置/源/结果哈希。财报/新闻/行业不是本轮前置；股票账户0，原R2/R3、ETF搜索、采购、paper/live及2025以后留出保持关闭。
+
+安全检出F:/QuantTrade/Quant-Research-M9，分支codex/m12-market-price-volume。完整最终目录runs/m12_continuation_parallel_v1；原serial在runs/m12_continuation_v1，不能当完成研究。源在F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1及绑定祖先。按实际PROVENANCE与公开等树提交映射复现，不重复采集/改原数据、不把缺月压缩成完整历史。来源未登录保护只加固后续代码，没有回填原采集或借余量重开请求。最终交付SHA/CI以远端对应HEAD及交付回复核验，不合并main。
 
 # 历史交接：M12全市场量价路线，来源样本与时间门禁未通过
 

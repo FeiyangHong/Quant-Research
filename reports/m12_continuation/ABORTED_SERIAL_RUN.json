@@ -1,0 +1,11 @@
+{
+  "status": "ABORTED_COMPUTE_TIME_FEASIBILITY",
+  "observed_after_stop_at": "2026-12-01T20:53:59.816010+00:00",
+  "prior_status_sha256": "93b14cff940a41a2396ed2bc44064d007c7d54f193ceb7e4820ae8909627fc84",
+  "completed_price_studies": 0,
+  "real_accounts": 0,
+  "monthly_ic_generated": false,
+  "summary_generated": false,
+  "partial_csv_rows": 36936,
+  "reason": "Ordered four-process recovery of identical calculation to stay inside original aggregate agent budget; no real IC observed"
+}

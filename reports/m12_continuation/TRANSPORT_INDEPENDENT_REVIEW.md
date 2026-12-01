@@ -95,7 +95,7 @@ the completed real archive hash audit was not repeated merely for those
 non-source-scope changes. Final recovery receipts and research outputs still
 require their later actual verification.
 
-Observed active review interval: **2026-12-01 19:26:49–19:35:40 UTC**,
-**8 minutes 51 seconds**, including local hash-reading waits. This is agent
+Observed active review interval: **2026-12-01 19:26:49–19:36:43 UTC**,
+**9 minutes 54 seconds**, including local hash-reading waits. This is agent
 session time, not human work time. The reviewer releases the active session
 after this finite report; no background source request is running here.

@@ -4,6 +4,8 @@
 
 公开环境为 Python 3.9 与 `requirements.lock`。公开测试不读取许可证或连接来源：
 
+首条串行未完成执行使用本地 `3e8fa55a4b4fd6f9ab0e8edd4e5c339e9a2368dc` / 公开等树 `23a22fe565a62297dfea009e3cd87afc829e9503`，其partial保留但没有月度IC或SUMMARY。最终有序并行执行使用本地 `27f1f2ff1df12904ad06db43ff25349f32193c84` / 公开等树 `d29cc6335156fd229635709c217572c3e80239d7`，完整树 `df5474917f5ab796a1e315aacb1eb910d8f043de`。复现最终生产代码和哈希时检出后一个公开版本；后续交付只追加报告。并行改变计算调度，不改变因子、配对或固定统计。
+
 ```powershell
 python -m pip install -r requirements.lock
 python -m pip install --no-deps --no-build-isolation -e .
@@ -26,11 +28,13 @@ python scripts/m12_continue_collect.py --config configs/m12_market.json --contin
 持有同哈希原件、失败首段和 sample_v1/v2 祖先档案的机器，可在来源已结束后离线运行；路径依赖原归档，应恢复其绑定路径，输出目录必须不存在。具名补证保留88已计未归档字节和未知响应，不伪造缺END：
 
 ```powershell
-python scripts/m12_continue_run.py --config configs/m12_continuation.json --source F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1 --output runs/m12_continuation_reproduced
+python scripts/m12_continue_run.py --config configs/m12_continuation.json --source F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1 --output runs/m12_continuation_reproduced --workers 4
 python review_code/m12/verify_partial_outputs.py --results runs/m12_continuation_reproduced
 ```
 
 主入口会校验源/预算/计划/投影/配置哈希，保留 2,431 个日线与 108 个月末名单分区的成功、失败、隔离及未尝试状态，再使用已核实响应建本地 SQLite。每个候选仍有完整 108 月记录；缺名单整月成员未知，缺价格按实际数学依赖传播。完整长表、SQLite、原始行情与解码响应仅留本地，不在公开仓库重新分发。`ARTIFACT_HASHES.json`、来源收据和代码溯源用于绑定实际文件；公开聚合表不能替代原始行情审计。
+
+实际最终输出是 `runs/m12_continuation_parallel_v1`。串行目录 `runs/m12_continuation_v1` 标为 `ABORTED_COMPUTE_TIME_FEASIBILITY`；不得把两个目录计作两条完成实验。最终两项独立脚本与审查文档包含在集中交付版本；数值期望不调用作者函数。
 
 统计定义不因缺口改变：每月 F10 与后续价格标签的 Spearman；开发 72 月、已观察验证 36 月分别计算，缺月不压缩；每期最多一个预定六个月循环块区间，5,000 次、seed=20261201，少于 12 个有效月保持区间 null。不将缺行情月份视为零收益，也不把 IC 解释为利润或成本后 Alpha。
 
