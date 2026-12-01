@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 
 import pytest
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("m12_continue_runner_tests", ROOT / "scripts/m12_continue_run.py")
@@ -45,3 +46,19 @@ def test_unfrozen_or_wrong_scope_cannot_be_isolated_as_an_acceptable_gap(change)
     plan, entries = example(); entries["daily_2017-01-26"].update(change)
     with pytest.raises(ValueError, match="Unfrozen or mismatched"):
         m.partition_selection(plan, entries)
+
+
+def test_missing_collection_does_not_masquerade_as_proven_short_listing_history():
+    row = dict(anchor_date="2017-01-26", membership_status="MEMBER", historical_rows=251,
+               eligibility_status="INELIGIBLE", pair_status="FEATURE_INELIGIBLE",
+               known_exclusion_reasons=["INSUFFICIENT_OBSERVED_HISTORY"], unknown_reasons=[],
+               eligibility_reasons=["INSUFFICIENT_OBSERVED_HISTORY"])
+    result = m.mark_history_source_uncertainty(pd.DataFrame([row]), ["2016-12-30"])
+    assert result.iloc[0].eligibility_status == "UNKNOWN"
+    assert result.iloc[0].pair_status == "FEATURE_UNKNOWN"
+    assert result.iloc[0].unknown_reasons == ["UNKNOWN_HISTORY_SOURCE_COVERAGE"]
+    assert row["known_exclusion_reasons"] == ["INSUFFICIENT_OBSERVED_HISTORY"]
+    for changes in (dict(historical_rows=252), dict(membership_status="NOT_HISTORICAL_MEMBER"),
+                    dict(anchor_date="2016-11-30")):
+        retained = m.mark_history_source_uncertainty(pd.DataFrame([dict(row, **changes)]), ["2016-12-30"])
+        assert retained.iloc[0].eligibility_status == "INELIGIBLE"

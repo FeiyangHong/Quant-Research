@@ -79,6 +79,32 @@ def partition_selection(plan, entries):
     return success_plan, coverage
 
 
+def mark_history_source_uncertainty(observations, missing_source_dates):
+    """Insufficient observed rows must not imply a proven short listing history.
+
+    This never admits another pair: it changes INELIGIBLE to UNKNOWN when
+    absent source partitions could explain the shortage of observed rows.
+    """
+    result = observations.copy()
+    first_gap = min(missing_source_dates) if missing_source_dates else None
+    result["history_evidence_status"] = "OBSERVED_ROWS_NOT_LEGAL_LISTING_AGE"
+    if first_gap is None:
+        return result
+    for index, row in result.iterrows():
+        if (row["membership_status"] != "MEMBER" or not row["anchor_date"] or
+                row["anchor_date"] < first_gap or row["historical_rows"] >= 252):
+            continue
+        reason = "UNKNOWN_HISTORY_SOURCE_COVERAGE"
+        result.at[index, "history_evidence_status"] = reason
+        for field in ("known_exclusion_reasons", "eligibility_reasons"):
+            result.at[index, field] = [x for x in row[field] if x != "INSUFFICIENT_OBSERVED_HISTORY"]
+        result.at[index, "unknown_reasons"] = list(dict.fromkeys(row["unknown_reasons"] + [reason]))
+        result.at[index, "eligibility_reasons"] = list(dict.fromkeys(result.at[index, "eligibility_reasons"] + [reason]))
+        result.at[index, "eligibility_status"] = "UNKNOWN"
+        result.at[index, "pair_status"] = "FEATURE_UNKNOWN"
+    return result
+
+
 def run(config_path, source, output, calendar_path=None):
     if {p: sha(ROOT / p) for p in CODE_FILES} != IMPORTED_HASHES:
         raise RuntimeError("Source changed after import; restart before binding execution")
@@ -102,6 +128,8 @@ def run(config_path, source, output, calendar_path=None):
         pd.DataFrame(bundle["partition_coverage"]).to_csv(output / "PARTITION_COVERAGE.csv", index=False)
         analysis_config = dict(config, instruments=sorted(candidates), identity_status_by_code=candidates)
         accumulator = MarketPoolAccumulator(metadata, analysis_config)
+        missing_source_dates = [x["date"] for x in bundle["partition_coverage"]
+                                if x["kind"] == "daily" and x["status"] != "SUCCESS"]
         connection = sqlite3.connect(str(database))
         connection.execute("PRAGMA cache_size=-16384"); connection.execute("PRAGMA mmap_size=0")
         coverage, first = [], True
@@ -109,6 +137,7 @@ def run(config_path, source, output, calendar_path=None):
             for ordinal, code in enumerate(sorted(candidates)):
                 frame = pd.read_sql_query("SELECT * FROM quotes WHERE code=? ORDER BY date", connection, params=(code,))
                 observations = observations_for_code(frame, code, bundle["days"], membership, analysis_config)
+                observations = mark_history_source_uncertainty(observations, missing_source_dates)
                 accumulator.add_frame(observations)
                 if first and "f10_required_dates" in observations:
                     fields = ["month", "f10_dependency_start", "f10_dependency_end", "f10_required_dates"]
