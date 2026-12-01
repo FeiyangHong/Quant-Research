@@ -1,0 +1,23 @@
+{
+  "study_id": "M11_PRICE_VOLUME_SIGNAL_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "data_origin": "REAL",
+  "synthetic": false,
+  "created_at": "2026-12-01T14:55:19.000832+00:00",
+  "base_commit": "a2735fb000693640d549bc26f29f492d78faf0fe",
+  "code_commit": "7196f9f6b81995f459aac1ba84a163be07ffb7db",
+  "code_hashes": {
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "scripts/m11_run.py": "59644d14c0db2a42b80dc73a7c8b481cebd51f74f156478c3daa606356c1e1a2",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832"
+  },
+  "config_sha256": "11791faa8a950ad0161cc5f5b200a7d84d22336750e6d8153a40370ea056d5f6",
+  "plan_sha256": "f9ae970f72101152666e3f29f36feedf9f372e201db0818714f22ecff5a7f51b",
+  "calendar_sha256": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+  "data_version_sha256": "04821a3c9db4b4754c536063888478034ec93eba80c28dbfcda53bc1e93e3b66",
+  "source_receipt_sha256": "e4a9ec76409361ab2e11b44c9cba8f4edcf53b15ad4ad70d954212a464a9bd7a",
+  "real_accounts": 0,
+  "holdout_open": false,
+  "local_source": "F:\\QuantTrade\\Quant-Research\\data\\raw_m11\\m11_price_volume_v3",
+  "reproduction_command": "python scripts/m11_run.py --config configs/m11_price_volume.json --source <local-archive> --cohort <frozen-history-snapshot> --output <new-output>"
+}

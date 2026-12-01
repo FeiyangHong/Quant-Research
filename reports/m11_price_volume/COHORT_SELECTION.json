@@ -1,0 +1,31 @@
+{
+  "source_sha256": "8f6b832add6bc67256acb36cddb8b0e591cfeba450184679e9944a33a6c8fcd5",
+  "source_date": "2016-01-04",
+  "source_total": 3514,
+  "permission_prefix_count": 2811,
+  "selected": [
+    "sh.600981",
+    "sz.002313",
+    "sz.002513",
+    "sz.000923",
+    "sz.300383",
+    "sz.002414",
+    "sz.000786",
+    "sz.000065",
+    "sz.002649",
+    "sh.600584",
+    "sz.002760",
+    "sh.600161",
+    "sz.002630",
+    "sz.300394",
+    "sh.600386",
+    "sz.000737",
+    "sh.600533",
+    "sh.600315",
+    "sh.600393",
+    "sh.600988"
+  ],
+  "seed": "M11_PRICE_VOLUME_SIGNAL_V1|20261201|",
+  "availability": "AUDIT_ONLY_NOT_PIT",
+  "status": "FIXED_RETROSPECTIVE_COHORT_VERIFIED"
+}

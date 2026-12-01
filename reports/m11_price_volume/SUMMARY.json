@@ -1,0 +1,543 @@
+{
+  "study_id": "M11_PRICE_VOLUME_SIGNAL_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "primary_period": "validation",
+  "observation_count": 2160,
+  "month_count": 108,
+  "instruments": [
+    "sh.600981",
+    "sz.002313",
+    "sz.002513",
+    "sz.000923",
+    "sz.300383",
+    "sz.002414",
+    "sz.000786",
+    "sz.000065",
+    "sz.002649",
+    "sh.600584",
+    "sz.002760",
+    "sh.600161",
+    "sz.002630",
+    "sz.300394",
+    "sh.600386",
+    "sz.000737",
+    "sh.600533",
+    "sh.600315",
+    "sh.600393",
+    "sh.600988"
+  ],
+  "periods": {
+    "development": {
+      "bootstrap": {
+        "n_months": 72,
+        "n_valid_months": 71,
+        "n_missing_months": 1,
+        "mean": 0.006897976367736104,
+        "confidence_level": 0.95,
+        "ci_low": -0.0517229194445433,
+        "ci_high": 0.06618784071029343,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 5000,
+        "n_undefined_draws": 0,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "conclusion": "INCONCLUSIVE",
+      "positive_ic_fraction": 0.5352112676056338,
+      "zero_ic_months": 1,
+      "negative_ic_months": 32,
+      "eligibility_counts": {
+        "ELIGIBLE": 960,
+        "UNKNOWN": 291,
+        "INELIGIBLE": 189
+      },
+      "label_counts": {
+        "VALID": 1092,
+        "UNKNOWN_SOURCE_QUERY": 288,
+        "LABEL_ENDPOINT_SUSPENDED": 44,
+        "PURGED_CROSS_PERIOD": 16
+      },
+      "feature_distributions": {
+        "f10": {
+          "count": 1152,
+          "mean": -0.010814143701591512,
+          "minimum": -1.1890352947376883,
+          "q25": -0.15607001857999084,
+          "median": -0.02145048122161419,
+          "q75": 0.13816722266937947,
+          "maximum": 0.9484774183700565
+        },
+        "trend200": {
+          "count": 1149,
+          "mean": -0.008015411546296033,
+          "minimum": -0.560622787048187,
+          "q25": -0.1338144017928865,
+          "median": -0.038077540379959585,
+          "q75": 0.0824413723378532,
+          "maximum": 1.327415170168388
+        },
+        "volatility60": {
+          "count": 1152,
+          "mean": 0.4099692854041425,
+          "minimum": 0.0,
+          "q25": 0.3077441575728345,
+          "median": 0.3972959141333601,
+          "q75": 0.4933745422504341,
+          "maximum": 0.955952373720307
+        },
+        "median_amount20": {
+          "count": 1152,
+          "mean": 178577263.3308073,
+          "minimum": 0.0,
+          "q25": 33301307.20375,
+          "median": 80174455.75,
+          "q75": 166786794.0,
+          "maximum": 4860238764.5
+        }
+      },
+      "paired_count_distribution": {
+        "count": 72,
+        "mean": 12.930555555555555,
+        "minimum": 0.0,
+        "q25": 12.0,
+        "median": 13.0,
+        "q75": 15.0,
+        "maximum": 16.0
+      },
+      "reason_counts": {
+        "ANCHOR_SUSPENDED": 32,
+        "LOW_MEDIAN_AMOUNT": 163,
+        "SOURCE_ADJUSTED_QUERY_FAILED": 216,
+        "MISSING_ANCHOR_QUOTE": 288,
+        "UNKNOWN_MOMENTUM_WINDOW": 288,
+        "UNKNOWN_TREND_WINDOW": 291,
+        "UNKNOWN_RISK_WINDOW": 288,
+        "UNKNOWN_AMOUNT_WINDOW": 288,
+        "SOURCE_RAW_QUERY_FAILED": 216,
+        "UNKNOWN_RAW_ANCHOR_TRADESTATUS": 216,
+        "UNKNOWN_RAW_ANCHOR_IS_ST": 216,
+        "INSUFFICIENT_OBSERVED_HISTORY": 7,
+        "ANCHOR_ST": 46
+      }
+    },
+    "validation": {
+      "bootstrap": {
+        "n_months": 36,
+        "n_valid_months": 35,
+        "n_missing_months": 1,
+        "mean": -0.06926644783787642,
+        "confidence_level": 0.95,
+        "ci_low": -0.17657857767232768,
+        "ci_high": 0.036503871128871115,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 5000,
+        "n_undefined_draws": 0,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "conclusion": "INCONCLUSIVE",
+      "positive_ic_fraction": 0.42857142857142855,
+      "zero_ic_months": 0,
+      "negative_ic_months": 20,
+      "eligibility_counts": {
+        "ELIGIBLE": 514,
+        "UNKNOWN": 168,
+        "INELIGIBLE": 38
+      },
+      "label_counts": {
+        "VALID": 539,
+        "UNKNOWN_SOURCE_QUERY": 144,
+        "UNKNOWN_LABEL_ROWS": 18,
+        "CENSORED_HOLDOUT": 16,
+        "LABEL_ENDPOINT_SUSPENDED": 3
+      },
+      "feature_distributions": {
+        "f10": {
+          "count": 558,
+          "mean": -0.006288330507183452,
+          "minimum": -1.1667500938353277,
+          "q25": -0.1587036470938345,
+          "median": -0.014714349758843618,
+          "q75": 0.10819852635235787,
+          "maximum": 1.3785677538452017
+        },
+        "trend200": {
+          "count": 558,
+          "mean": 0.0008498219235821047,
+          "minimum": -0.7332179681303628,
+          "q25": -0.11792052371812153,
+          "median": -0.027928196702189545,
+          "q75": 0.09813012368162877,
+          "maximum": 1.4794574280548418
+        },
+        "volatility60": {
+          "count": 558,
+          "mean": 0.4454746623871953,
+          "minimum": 0.16982631836048967,
+          "q25": 0.32675474581458613,
+          "median": 0.4249638803082713,
+          "q75": 0.532479684792472,
+          "maximum": 1.1462467725313323
+        },
+        "median_amount20": {
+          "count": 552,
+          "mean": 290943223.44009054,
+          "minimum": 7882908.0,
+          "q25": 47687623.68,
+          "median": 112858224.9625,
+          "q75": 283388794.04875,
+          "maximum": 3362406779.16
+        }
+      },
+      "paired_count_distribution": {
+        "count": 36,
+        "mean": 13.833333333333334,
+        "minimum": 0.0,
+        "q25": 14.0,
+        "median": 14.0,
+        "q75": 15.0,
+        "maximum": 15.0
+      },
+      "reason_counts": {
+        "ANCHOR_ST": 25,
+        "SOURCE_ADJUSTED_QUERY_FAILED": 108,
+        "MISSING_ANCHOR_QUOTE": 162,
+        "UNKNOWN_MOMENTUM_WINDOW": 162,
+        "UNKNOWN_TREND_WINDOW": 162,
+        "UNKNOWN_RISK_WINDOW": 162,
+        "UNKNOWN_AMOUNT_WINDOW": 168,
+        "SOURCE_RAW_QUERY_FAILED": 108,
+        "UNKNOWN_RAW_ANCHOR_TRADESTATUS": 126,
+        "UNKNOWN_RAW_ANCHOR_IS_ST": 126,
+        "LOW_MEDIAN_AMOUNT": 24,
+        "ANCHOR_SUSPENDED": 1
+      }
+    }
+  },
+  "per_instrument": [
+    {
+      "code": "sh.600161",
+      "months": 108,
+      "eligible": 102,
+      "paired": 98,
+      "eligibility_counts": {
+        "ELIGIBLE": 102,
+        "INELIGIBLE": 6
+      },
+      "label_counts": {
+        "VALID": 99,
+        "LABEL_ENDPOINT_SUSPENDED": 7,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600315",
+      "months": 108,
+      "eligible": 107,
+      "paired": 104,
+      "eligibility_counts": {
+        "ELIGIBLE": 107,
+        "INELIGIBLE": 1
+      },
+      "label_counts": {
+        "VALID": 104,
+        "LABEL_ENDPOINT_SUSPENDED": 2,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600386",
+      "months": 108,
+      "eligible": 78,
+      "paired": 76,
+      "eligibility_counts": {
+        "ELIGIBLE": 78,
+        "INELIGIBLE": 30
+      },
+      "label_counts": {
+        "VALID": 106,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600393",
+      "months": 108,
+      "eligible": 69,
+      "paired": 64,
+      "eligibility_counts": {
+        "ELIGIBLE": 69,
+        "UNKNOWN": 21,
+        "INELIGIBLE": 18
+      },
+      "label_counts": {
+        "VALID": 78,
+        "UNKNOWN_LABEL_ROWS": 18,
+        "LABEL_ENDPOINT_SUSPENDED": 10,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600533",
+      "months": 108,
+      "eligible": 90,
+      "paired": 88,
+      "eligibility_counts": {
+        "ELIGIBLE": 90,
+        "INELIGIBLE": 18
+      },
+      "label_counts": {
+        "VALID": 106,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600584",
+      "months": 108,
+      "eligible": 101,
+      "paired": 98,
+      "eligibility_counts": {
+        "ELIGIBLE": 101,
+        "INELIGIBLE": 6,
+        "UNKNOWN": 1
+      },
+      "label_counts": {
+        "VALID": 101,
+        "LABEL_ENDPOINT_SUSPENDED": 5,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600981",
+      "months": 108,
+      "eligible": 75,
+      "paired": 73,
+      "eligibility_counts": {
+        "ELIGIBLE": 75,
+        "INELIGIBLE": 33
+      },
+      "label_counts": {
+        "VALID": 106,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sh.600988",
+      "months": 108,
+      "eligible": 108,
+      "paired": 105,
+      "eligibility_counts": {
+        "ELIGIBLE": 108
+      },
+      "label_counts": {
+        "VALID": 105,
+        "LABEL_ENDPOINT_SUSPENDED": 1,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.000065",
+      "months": 108,
+      "eligible": 98,
+      "paired": 95,
+      "eligibility_counts": {
+        "ELIGIBLE": 98,
+        "INELIGIBLE": 9,
+        "UNKNOWN": 1
+      },
+      "label_counts": {
+        "VALID": 103,
+        "LABEL_ENDPOINT_SUSPENDED": 3,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.000737",
+      "months": 108,
+      "eligible": 68,
+      "paired": 66,
+      "eligibility_counts": {
+        "ELIGIBLE": 68,
+        "INELIGIBLE": 40
+      },
+      "label_counts": {
+        "VALID": 102,
+        "LABEL_ENDPOINT_SUSPENDED": 4,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.000786",
+      "months": 108,
+      "eligible": 0,
+      "paired": 0,
+      "eligibility_counts": {
+        "UNKNOWN": 108
+      },
+      "label_counts": {
+        "UNKNOWN_SOURCE_QUERY": 108
+      }
+    },
+    {
+      "code": "sz.000923",
+      "months": 108,
+      "eligible": 0,
+      "paired": 0,
+      "eligibility_counts": {
+        "UNKNOWN": 108
+      },
+      "label_counts": {
+        "UNKNOWN_SOURCE_QUERY": 108
+      }
+    },
+    {
+      "code": "sz.002313",
+      "months": 108,
+      "eligible": 85,
+      "paired": 82,
+      "eligibility_counts": {
+        "ELIGIBLE": 85,
+        "INELIGIBLE": 22,
+        "UNKNOWN": 1
+      },
+      "label_counts": {
+        "VALID": 104,
+        "LABEL_ENDPOINT_SUSPENDED": 2,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.002414",
+      "months": 108,
+      "eligible": 108,
+      "paired": 106,
+      "eligibility_counts": {
+        "ELIGIBLE": 108
+      },
+      "label_counts": {
+        "VALID": 106,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.002513",
+      "months": 108,
+      "eligible": 0,
+      "paired": 0,
+      "eligibility_counts": {
+        "UNKNOWN": 108
+      },
+      "label_counts": {
+        "UNKNOWN_SOURCE_QUERY": 108
+      }
+    },
+    {
+      "code": "sz.002630",
+      "months": 108,
+      "eligible": 98,
+      "paired": 94,
+      "eligibility_counts": {
+        "ELIGIBLE": 98,
+        "INELIGIBLE": 10
+      },
+      "label_counts": {
+        "VALID": 95,
+        "LABEL_ENDPOINT_SUSPENDED": 11,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.002649",
+      "months": 108,
+      "eligible": 108,
+      "paired": 106,
+      "eligibility_counts": {
+        "ELIGIBLE": 108
+      },
+      "label_counts": {
+        "VALID": 106,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.002760",
+      "months": 108,
+      "eligible": 75,
+      "paired": 72,
+      "eligibility_counts": {
+        "ELIGIBLE": 75,
+        "INELIGIBLE": 30,
+        "UNKNOWN": 3
+      },
+      "label_counts": {
+        "VALID": 104,
+        "LABEL_ENDPOINT_SUSPENDED": 2,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    },
+    {
+      "code": "sz.300383",
+      "months": 108,
+      "eligible": 0,
+      "paired": 0,
+      "eligibility_counts": {
+        "UNKNOWN": 108
+      },
+      "label_counts": {
+        "UNKNOWN_SOURCE_QUERY": 108
+      }
+    },
+    {
+      "code": "sz.300394",
+      "months": 108,
+      "eligible": 104,
+      "paired": 102,
+      "eligibility_counts": {
+        "ELIGIBLE": 104,
+        "INELIGIBLE": 4
+      },
+      "label_counts": {
+        "VALID": 106,
+        "PURGED_CROSS_PERIOD": 1,
+        "CENSORED_HOLDOUT": 1
+      }
+    }
+  ],
+  "definitions": {
+    "label": "adjusted_close[D+21]/adjusted_open[D+2]-1",
+    "f10": "ln(P[D-21]/P[D-126])",
+    "volatility": "60 simple daily returns; sample std ddof=1 times sqrt(252)",
+    "trend": "close/mean(last 200 closes)-1; above uses strict greater-than",
+    "history": "dates with both raw and adjusted records; explicit suspension counts; first observed is not asserted listing date",
+    "interval": "95% percentile circular 6-month block bootstrap on original month grid",
+    "development_labels": "end by 2021-12-31; no cross-period outcomes"
+  },
+  "limitations": [
+    "Fixed vendor retrospective historical cohort, not an independent point-in-time whole-market sample.",
+    "Vendor-adjusted price labels are price proxies, not investor total returns or executable trades.",
+    "Missing and censored outcomes remain unknown; no zero/cash return imputation.",
+    "No account, costs, CAGR, Sharpe, capital comparison or cost-after alpha.",
+    "2022-2024 is already-observed validation; 2025 onward remains closed."
+  ],
+  "source_status": "PARTIAL_SOURCE",
+  "study_status": "PARTIAL_SOURCE_CONDITIONAL_OBSERVED_SAMPLE",
+  "whole_cohort_confirmation": false
+}
