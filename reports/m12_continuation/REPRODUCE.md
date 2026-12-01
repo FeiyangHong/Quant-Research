@@ -17,10 +17,17 @@ python -m pytest -q -rs @m12Tests review_code/m12
 python scripts/m12_continue_collect.py --config configs/m12_market.json --continuation-config configs/m12_continuation.json --calendar tests/fixtures/m5_verified_calendar_2015_2024.json --sdk-path F:/QuantTrade/Quant-Research/work/data_probe/baostock_sdk --prior-receipt F:/QuantTrade/Quant-Research/data/raw_m12/sample_v2/SOURCE_RECEIPT.json --output F:/QuantTrade/Quant-Research/data/raw_m12/continuation_v1
 ```
 
-持有同哈希原件及前次 sample_v1/v2 祖先档案的机器，可在来源已结束后离线运行；输出目录必须不存在：
+首段发生本地写入中断，普通旧档验收失败原样保留。一次恢复只处理原1199个NOT_ATTEMPTED，沿用原绝对截止和累计预算，命令在独立审查通过后执行；不要重复执行或更换目录来重开额度：
 
 ```powershell
-python scripts/m12_continue_run.py --config configs/m12_continuation.json --source F:/QuantTrade/Quant-Research/data/raw_m12/continuation_v1 --output runs/m12_continuation_reproduced
+python scripts/m12_continue_collect.py --config configs/m12_market.json --continuation-config configs/m12_continuation.json --calendar tests/fixtures/m5_verified_calendar_2015_2024.json --sdk-path F:/QuantTrade/Quant-Research/work/data_probe/baostock_sdk --prior-receipt F:/QuantTrade/Quant-Research/data/raw_m12/continuation_v1/SOURCE_RECEIPT.json --output F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1 --engineering-recovery-manifest reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json
+```
+
+持有同哈希原件、失败首段和 sample_v1/v2 祖先档案的机器，可在来源已结束后离线运行；路径依赖原归档，应恢复其绑定路径，输出目录必须不存在。具名补证保留88已计未归档字节和未知响应，不伪造缺END：
+
+```powershell
+python scripts/m12_continue_run.py --config configs/m12_continuation.json --source F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1 --output runs/m12_continuation_reproduced
+python review_code/m12/verify_partial_outputs.py --results runs/m12_continuation_reproduced
 ```
 
 主入口会校验源/预算/计划/投影/配置哈希，保留 2,431 个日线与 108 个月末名单分区的成功、失败、隔离及未尝试状态，再使用已核实响应建本地 SQLite。每个候选仍有完整 108 月记录；缺名单整月成员未知，缺价格按实际数学依赖传播。完整长表、SQLite、原始行情与解码响应仅留本地，不在公开仓库重新分发。`ARTIFACT_HASHES.json`、来源收据和代码溯源用于绑定实际文件；公开聚合表不能替代原始行情审计。
