@@ -28,7 +28,8 @@ from quant_research.market_price_volume_partial import observations_for_code, Ma
 sha, load_json, write_json = original_runner.sha, original_runner.load_json, original_runner.write_json
 CODE_FILES = tuple(dict.fromkeys(original_runner.CODE_FILES + (
     "scripts/m12_continue_collect.py", "scripts/m12_continue_run.py",
-    "src/quant_research/market_price_volume_partial.py")))
+    "src/quant_research/market_price_volume_partial.py",
+    "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json")))
 IMPORTED_HASHES = {name: sha(ROOT / name) for name in CODE_FILES}
 
 
@@ -42,12 +43,30 @@ def audit_bundle(source, config_path, calendar_path):
     if load_json(source / "CONTINUATION_CONFIG.json", sha(config_path)) != config:
         raise ValueError("Analysis continuation configuration differs from the source registration")
     base = load_json(source / "CONFIG.json", config["base_config_sha256"])
-    prior_path = Path(receipt["prior_receipt"]["path"]).resolve()
+    extra_roots, recovery = set(), None
+    prior_reference = receipt["prior_receipt"]
+    if receipt.get("reconciliation"):
+        reference = receipt["reconciliation"]
+        registered = ROOT / "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json"
+        if reference["sha256"] != sha(registered):
+            raise ValueError("Source recovery requires the registered exact incident evidence")
+        recovery = load_json(source / reference["path"], reference["sha256"])
+        failed_path = Path(prior_reference["path"]).resolve()
+        failed = load_json(failed_path, recovery["failure_receipt_sha256"])
+        if (prior_reference["sha256"] != recovery["failure_receipt_sha256"] or
+                receipt.get("original_sample_receipt") != failed["prior_receipt"]):
+            raise ValueError("Recovery cannot substitute its original sample ancestor")
+        # The collector's explicit reconciliation audit checks the failed local
+        # write without inventing a missing END or its unarchived response.
+        # The unchanged ordinary ancestry verifier is still used for sample_v2/v1.
+        extra_roots.add(failed_path.parent)
+        prior_reference = receipt["original_sample_receipt"]
+    prior_path = Path(prior_reference["path"]).resolve()
     prior = load_json(prior_path, config["prior_receipt_sha256"])
     collector.validate_continuation(config, base, config["base_config_sha256"], sha(prior_path))
     days, calendar_hash = original_collector.load_calendar(calendar_path, base["calendar_sha256"])
     roots, _ = original_runner._ancestry(prior_path.parent, prior, config["base_config_sha256"], calendar_hash)
-    roots.add(source)
+    roots.update(extra_roots | {source})
     plan = original_collector.query_plan(base, days, "full")
     if load_json(source / "QUERY_PLAN.json", receipt["query_plan_sha256"]) != plan:
         raise ValueError("Registered full date universe cannot shrink to the observed subset")
@@ -57,7 +76,8 @@ def audit_bundle(source, config_path, calendar_path):
                 plan=success_plan, registered_plan=plan, partition_coverage=coverage,
                 source_receipt_sha256=sha(source / "SOURCE_RECEIPT.json"), config_sha256=sha(config_path),
                 calendar_sha256=calendar_hash, artifact_index_sha256=receipt["artifact_index_sha256"],
-                unknown_incomplete_response_bytes=verified["unknown_incomplete_bytes"])
+                unknown_incomplete_response_bytes=verified["unknown_incomplete_bytes"],
+                source_recovery=recovery)
 
 
 def partition_selection(plan, entries):
@@ -123,6 +143,7 @@ def run(config_path, source, output, calendar_path=None):
                      registered_partitions=2539, partition_status_counts=dict(counts),
                      partition_coverage=bundle["partition_coverage"],
                      unknown_incomplete_response_bytes=bundle["unknown_incomplete_response_bytes"],
+                     source_recovery=bundle["source_recovery"],
                      statement="Conditional observations from validated partitions; failed and unattempted dates stay unknown. No independent historical exchange/PIT completeness claim.")
         write_json(output / "DATA_AUDIT.json", audit)
         pd.DataFrame(bundle["partition_coverage"]).to_csv(output / "PARTITION_COVERAGE.csv", index=False)
@@ -184,6 +205,7 @@ def run(config_path, source, output, calendar_path=None):
             config_sha256=bundle["config_sha256"], base_config_sha256=config["base_config_sha256"],
             calendar_sha256=bundle["calendar_sha256"], source_receipt_sha256=bundle["source_receipt_sha256"],
             source_artifact_index_sha256=bundle["artifact_index_sha256"], source_path=str(bundle["source"]),
+            source_recovery_registration_sha256=sha(ROOT / "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json") if bundle["source_recovery"] else None,
             plan_sha256=sha(ROOT / "docs/M12_CONTINUATION_PLAN.md"), real_accounts=0, holdout_open=False,
             paper_live=False, data_origin="REAL_DERIVED", completed_at=datetime.now(timezone.utc).isoformat()))
         write_json(output / "RUN_STATUS.json", dict(status="COMPLETE", observation_count=summary["observation_count"],
