@@ -1,0 +1,119 @@
+{
+  "scope": "SOURCE_AND_ENGINEERING_VERIFICATION_NOT_STRATEGY_PERFORMANCE",
+  "local_code_commit": "cf8e727a7876fc6d122f34560f820dedfff1985b",
+  "source_receipt_sha256": "88b4a78db8e21a0e83014226731ca9b47a372a430fa3b2e95786081a838aa5c2",
+  "code_config_plan_hashes": {
+    "scripts/m12_collect.py": "1f0d0c975b21fcd4a1efaf797a99cf53a43805d021c369bdbc83cc3c07928521",
+    "scripts/m12_sample_gate.py": "4275b3fa9a622463c6b2ad602e0dd75948f31b4e1a99d761d8f65331b76967f0",
+    "scripts/m12_run.py": "9f28846922abcaac583218f5df257d1ecb5a6be110aa484c6efe0814e6012eda",
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832",
+    "tests/test_m12_collection.py": "bf216ca47ddc60bfda7daba5bf3373499a5207b1860064c7039fefa23f84d40c",
+    "tests/test_m12_sample_gate.py": "c6b942795106dd2b6467bddb1b8caba3427629c61a4cf72e2bbd8c2927e0181e",
+    "tests/test_m12_market_price_volume.py": "c376f8cb6c36c0b640a0328fd1989c6455adaceb5a4194d5170ee7c1ee4c2a53",
+    "tests/test_m12_runner.py": "436dc2a8d2610ce536334192f1bbf16522940589a82d4546ec1417f71d5583df",
+    "review_code/m12/test_market_price_independent.py": "0d57c2a6cef08dbb018b976f88e3c1838a4189ff553f921963baafd259276bf2",
+    "configs/m12_market.json": "641784fb4aeffb956d04f8c6fb488a628c428c3c6db0ac3e4c1d22b9abf2350f",
+    "docs/M12_PLAN.md": "895ea24832e7bd51a7ef9ce6d2bedf61c0f455ff5964086c8f4bd48ea7473862"
+  },
+  "local_test_command": "python -m pytest -q -rs tests review_code --junitxml=work/m12/local-tests.xml",
+  "local_tests": {
+    "passed": 1127,
+    "skipped": 10,
+    "warnings": 1,
+    "seconds": 142.82,
+    "skip_details": [
+      {
+        "test": "review_code.m5.test_external_accounting::test_registered_rule_artifact_hash_is_not_silently_repinned",
+        "reason": "Archived real-source builder integration unavailable; mechanism and conditional arithmetic tests still run: F:\\QuantTrade\\Quant-Research-M9\\data\\admitted_r1\\phase2_v1\\development\\calendar.json"
+      },
+      {
+        "test": "review_code.m5.test_external_financial::test_local_original_pdf_matches_recorded_digest[15b3b15df2df]",
+        "reason": "Archived original PDF unavailable; portable transcription and factor tests still run: 15b3b15df2df"
+      },
+      {
+        "test": "review_code.m5.test_external_financial::test_local_original_pdf_matches_recorded_digest[9f47aa0dc0a8]",
+        "reason": "Archived original PDF unavailable; portable transcription and factor tests still run: 9f47aa0dc0a8"
+      },
+      {
+        "test": "review_code.m5.test_external_financial::test_local_original_pdf_matches_recorded_digest[9b57ae1e21bc]",
+        "reason": "Archived original PDF unavailable; portable transcription and factor tests still run: 9b57ae1e21bc"
+      },
+      {
+        "test": "review_code.m5.test_external_financial::test_local_original_pdf_matches_recorded_digest[41d9370fd96d]",
+        "reason": "Archived original PDF unavailable; portable transcription and factor tests still run: 41d9370fd96d"
+      },
+      {
+        "test": "review_code.m5.test_external_financial::test_local_original_pdf_matches_recorded_digest[7028b0a1c7b8]",
+        "reason": "Archived original PDF unavailable; portable transcription and factor tests still run: 7028b0a1c7b8"
+      },
+      {
+        "test": "review_code.m5.test_external_financial::test_local_original_pdf_matches_recorded_digest[3ae8304f34e4]",
+        "reason": "Archived original PDF unavailable; portable transcription and factor tests still run: 3ae8304f34e4"
+      },
+      {
+        "test": "review_code.m5.test_external_market_cap::test_archived_provider_hash_and_full_rows_reproduce_selection",
+        "reason": "Archived original provider bytes absent in this checkout"
+      },
+      {
+        "test": "review_code.m6.test_independent_collector_lease::test_recovery_preserved_original_consumption_and_terminal_records",
+        "reason": "Original incident/shared collection ledger unavailable; no real-incident PASS"
+      },
+      {
+        "test": "review_code.m6.test_independent_data_gate::test_independently_hash_archived_identity_and_history_bytes",
+        "reason": "Archived original bytes unavailable; missing 175 files; no real-source PASS"
+      }
+    ],
+    "log_sha256": "7c917cefc41f819e06dd2c0f68ed699a838e7aff08cf25bf49ba94fc35344f63",
+    "xml_sha256": "9b22dffab5867a139c6233f9d1c64adf5cdfe187aa7f78f5cfd57e6fa2f705e0"
+  },
+  "actual_market_price_research_runs": 0,
+  "actual_stock_accounts": 0,
+  "human_signoffs": 0,
+  "source_daily_successes": 7,
+  "source_universe_successes": 8,
+  "source_required_queries": 16,
+  "prior_price_crosscheck": {
+    "status": "PASS",
+    "prior_receipt_sha256": "e4a9ec76409361ab2e11b44c9cba8f4edcf53b15ad4ad70d954212a464a9bd7a",
+    "matched_rows": 116,
+    "differences": []
+  },
+  "sample_gate_status": "BLOCKED_SOURCE_SAMPLE",
+  "measured_daily_seconds": {
+    "minimum": 11.72083,
+    "median": 28.99937,
+    "maximum": 51.97363,
+    "mean": 27.248867,
+    "dates": 7
+  },
+  "serial_daily_extrapolation_hours": {
+    "minimum": 7.914816036111111,
+    "median": 19.582630130555554,
+    "mean": 18.40055435472222,
+    "maximum": 35.096637369444444,
+    "conservative_gate_including_universe": 44.23079671180555,
+    "meaning": "Scenario extrapolations from seven observations, not guaranteed runtimes; monthly snapshots/retries/analysis extra except gate"
+  },
+  "assertions_passed": [
+    "Bounded cumulative request ledger",
+    "Raw-to-price-only projections and date/duplicate guards",
+    "Seven successful daily/snapshot allowed-identity sets agree",
+    "116 prior price rows agree across available columns",
+    "Unknown identity sz.302132 retained",
+    "Final holdout closed",
+    "Independent synthetic rank/clock/chain/budget counterexamples"
+  ],
+  "assertions_not_passed": [
+    "2017-01-26 complete daily response",
+    "Full collection within registered time budget",
+    "2431 daily and 108 month-end partitions",
+    "Independent historical exchange census",
+    "Full-market signal IC or any account performance"
+  ],
+  "independent_review_sha256": "ec911b8690158a4dc982e475670dd03a144d7d9204a17306cc935c8f716c461d",
+  "sample_gate_command": "python scripts/m12_sample_gate.py --config configs/m12_market.json --calendar tests/fixtures/m5_verified_calendar_2015_2024.json --receipt F:/QuantTrade/Quant-Research/data/raw_m12/sample_v2/SOURCE_RECEIPT.json --active-hours-used 3.2 --m11-receipt F:/QuantTrade/Quant-Research/data/raw_m11/m11_price_volume_v3/SOURCE_RECEIPT.json --output work/m12/source_gate_v2.json",
+  "frozen_history_check": "git diff --name-only 1f7da5613098f3df47448d339e7f9d2aad1bd01b -- docs/STRATEGY_SPEC.md configs/m11_price_volume.json reports/m11_price_volume reports/real_data_phase3 reports/m9_risk; returned empty",
+  "ci": "Read actual final-HEAD workflow on PR5; local results are not represented as CI results."
+}

@@ -1,0 +1,199 @@
+{
+  "study_id": "M12_MARKET_PRICE_VOLUME_V1",
+  "status": "BLOCKED_SOURCE_SAMPLE",
+  "config_sha256": "641784fb4aeffb956d04f8c6fb488a628c428c3c6db0ac3e4c1d22b9abf2350f",
+  "sample_receipt_sha256": "88b4a78db8e21a0e83014226731ca9b47a372a430fa3b2e95786081a838aa5c2",
+  "author_type": "AGENT_ENGINEERING_GATE_NOT_HUMAN_SIGNOFF",
+  "source_used": {
+    "connect": 16,
+    "saved_response_bytes": 6435928,
+    "send_msg": 61,
+    "source_attempts": 77
+  },
+  "sample_dates": [
+    "2015-01-05",
+    "2016-01-04",
+    "2017-01-26",
+    "2018-11-16",
+    "2020-07-31",
+    "2022-04-08",
+    "2023-07-18",
+    "2024-12-31"
+  ],
+  "samples": [
+    {
+      "date": "2015-01-05",
+      "daily_rows": 2595,
+      "universe_rows": 3232,
+      "allowed_daily_rows": 2594,
+      "allowed_universe_rows": 2594,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 253,
+        "st_rows": 46,
+        "unknown_volume": 3,
+        "unknown_amount": 3
+      },
+      "errors": []
+    },
+    {
+      "date": "2016-01-04",
+      "daily_rows": 2811,
+      "universe_rows": 3514,
+      "allowed_daily_rows": 2810,
+      "allowed_universe_rows": 2810,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 262,
+        "st_rows": 54,
+        "unknown_volume": 2,
+        "unknown_amount": 2
+      },
+      "errors": []
+    },
+    {
+      "date": "2018-11-16",
+      "daily_rows": 3563,
+      "universe_rows": 4315,
+      "allowed_daily_rows": 3562,
+      "allowed_universe_rows": 3562,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 41,
+        "st_rows": 86
+      },
+      "errors": []
+    },
+    {
+      "date": "2020-07-31",
+      "daily_rows": 3923,
+      "universe_rows": 4810,
+      "allowed_daily_rows": 3779,
+      "allowed_universe_rows": 3779,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 28,
+        "st_rows": 212
+      },
+      "errors": []
+    },
+    {
+      "date": "2022-04-08",
+      "daily_rows": 4687,
+      "universe_rows": 5909,
+      "allowed_daily_rows": 4279,
+      "allowed_universe_rows": 4279,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 16,
+        "st_rows": 179,
+        "unknown_volume": 16,
+        "unknown_amount": 16
+      },
+      "errors": []
+    },
+    {
+      "date": "2023-07-18",
+      "daily_rows": 5020,
+      "universe_rows": 6371,
+      "allowed_daily_rows": 4476,
+      "allowed_universe_rows": 4476,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 12,
+        "st_rows": 132,
+        "unknown_volume": 12,
+        "unknown_amount": 12
+      },
+      "errors": []
+    },
+    {
+      "date": "2024-12-31",
+      "daily_rows": 5122,
+      "universe_rows": 6695,
+      "allowed_daily_rows": 4540,
+      "allowed_universe_rows": 4540,
+      "only_daily": [],
+      "only_universe": [],
+      "unknown_daily_identities": [
+        "sz.302132"
+      ],
+      "counts": {
+        "suspended_rows": 14,
+        "st_rows": 128,
+        "unknown_volume": 14,
+        "unknown_amount": 14
+      },
+      "errors": []
+    }
+  ],
+  "crosscheck": {
+    "status": "PASS",
+    "prior_receipt_sha256": "e4a9ec76409361ab2e11b44c9cba8f4edcf53b15ad4ad70d954212a464a9bd7a",
+    "matched_rows": 116,
+    "differences": []
+  },
+  "blockers": [
+    {
+      "date": "2017-01-26",
+      "kind": "daily",
+      "status": "FAILED",
+      "fields": [
+        "date",
+        "code",
+        "open",
+        "high",
+        "low",
+        "close",
+        "preclose",
+        "volume",
+        "amount",
+        "adjustflag",
+        "tradestatus",
+        "pctChg",
+        "isST"
+      ],
+      "affected_path": "HISTORICAL_UNIVERSE_AND_F10_PRICE_RESEARCH",
+      "error": "SDK returned no decoded response; partial pagination is not success"
+    },
+    {
+      "kind": "ESTIMATED_ACTIVE_TIME_LIMIT",
+      "used_hours": 3.2
+    }
+  ],
+  "estimates": {
+    "source_calls": 2960,
+    "additional_bytes": 2913521203,
+    "additional_hours": 44.23079671180555,
+    "basis": "Maximum successful fixed-date daily sample with 25% margin; four pages per monthly universe; no fabricated estimate if none succeeds"
+  },
+  "active_hours_used": 3.2,
+  "real_account_runs": 0,
+  "identity_scope": "VENDOR_HISTORICAL_FRAME_NOT_INDEPENDENT_EXCHANGE_CENSUS",
+  "measured_decoded_bytes_not_wire": true,
+  "market_outcome_selection": false
+}

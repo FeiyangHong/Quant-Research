@@ -1,4 +1,14 @@
-# 当前交接：M11量价信号有限研究（2026-12-01）
+# 当前交接：M12全市场量价路线，来源样本与时间门禁未通过
+
+先读[M12结果](../reports/m12_market/RESULTS.md)、[计划](M12_PLAN.md)、[实际来源门禁](../reports/m12_market/SOURCE_GATE.json)、[独立核验](../reports/m12_market/INDEPENDENT_REVIEW.md)、[运行说明](../reports/m12_market/REPRODUCE.md)和[下一数据输入规格](../reports/m12_market/SOURCE_DELIVERY_REQUIREMENTS.md)。安全工作目录F:/QuantTrade/Quant-Research-M9，分支codex/m12-market-price-volume，公开基线188b1d19；本地/公开登记等树映射见REGISTRATION_COMMITS.json。先读最新远端增量，不覆盖或回退旧档。
+
+用户已授权从20股试点推进历史全池量价研究，不再把旧四股缺口或R2财务/人验当作前置。实际得到8/8历史名单与7/8全市场日线，共27,721证券日记录，116旧原价行复核一致；2017-01-26日线在允许的第三次仍未完整返回。七成功批次中位耗时29秒，仅日线线性外推约19.58小时；冻结保守门禁估计44.23小时，均非实际已耗时间。本轮停止SOURCE_SAMPLE_AND_TIME_GATE_FAILED，不发第四次，不自动开同源新pilot。
+
+采集累计77次已知等价/6,435,928保存解码字节（v1的56次完整继承，v2只增21）；另5次文档查询/阅读和1次RQData访问元数据计入总83等价，底层HTTP/RQ RPC及wire未知。RQ当前教育网限制，无行情/财务调用。数据、身份302、停牌及空量额不造值；当前原始来源并未完成2015—2024全历史。
+
+生产入口、SQLite流式研究、独立oracle和本地1127通过/10旧档案跳过已交付；真实M12价格信号分析0、股票账户0，IC/CI/收益null。不能用sample目录运行full、把七日称全历史，或把旧M1120股结果称全市场结论。下一实际输入优先是用户已有校园权限内稳定历史量价及历史身份导出，具体字段/日期见规格；不是新财报、新闻或更多手工卡。原ETF/M10/M11结果、R2/R3、2025以后留出、采购和paper/live保持。最终远端SHA和真实CI按PR5/交付回复核验，不自动合并。
+
+# 历史交接：M11量价信号有限研究（2026-12-01）
 
 先读[M11结果](../reports/m11_price_volume/RESULTS.md)、[冻结计划](M11_PLAN.md)、[数据审计](../reports/m11_price_volume/DATA_AUDIT.json)、[核验](../reports/m11_price_volume/VERIFICATION.json)与[独立检查](../reports/m11_price_volume/INDEPENDENT_REVIEW.md)。当前路线由用户改为价格/量额/趋势/风险，不含财务、新闻、行业分类，不是R2/R3删门槛。
 
