@@ -1,0 +1,33 @@
+{
+  "public_base": "188b1d19d4fbdf987a12306140852231d1671fdf",
+  "local_base": "1f7da5613098f3df47448d339e7f9d2aad1bd01b",
+  "base_tree": "57287d97ebc1049dbed5f2237b11b0d097e92929",
+  "publication_method": "GitHub API exact-tree commits; preserved local registration history; no force/reset/private ancestors",
+  "registration_commits": [
+    {
+      "local": "feee65fbe7664bd72f9200edf8e45d342e2c82f7",
+      "remote": "a7fd6be85c87b5538f1c63c3ce5b75b472841c75",
+      "tree": "b9a4649d53e2e6c0a01d68f74b53791567d40a26"
+    },
+    {
+      "local": "5402b0af67cf8aa0cbae0bae9df3516cf279e80f",
+      "remote": "5704b10fae07713c383878de1262cd40cd2859ae",
+      "tree": "3d8675b37e7e62ecb1d102ed4c393a31a641bf55"
+    },
+    {
+      "local": "1cebedc1963bc35d82a37fbc995b2449fa4ffd7b",
+      "remote": "1f7fc1a57259e5ff4c3c4b95b19ef8b45dcc19a3",
+      "tree": "5c6e00bfedfac0e91c98b05debc88c668b021519"
+    },
+    {
+      "local": "a302ccf07bde020504e2c69c88e7e045a9dcc9c3",
+      "remote": "9c489d2044a95809c4ab5c142b2198b70b26e245",
+      "tree": "57d9cb8af84ceeff8942d7d6ca486bf825281897"
+    },
+    {
+      "local": "1217f64b9f97eb968707f7cc76b89774cd5f9912",
+      "remote": "857fe402224be1205eecf4f3638ef719424760dd",
+      "tree": "0b37c2dd832a1fe81bc332ec3d864839ac24a610"
+    }
+  ]
+}

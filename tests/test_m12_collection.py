@@ -18,6 +18,8 @@ CALENDAR = ROOT / "tests/fixtures/m5_verified_calendar_2015_2024.json"
 def prepared(tmp_path, monkeypatch):
     monkeypatch.setattr(m.time, "sleep", lambda _: None)
     config = json.loads((ROOT / "configs/m12_market.json").read_text(encoding="utf-8"))
+    config.pop("transport", None)
+    config["limits"]["sample_source_attempts"] = 56
     path = tmp_path / "config.json"
     path.write_text(json.dumps(config), encoding="utf-8")
     _, receipt = m.initialize(path, CALENDAR, tmp_path / "sample", "sample")
@@ -260,3 +262,172 @@ def test_ten_consecutive_failed_market_attempts_stop(prepared):
     assert state["transport_failure_streak"] == 10
     assert len([event for event in events if isinstance(event, tuple)]) == 10
     assert state["used"]["source_attempts"] <= 56
+
+
+def legacy_timeout_sample(prepared):
+    """A synthetic prior ledger with six failed pairs and a seventh unsent dispatch."""
+    config, path, receipt = prepared
+    sdk, sock, context, _ = fake_sdk()
+    original = sock.send_msg
+    sock.send_msg = receipt.wrap(lambda message: None if message.startswith("daily ") else original(message),
+                                 "send_msg", minimum_interval=0)
+
+    def save_query(query, attempts):
+        entry = {"query": query, "attempts": []}
+        for attempt in attempts:
+            payload = m.query_once(sdk, query, receipt, attempt)
+            raw = f"attempts/{m.query_id(query)}_{attempt}.json"
+            item = {"attempt": attempt, "status": payload["status"], "retryable": payload["retryable"],
+                    "raw_path": raw, "sha256": m.immutable(receipt.output / raw, m.encoded(payload)),
+                    "row_count": payload["row_count"]}
+            entry["attempts"].append(item)
+            entry.update(item)
+        m.atomic_json(receipt.output / "queries" / (m.query_id(query) + ".json"), entry)
+        return entry
+
+    for day in m.SAMPLE_DATES[:6]:
+        save_query({"kind": "daily", "date": day}, [1, 2])
+        save_query({"kind": "universe", "date": day}, [1])
+    seventh = {"kind": "daily", "date": m.SAMPLE_DATES[6]}
+    entry = save_query(seventh, [1])
+    receipt.context = {"kind": "connect_fixture"}
+    while receipt.state["used"]["source_attempts"] < 56:
+        receipt.wrap(lambda: None, "connect", minimum_interval=0)()
+    payload = m.query_once(sdk, seventh, receipt, 2)
+    raw = "attempts/daily_2023-07-18_2.json"
+    blocked = {"attempt": 2, "status": payload["status"], "retryable": False,
+               "raw_path": raw, "sha256": m.immutable(receipt.output / raw, m.encoded(payload)), "row_count": 0}
+    entry["attempts"].append(blocked)
+    entry.update(blocked)
+    m.atomic_json(receipt.output / "queries/daily_2023-07-18.json", entry)
+    receipt.state.update(status="BUDGET_STOP", transport_failure_streak=1, ended_at=m.now())
+    receipt.save()
+    m.finish_index(receipt)
+    amended = json.loads((ROOT / "configs/m12_market.json").read_text(encoding="utf-8"))
+    amended["transport"]["prior_timeout_retry"]["prior_receipt_sha256"] = m.digest(receipt.path.read_bytes())
+    revised = path.with_name("amended.json")
+    revised.write_text(json.dumps(amended), encoding="utf-8")
+    return amended, revised, receipt
+
+
+def test_registered_revision_inherits_budget_and_only_allowed_extra_attempts(prepared, tmp_path):
+    amended, revised, prior = legacy_timeout_sample(prepared)
+    prior_bytes = prior.path.read_bytes()
+    _, receipt = m.initialize(revised, CALENDAR, tmp_path / "revision", "sample", prior.path)
+    assert receipt.state["used"]["source_attempts"] == 56
+    assert receipt.state["transport_failure_streak"] == 1
+    assert "budget_stop" not in receipt.state
+    assert receipt.state["prior_budget_stop"] == "SOURCE_ATTEMPT_LIMIT"
+    records = m.query_records(receipt.output)
+    seventh = records["daily_2023-07-18"]
+    assert seventh["attempts"][1]["source_send_msg_calls"] == 0
+    assert seventh["attempts"][1]["query_attempt_consumed"] is False
+    assert m.next_attempt(seventh, receipt) == 3
+    sdk, sock, context, events = fake_sdk()
+    state = m.collect(amended, receipt, sdk, sock, context)
+    assert state["status"] == "COMPLETE"
+    queried = [e for e in events if isinstance(e, tuple)]
+    assert len(queried) == 10
+    assert all(("universe", day) not in queried for day in m.SAMPLE_DATES[:6])
+    assert all(queried.count(("daily", day)) == 1 for day in m.SAMPLE_DATES)
+    assert state["used"]["source_attempts"] == 56 + 13
+    assert prior.path.read_bytes() == prior_bytes
+    assert m.digest((receipt.output / "PRIOR_CONFIG.json").read_bytes()) == prior.state["config_sha256"]
+
+
+def test_revision_rejects_scope_changes_and_requires_bound_prior(prepared, tmp_path):
+    amended, revised, prior = legacy_timeout_sample(prepared)
+    with pytest.raises(ValueError, match="prior receipt"):
+        m.initialize(revised, CALENDAR, tmp_path / "reset", "sample")
+    amended["trend_window"] += 1
+    revised.write_text(json.dumps(amended), encoding="utf-8")
+    with pytest.raises(ValueError, match="amendment"):
+        m.initialize(revised, CALENDAR, tmp_path / "changed", "sample", prior.path)
+
+
+def test_same_cap_stop_is_not_cleared_and_sample_96_blocks_before_call(prepared, tmp_path):
+    amended, revised, prior = legacy_timeout_sample(prepared)
+    _, same = m.initialize(prepared[1], CALENDAR, tmp_path / "same", "sample", prior.path)
+    assert same.state["budget_stop"] == "SOURCE_ATTEMPT_LIMIT"
+    _, receipt = m.initialize(revised, CALENDAR, tmp_path / "larger", "sample", prior.path)
+    receipt.state["used"]["source_attempts"] = 95
+    called = []
+    wrapped = receipt.wrap(lambda: called.append(True) or "body", "send_msg", minimum_interval=0)
+    wrapped()
+    with pytest.raises(m.BudgetStop):
+        wrapped()
+    assert called == [True]
+    assert receipt.state["used"]["source_attempts"] == 96
+
+
+def test_approved_extra_attempt_exhaustion_and_full_normal_limit(prepared, tmp_path):
+    amended, revised, prior = legacy_timeout_sample(prepared)
+    _, receipt = m.initialize(revised, CALENDAR, tmp_path / "revision", "sample", prior.path)
+    records = m.query_records(receipt.output)
+    first = records["daily_2015-01-05"]
+    assert m.next_attempt(first, receipt) == 3
+    first["attempts"].append({"attempt": 3, "query_attempt_consumed": True, "retryable": True})
+    assert m.next_attempt(first, receipt) is None
+    receipt.state["stage"] = "full"
+    assert m.next_attempt(records["daily_2016-01-04"], receipt) is None
+    seventh = records["daily_2023-07-18"]
+    seventh["attempts"].append({"attempt": 3, "query_attempt_consumed": True, "retryable": True})
+    assert m.next_attempt(seventh, receipt) is None
+
+
+def test_partial_socket_receive_metrics_survive_swallowed_timeout(prepared, monkeypatch):
+    _, _, receipt = prepared
+    clock = [0.0]
+    monkeypatch.setattr(m.time, "monotonic", lambda: clock[0])
+    timeout_values = []
+    pieces = iter([b"partial"])
+
+    def receive(size):
+        clock[0] += 20
+        try:
+            return next(pieces)
+        except StopIteration:
+            raise TimeoutError("idle timeout")
+
+    guard = m.GuardSocket(SimpleNamespace(settimeout=timeout_values.append, send=lambda data: len(data), recv=receive))
+    receipt.socket_context = SimpleNamespace(default_socket=guard)
+
+    def sdk_swallow():
+        guard.send(b"query")
+        guard.recv(8192)
+        try:
+            guard.recv(8192)
+        except TimeoutError:
+            return None
+
+    with pytest.raises(m.ReceiveFailure):
+        receipt.wrap(sdk_swallow, "send_msg", minimum_interval=0)()
+    metrics = receipt.state["last_request"]["socket_receive"]
+    assert metrics["socket_payload_received_bytes"] == 7
+    assert metrics["recv_calls"] == 2
+    assert metrics["idle_socket_seconds"] == 25 and metrics["message_deadline_seconds"] == 60
+    assert metrics["last_error"]["type"] == "TimeoutError"
+    assert receipt.state["used"]["saved_response_bytes"] == 0
+    assert timeout_values == [25, 25, 25]
+
+
+@pytest.mark.parametrize("field,value", [("source_attempts", -1), ("source_attempts", 2),
+                                         ("saved_response_bytes", 0), ("send_msg", 0)])
+def test_resume_rejects_cumulative_counter_tampering(prepared, tmp_path, field, value):
+    config, path, sample = prepared
+    sdk, sock, context, _ = fake_sdk()
+    m.collect(config, sample, sdk, sock, context)
+    sample.state["used"][field] = value
+    sample.save()
+    with pytest.raises(ValueError, match="Accounting"):
+        m.initialize(path, CALENDAR, tmp_path / "invalid_counters", "sample", sample.path)
+
+
+def test_byte_stop_never_cleared_by_transport_amendment(prepared, tmp_path):
+    amended, revised, prior = legacy_timeout_sample(prepared)
+    prior.state["budget_stop"] = "SAVED_RESPONSE_BYTE_LIMIT"
+    prior.save()
+    amended["transport"]["prior_timeout_retry"]["prior_receipt_sha256"] = m.digest(prior.path.read_bytes())
+    revised.write_text(json.dumps(amended), encoding="utf-8")
+    _, resumed = m.initialize(revised, CALENDAR, tmp_path / "bytes_still_stopped", "sample", prior.path)
+    assert resumed.state["budget_stop"] == "SAVED_RESPONSE_BYTE_LIMIT"

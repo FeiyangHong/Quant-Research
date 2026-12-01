@@ -6,6 +6,8 @@ production rank function for its expected value.
 """
 from copy import deepcopy
 from decimal import Decimal
+import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -218,3 +220,137 @@ def test_development_purge_and_final_holdout_are_not_bridged(example):
     extra["date"] = "2025-01-02"
     with pytest.raises(ValueError, match="holdout|pre-2025|registered"):
         observations_for_code(pd.concat([raw, extra]), code, days + ["2025-01-02"], members, config)
+
+
+def _sample_gate():
+    spec = importlib.util.spec_from_file_location("independent_m12_gate", ROOT / "scripts/m12_sample_gate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _sample_artifacts(tmp_path, mutation=None):
+    """Self-consistently rehash invented artifacts, so semantic checks matter."""
+    def put(name, value):
+        data = json.dumps(value).encode("utf-8")
+        (tmp_path / name).write_bytes(data)
+        return hashlib.sha256(data).hexdigest()
+
+    fields = ["date", "code", "open", "high", "low", "close", "preclose", "volume", "amount",
+              "adjustflag", "tradestatus", "pctChg", "isST"]
+    query = {"kind": "universe" if mutation == "universe_echo" else "daily", "date": "2020-07-31"}
+    if query["kind"] == "daily":
+        values = ["2020-07-31", "sz.000001", "100", "101", "99", "100", "100", "400000", "40000000", "3", "1", "0", "0"]
+        payload = {"query": deepcopy(query), "status": "SUCCESS", "fields": fields + ["peTTM"],
+                   "rows": [values + ["9999"]], "response_day": None}
+        if mutation == "duplicate":
+            payload["rows"].append(payload["rows"][0].copy())
+    else:
+        payload = {"query": deepcopy(query), "status": "SUCCESS", "fields": ["code", "tradeStatus", "code_name"],
+                   "rows": [["sz.000001", "1", "INVENTED_NAME"]], "response_day": "2024-12-31"}
+    if mutation == "raw_scope":
+        payload["query"]["date"] = "2024-12-31"
+    raw_hash = put("raw.json", payload)
+    manifest = {"query": query, "status": "SUCCESS", "raw_path": "raw.json", "sha256": raw_hash}
+    if query["kind"] == "daily":
+        projected = {"query": deepcopy(query), "source_raw_sha256": raw_hash,
+                     "fields": fields, "rows": [row[:len(fields)] for row in payload["rows"]]}
+        if mutation == "projection":
+            projected["rows"][0][fields.index("close")] = "102"
+            projected["rows"][0][fields.index("high")] = "103"
+        manifest.update(projected_path="projection.json", projected_sha256=put("projection.json", projected))
+    manifest_hash = put("manifest.json", manifest)
+    key = query["kind"] + "_" + query["date"]
+    index = {"queries": {key: {"manifest_path": "manifest.json", "sha256": manifest_hash}},
+             "request_ledger": {"path": "REQUESTS.jsonl", "sha256": None}}
+    index_hash = put("index.json", index)
+    put("receipt.json", {"status": "STOPPED", "artifact_index_path": "index.json", "artifact_index_sha256": index_hash})
+    return tmp_path / "receipt.json"
+
+
+def test_gate_accepts_matching_raw_price_projection_without_using_extra_valuation_field(tmp_path):
+    _, records = _sample_gate().records(_sample_artifacts(tmp_path))
+    record = records["daily_2020-07-31"]
+    assert "peTTM" in record["payload"]["fields"]
+    assert "peTTM" not in record["projection"]["fields"]
+    assert record["projection"]["rows"][0][5] == "100"
+
+
+@pytest.mark.parametrize("mutation,reason", [
+    ("projection", "Projected values differ"),
+    ("duplicate", "duplicate security code"),
+    ("raw_scope", "payload/query scope mismatch"),
+    ("universe_echo", "echo the requested date"),
+])
+def test_gate_rejects_semantically_wrong_artifacts_even_with_matching_new_hashes(tmp_path, mutation, reason):
+    receipt = _sample_artifacts(tmp_path, mutation)
+    with pytest.raises(ValueError, match=reason):
+        _sample_gate().records(receipt)
+
+
+@pytest.mark.parametrize("hours", [-.1, float("nan"), float("inf"), 11.0])
+def test_gate_invalid_activity_hours_cannot_bypass_cumulative_cap(tmp_path, hours):
+    with pytest.raises(ValueError, match="Active session consumption"):
+        _sample_gate().audit(ROOT / "configs/m12_market.json", tmp_path / "unread_calendar.json",
+                             tmp_path / "unread_receipt.json", hours)
+
+
+def _collector():
+    _sample_gate()  # establishes the script import path, without loading an SDK
+    return importlib.import_module("m12_collect")
+
+
+def _invented_accounting():
+    query = {"kind": "daily", "date": "2020-07-31", "attempt": 1}
+    events = [
+        {"event": "START", "id": 1, "observable": "connect", "query": {}},
+        {"event": "END", "id": 1, "observable": "connect", "query": {}, "response_bytes": 0},
+        {"event": "START", "id": 2, "observable": "send_msg", "query": query},
+        {"event": "END", "id": 2, "observable": "send_msg", "query": query, "response_bytes": 7},
+    ]
+    receipt = {"session_start_used": {"source_attempts": 0, "connect": 0, "send_msg": 0,
+                                      "saved_response_bytes": 0},
+               "used": {"source_attempts": 2, "connect": 1, "send_msg": 1, "saved_response_bytes": 7}}
+    return receipt, events
+
+
+def test_resume_accounting_accepts_exact_observed_consumption(tmp_path):
+    prior, events = _invented_accounting()
+    _collector().verify_accounting(tmp_path / "receipt.json", prior, events)
+
+
+@pytest.mark.parametrize("field,value", [("source_attempts", 1), ("connect", 0),
+                                         ("send_msg", 0), ("saved_response_bytes", 6)])
+def test_resume_rejects_lowered_cumulative_usage_despite_intact_ledger(tmp_path, field, value):
+    prior, events = _invented_accounting()
+    prior["used"][field] = value
+    with pytest.raises(ValueError, match="Accounting"):
+        _collector().verify_accounting(tmp_path / "receipt.json", prior, events)
+
+
+def test_resume_rejects_duplicate_completion_and_unfinished_consumption(tmp_path):
+    prior, events = _invented_accounting()
+    for changed in (events + [events[-1]], events[:-1]):
+        with pytest.raises(ValueError, match="Accounting"):
+            _collector().verify_accounting(tmp_path / "receipt.json", prior, changed)
+
+
+def test_retry_policy_preserves_success_and_counts_actual_dispatch_not_unsent_ordinal():
+    from types import SimpleNamespace
+    module = _collector()
+    authorized = {"kind": "daily", "date": "2015-01-05"}
+    state = SimpleNamespace(state={"stage": "sample", "transport_amendment": {
+        "retry_query_ids": ["daily_2015-01-05"]}})
+    failed = lambda ordinal: {"attempt": ordinal, "retryable": True, "query_attempt_consumed": True}
+    entry = {"query": authorized, "status": "FAILED", "attempts": [failed(1), failed(2)]}
+    assert module.next_attempt(entry, state) == 3
+    entry["attempts"].append(failed(3))
+    assert module.next_attempt(entry, state) is None
+    entry["status"] = "SUCCESS"
+    entry["attempts"] = []
+    assert module.next_attempt(entry, state) is None
+    normal = {"query": {"kind": "daily", "date": "2023-07-18"}, "status": "BUDGET_STOP",
+              "attempts": [failed(1), {"attempt": 2, "retryable": True, "query_attempt_consumed": False}]}
+    assert module.next_attempt(normal, state) == 3  # actual second query, retained dispatch ordinal
+    normal["attempts"].append(failed(3))
+    assert module.next_attempt(normal, state) is None

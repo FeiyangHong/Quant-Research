@@ -45,10 +45,23 @@ def validate_config(config):
         if config.get(name) is not False:
             raise ValueError("Holdout, paper/live, and account permissions must stay false")
     limits = config.get("limits", {})
-    for key, cap in (("source_attempts", 3192), ("sample_source_attempts", 56),
+    for key, cap in (("source_attempts", 3192), ("sample_source_attempts", 96),
                      ("saved_response_bytes", 3 * 1024 ** 3)):
         if type(limits.get(key)) is not int or not 0 < limits[key] <= cap:
             raise ValueError("Invalid frozen limit: " + key)
+    transport = config.get("transport")
+    if transport is not None:
+        retry = transport.get("prior_timeout_retry", {})
+        if (set(transport) != {"idle_socket_seconds", "message_deadline_seconds", "normal_max_query_attempts", "prior_timeout_retry"}
+                or transport.get("idle_socket_seconds") != 25 or transport.get("message_deadline_seconds") != 60
+                or transport.get("normal_max_query_attempts") != 2
+                or set(retry) != {"prior_receipt_sha256", "query_ids", "max_total_query_attempts"}
+                or retry.get("query_ids") != ["daily_" + day for day in SAMPLE_DATES[:6]]
+                or retry.get("max_total_query_attempts") != 3
+                or not re.fullmatch(r"[0-9a-f]{64}", str(retry.get("prior_receipt_sha256", "")))):
+            raise ValueError("Only the registered 25s/60s transport correction is supported")
+    if limits["sample_source_attempts"] > 56 and transport is None:
+        raise ValueError("Larger sample cap requires the registered transport correction")
     prior = config.get("prior_global_used", {})
     if prior.get("source_attempts") != 186 or prior.get("saved_response_bytes") != 44148293:
         raise ValueError("Existing global consumption must not reset")
@@ -108,6 +121,7 @@ class Receipt(safety.Receipt):
     def __init__(self, output, state=None):
         super().__init__(output, state)
         self.ledger = self.output / "REQUESTS.jsonl"
+        self.socket_context = None
 
     def before(self, observable):
         limits, used = self.state["limits"], self.state["used"]
@@ -140,6 +154,9 @@ class Receipt(safety.Receipt):
         data = response.encode("utf-8") if isinstance(response, str) else b""
         event = dict(previous, event="END", ended_at=now(), status="ERROR" if error else "RETURNED",
                      response_bytes=len(data), error=error)
+        current_socket = getattr(self.socket_context, "default_socket", None)
+        if previous["observable"] == "send_msg" and isinstance(current_socket, GuardSocket):
+            event["socket_receive"] = current_socket.metrics()
         if data:
             event.update(raw_path=f"decoded_responses/{request_id:06d}.txt", sha256=digest(data))
         self.state["used"]["saved_response_bytes"] += len(data)
@@ -182,12 +199,73 @@ def finish_index(receipt):
     receipt.save()
 
 
-def _inherit(prior_path, config_hash, config):
+def compatible_amendment(prior, prior_hash, old_config, config, stage):
+    """The sole registered cross-config continuation; all research fields stay fixed."""
+    before, after = copy.deepcopy(old_config), copy.deepcopy(config)
+    old_transport, new_transport = before.pop("transport", None), after.pop("transport", None)
+    old_cap = before["limits"].pop("sample_source_attempts")
+    new_cap = after["limits"].pop("sample_source_attempts")
+    if (stage != "sample" or prior["stage"] != "sample" or before != after
+            or old_transport is not None or new_transport is None or old_cap != 56 or new_cap != 96
+            or new_transport["prior_timeout_retry"]["prior_receipt_sha256"] != prior_hash):
+        raise ValueError("Only the hash-bound registered sample transport/cap amendment may change configuration")
+    return {"prior_receipt_sha256": prior_hash, "prior_config_sha256": prior["config_sha256"],
+            "sample_cap_before": old_cap, "sample_cap_after": new_cap,
+            "retry_query_ids": new_transport["prior_timeout_retry"]["query_ids"],
+            "reason": "Legacy 12-second message timeouts; no research parameter change"}
+
+
+def verify_accounting(prior_path, prior, events):
+    """Reconcile cumulative counters to the ancestor and this session's durable ledger."""
+    base = prior.get("session_start_used", {})
+    ancestor = prior.get("prior_receipt")
+    if ancestor:
+        archived = (prior_path.parent / ancestor["archived_copy"]).read_bytes()
+        if digest(archived) != ancestor["sha256"] or digest(Path(ancestor["path"]).read_bytes()) != ancestor["sha256"]:
+            raise ValueError("Accounting ancestor receipt hash mismatch")
+        if base != json.loads(archived)["used"]:
+            raise ValueError("Accounting session base does not equal ancestor used budget")
+    elif any(base.values()):
+        raise ValueError("Initial accounting session must start at zero")
+    used = prior["used"]
+    if any(type(v) is not int or v < 0 for counters in (base, used) for v in counters.values()):
+        raise ValueError("Accounting counters must be nonnegative integers")
+    starts = [e for e in events if e.get("event") == "START"]
+    ends = [e for e in events if e.get("event") == "END"]
+    ids = [e["id"] for e in starts]
+    expected = list(range(base.get("source_attempts", 0) + 1, used["source_attempts"] + 1))
+    end_ids = [e["id"] for e in ends]
+    if ids != expected or len(end_ids) != len(set(end_ids)) or set(end_ids) != set(ids):
+        raise ValueError("Accounting request ledger is incomplete or disagrees with used attempts")
+    start_by_id = {e["id"]: e for e in starts}
+    for event in ends:
+        first = start_by_id[event["id"]]
+        if (event["observable"] != first["observable"] or event["query"] != first["query"]
+                or type(event["response_bytes"]) is not int or event["response_bytes"] < 0):
+            raise ValueError("Accounting END event does not match its START")
+    for observable in ("connect", "send_msg"):
+        if used.get(observable, 0) != base.get(observable, 0) + sum(e["observable"] == observable for e in starts):
+            raise ValueError("Accounting observable counter mismatch")
+    if used["saved_response_bytes"] != base.get("saved_response_bytes", 0) + sum(e["response_bytes"] for e in ends):
+        raise ValueError("Accounting decoded-byte counter mismatch")
+
+
+def _inherit(prior_path, config_hash, config, stage):
     data = prior_path.read_bytes()
     prior = json.loads(data)
-    if (prior.get("config_sha256") != config_hash or prior.get("study_id") != config["study_id"]
-            or prior.get("status") in {"REGISTERED", "RUNNING"} or prior.get("limits") != config["limits"]):
+    old_config_bytes = (prior_path.parent / "CONFIG.json").read_bytes()
+    if digest(old_config_bytes) != prior.get("config_sha256"):
+        raise ValueError("Prior configuration hash mismatch")
+    old_config = json.loads(old_config_bytes)
+    if (prior.get("study_id") != config["study_id"] or prior.get("status") in {"REGISTERED", "RUNNING"}
+            or prior.get("limits") != old_config["limits"]):
         raise ValueError("A stopped matching M12 receipt is required; used budgets cannot reset")
+    amendment = None
+    if prior["config_sha256"] != config_hash:
+        amendment = compatible_amendment(prior, digest(data), old_config, config, stage)
+        amendment["config_sha256"] = config_hash
+    elif prior["limits"] != config["limits"]:
+        raise ValueError("Frozen limits mismatch")
     index_bytes = (prior_path.parent / prior["artifact_index_path"]).read_bytes()
     if digest(index_bytes) != prior["artifact_index_sha256"]:
         raise ValueError("Prior artifact index hash mismatch")
@@ -195,6 +273,16 @@ def _inherit(prior_path, config_hash, config):
     ledger = index["request_ledger"]
     if ledger["sha256"] is not None and digest((prior_path.parent / ledger["path"]).read_bytes()) != ledger["sha256"]:
         raise ValueError("Prior request ledger hash mismatch")
+    sends, events = {}, []
+    if ledger["sha256"] is not None:
+        for line in (prior_path.parent / ledger["path"]).read_text(encoding="utf-8").splitlines():
+            event = json.loads(line)
+            events.append(event)
+            query = event.get("query", {})
+            if event["event"] == "START" and event["observable"] == "send_msg" and query.get("kind") in {"daily", "universe"}:
+                key = (query_id(query), query["attempt"])
+                sends[key] = sends.get(key, 0) + 1
+    verify_accounting(prior_path, prior, events)
     records = {}
     for key, ref in index["queries"].items():
         payload = (prior_path.parent / ref["manifest_path"]).read_bytes()
@@ -214,20 +302,52 @@ def _inherit(prior_path, config_hash, config):
             if not any(a["attempt"] == attempt for a in item.get("attempts", [])):
                 item.setdefault("attempts", []).append({"attempt": attempt, "status": "INTERRUPTED",
                     "retryable": True, "raw_path": None, "sha256": None})
+        for attempt in item.get("attempts", []):
+            if "source_send_msg_calls" not in attempt:
+                attempt["source_send_msg_calls"] = sends.get((key, attempt["attempt"]), 0)
+                attempt["query_attempt_consumed"] = attempt["status"] != "BUDGET_STOP" or attempt["source_send_msg_calls"] > 0
+        if amendment and key in amendment["retry_query_ids"]:
+            attempts = item.get("attempts", [])
+            if (item["status"] != "FAILED" or len(attempts) != 2
+                    or any(a["status"] != "FAILED" or not a.get("retryable") or not a["source_send_msg_calls"] for a in attempts)):
+                raise ValueError("Registered legacy retry is not two source-backed transport failures")
+            for attempt in attempts:
+                failed = json.loads(Path(attempt["raw_path"]).read_text(encoding="utf-8"))
+                if failed.get("error_type") not in {"ReceiveFailure", "TimeoutError"} or failed.get("row_count") != 0:
+                    raise ValueError("Legacy retry requires the reviewed empty transport-failure evidence")
         records[key] = item
-    return prior, data, records
+    if amendment and not set(amendment["retry_query_ids"]) <= set(records):
+        raise ValueError("Registered legacy retry evidence is missing")
+    return prior, data, records, old_config_bytes, amendment
+
+
+def next_attempt(entry, receipt):
+    """Dispatch ordinals persist; a budget-blocked unsent dispatch uses no retry."""
+    if entry.get("status") == "SUCCESS":
+        return None
+    attempts = entry.get("attempts", [])
+    consumed = [a for a in attempts if a.get("query_attempt_consumed", True)]
+    maximum = 2
+    amendment = receipt.state.get("transport_amendment", {})
+    if (receipt.state["stage"] == "sample" and query_id(entry["query"]) in amendment.get("retry_query_ids", [])):
+        maximum = 3
+    if len(consumed) >= maximum or (consumed and not consumed[-1].get("retryable", False)):
+        return None
+    return max([a["attempt"] for a in attempts] + [0]) + 1
 
 
 def initialize(config_path, calendar_path, output, stage, prior_receipt=None, gate_receipt=None):
     config_bytes = Path(config_path).read_bytes()
     config = json.loads(config_bytes)
     validate_config(config)
+    if config["limits"]["sample_source_attempts"] > 56 and not prior_receipt:
+        raise ValueError("Registered larger sample cap requires its prior receipt; budget cannot restart")
     sessions, calendar_hash = load_calendar(calendar_path, config.get("calendar_sha256"))
     plan = query_plan(config, sessions, stage)
-    inherited, prior, prior_bytes = {}, None, None
+    inherited, prior, prior_bytes, old_config_bytes, amendment = {}, None, None, None, None
     if prior_receipt:
         prior_path = Path(prior_receipt).resolve()
-        prior, prior_bytes, inherited = _inherit(prior_path, digest(config_bytes), config)
+        prior, prior_bytes, inherited, old_config_bytes, amendment = _inherit(prior_path, digest(config_bytes), config, stage)
         if prior.get("calendar_sha256") != calendar_hash:
             raise ValueError("Calendar cannot change across M12 resumes")
     gate_bytes = None
@@ -264,6 +384,17 @@ def initialize(config_path, calendar_path, output, stage, prior_receipt=None, ga
     if prior:
         immutable(output / "PRIOR_RECEIPT.json", prior_bytes)
         state["prior_receipt"] = {"path": str(prior_path), "sha256": digest(prior_bytes), "archived_copy": "PRIOR_RECEIPT.json"}
+        immutable(output / "PRIOR_CONFIG.json", old_config_bytes)
+        state["prior_config"] = {"path": str(prior_path.parent / "CONFIG.json"),
+                                  "sha256": digest(old_config_bytes), "archived_copy": "PRIOR_CONFIG.json"}
+        if amendment or prior.get("transport_amendment"):
+            state["transport_amendment"] = amendment or prior["transport_amendment"]
+        if prior.get("budget_stop"):
+            state["prior_budget_stop"] = prior["budget_stop"]
+            if amendment and prior["budget_stop"] == "SOURCE_ATTEMPT_LIMIT":
+                state["budget_stop_cleared_by"] = "REGISTERED_CUMULATIVE_SAMPLE_CAP_56_TO_96"
+            else:
+                state["budget_stop"] = prior["budget_stop"]
     if gate_bytes:
         immutable(output / "GATE_RECEIPT.json", gate_bytes)
         state.update(gate_receipt_sha256=digest(gate_bytes), sample_receipt_sha256=sample_hash)
@@ -299,6 +430,7 @@ def validate_response(query, fields, rows, response_day=None):
 def query_once(sdk, query, receipt, attempt):
     validate_query(query)
     receipt.context = dict(query, attempt=attempt)
+    sends_before = receipt.state["used"].get("send_msg", 0)
     payload = {"source": "BaoStock", "query": query, "attempt": attempt, "started_at": now(),
                "status": "FAILED", "retryable": False, "fields": [], "rows": [],
                "sdk_version": "0.9.4", "sdk_source_sha256": receipt.state.get("sdk_source_sha256"),
@@ -331,32 +463,55 @@ def query_once(sdk, query, receipt, attempt):
             payload.update(status="BUDGET_STOP", retryable=False)
         elif isinstance(exc, ValueError):
             payload.update(status="RESPONSE_REJECTED", retryable=False)
-    payload.update(row_count=len(payload["rows"]), ended_at=now())
+    sends = receipt.state["used"].get("send_msg", 0) - sends_before
+    payload.update(row_count=len(payload["rows"]), ended_at=now(), source_send_msg_calls=sends,
+                   query_attempt_consumed=payload["status"] != "BUDGET_STOP" or sends > 0)
     return payload
 
 
 class GuardSocket:
     """Bound an entire SDK message and stop the upstream SDK's EOF receive loop."""
-    def __init__(self, underlying, seconds=12):
-        self.underlying, self.seconds, self.deadline = underlying, seconds, None
+    def __init__(self, underlying, idle_seconds=25, message_seconds=60):
+        self.underlying, self.idle_seconds, self.message_seconds = underlying, idle_seconds, message_seconds
+        self.deadline, self.started, self.received_bytes, self.recv_calls = None, None, 0, 0
+        self.first_byte_seconds, self.last_error, self.elapsed_seconds = None, None, 0
 
     def __getattr__(self, name):
         return getattr(self.underlying, name)
 
     def send(self, data):
-        self.deadline = time.monotonic() + self.seconds
-        self.underlying.settimeout(self.seconds)
+        self.started = time.monotonic()
+        self.deadline = self.started + self.message_seconds
+        self.received_bytes, self.recv_calls = 0, 0
+        self.first_byte_seconds, self.last_error, self.elapsed_seconds = None, None, 0
+        self.underlying.settimeout(self.idle_seconds)
         return self.underlying.send(data)
 
     def recv(self, size):
-        remaining = (self.deadline or time.monotonic()) - time.monotonic()
-        if remaining <= 0:
-            raise TimeoutError("SDK message deadline exceeded")
-        self.underlying.settimeout(min(self.seconds, remaining))
-        data = self.underlying.recv(size)
-        if not data:
-            raise ReceiveFailure("EOF before the SDK message terminator")
-        return data
+        try:
+            remaining = (self.deadline if self.deadline is not None else time.monotonic()) - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("SDK message deadline exceeded")
+            self.underlying.settimeout(min(self.idle_seconds, remaining))
+            self.recv_calls += 1
+            data = self.underlying.recv(size)
+            self.received_bytes += len(data)
+            if not data:
+                raise ReceiveFailure("EOF before the SDK message terminator")
+            if self.first_byte_seconds is None:
+                self.first_byte_seconds = time.monotonic() - self.started
+            return data
+        except Exception as exc:
+            self.last_error = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+        finally:
+            self.elapsed_seconds = time.monotonic() - self.started if self.started is not None else 0
+
+    def metrics(self):
+        return {"socket_payload_received_bytes": self.received_bytes, "recv_calls": self.recv_calls,
+                "first_byte_seconds": self.first_byte_seconds, "elapsed_seconds": self.elapsed_seconds,
+                "idle_socket_seconds": self.idle_seconds, "message_deadline_seconds": self.message_seconds,
+                "last_error": self.last_error, "wire_overhead_bytes": None}
 
 
 def collect(config, receipt, sdk, socket_module, socket_context=None):
@@ -366,7 +521,7 @@ def collect(config, receipt, sdk, socket_module, socket_context=None):
         raise ValueError("Frozen query-plan hash mismatch")
     plan = json.loads(plan_bytes)
     records = query_records(receipt.output)
-    if not any(safety.next_attempt(records.get(query_id(q), {"status": "NOT_ATTEMPTED"})) is not None for q in plan):
+    if not any(next_attempt(records.get(query_id(q), {"query": q, "status": "NOT_ATTEMPTED"}), receipt) is not None for q in plan):
         successes = sum(records.get(query_id(q), {}).get("status") == "SUCCESS" for q in plan)
         receipt.state.update(status="COMPLETE" if successes == len(plan) else "INCOMPLETE", ended_at=now(),
                              successful_planned_queries=successes)
@@ -375,12 +530,15 @@ def collect(config, receipt, sdk, socket_module, socket_context=None):
         return receipt.state
     send, connection_type = socket_module.send_msg, getattr(socket_module, "SocketUtil", None)
     connect = getattr(connection_type, "connect", None)
+    receipt.socket_context = socket_context
+    transport = config.get("transport", {"idle_socket_seconds": 12, "message_deadline_seconds": 12})
     socket_module.send_msg = receipt.wrap(send, "send_msg")
     if connect:
         def guarded_connect(*args, **kwargs):
             value = connect(*args, **kwargs)
             if socket_context is not None and getattr(socket_context, "default_socket", None) is not None:
-                socket_context.default_socket = GuardSocket(socket_context.default_socket)
+                socket_context.default_socket = GuardSocket(socket_context.default_socket,
+                    transport["idle_socket_seconds"], transport["message_deadline_seconds"])
             return value
         connection_type.connect = receipt.wrap(guarded_connect, "connect")
     receipt.state["status"] = "RUNNING"
@@ -400,11 +558,12 @@ def collect(config, receipt, sdk, socket_module, socket_context=None):
         for query in plan:
             key = query_id(query)
             entry = records.get(key, {"query": query, "status": "NOT_ATTEMPTED", "attempts": []})
-            first = safety.next_attempt(entry)
+            first = next_attempt(entry, receipt)
             if first is None:
                 continue
             target = receipt.output / "queries" / (key + ".json")
-            for attempt in range(first, 3):
+            attempt = first
+            while attempt is not None:
                 entry.update(status="STARTED", attempt=attempt, started_at=now())
                 atomic_json(target, entry)
                 receipt.state["current_query"] = dict(query, attempt=attempt)
@@ -416,7 +575,9 @@ def collect(config, receipt, sdk, socket_module, socket_context=None):
                 path = f"attempts/{key}_{attempt}.json"
                 sha = immutable(receipt.output / path, encoded(payload))
                 item = {"attempt": attempt, "status": payload["status"], "retryable": payload["retryable"],
-                        "raw_path": path, "sha256": sha, "row_count": payload["row_count"], "ended_at": payload["ended_at"]}
+                        "raw_path": path, "sha256": sha, "row_count": payload["row_count"], "ended_at": payload["ended_at"],
+                        "source_send_msg_calls": payload["source_send_msg_calls"],
+                        "query_attempt_consumed": payload["query_attempt_consumed"]}
                 entry.setdefault("attempts", []).append(item)
                 entry.update(item)
                 if payload["status"] == "SUCCESS" and query["kind"] == "daily":
@@ -437,9 +598,10 @@ def collect(config, receipt, sdk, socket_module, socket_context=None):
                 receipt.save()
                 if receipt.state["transport_failure_streak"] >= 10:
                     raise RuntimeError("Ten consecutive market transport failures; no further calls")
-                if not payload["retryable"] or attempt == 2 or receipt.state.get("budget_stop"):
+                if not payload["retryable"] or receipt.state.get("budget_stop"):
                     break
                 time.sleep(1)
+                attempt = next_attempt(entry, receipt)
             if receipt.state.get("budget_stop"):
                 break
         success = sum(records.get(query_id(q), {}).get("status") == "SUCCESS" for q in plan)
@@ -485,7 +647,7 @@ def worker(output, sdk_path):
         if getattr(context, "apiKey", "0") != "0":
             raise ValueError("Default anonymous access only")
         sock = importlib.import_module("baostock.util.socketutil")
-        socket.setdefaulttimeout(12)
+        socket.setdefaulttimeout(config.get("transport", {}).get("idle_socket_seconds", 12))
         with (receipt.output / "SDK_DIAGNOSTICS.txt").open("x", encoding="utf-8", buffering=1) as stream:
             with redirect_stdout(stream), redirect_stderr(stream):
                 collect(config, receipt, sdk, sock, context)
