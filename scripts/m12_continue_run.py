@@ -7,9 +7,12 @@ No network operations, parameter search, account returns or date-axis deletion.
 from __future__ import annotations
 
 import argparse
+import atexit
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 import json
+import multiprocessing
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -31,6 +34,7 @@ CODE_FILES = tuple(dict.fromkeys(original_runner.CODE_FILES + (
     "src/quant_research/market_price_volume_partial.py",
     "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json")))
 IMPORTED_HASHES = {name: sha(ROOT / name) for name in CODE_FILES}
+_WORKER_STATE = None
 
 
 def audit_bundle(source, config_path, calendar_path):
@@ -125,7 +129,55 @@ def mark_history_source_uncertainty(observations, missing_source_dates):
     return result
 
 
-def run(config_path, source, output, calendar_path=None):
+def _initialize_code_worker(database, dates, membership, config, missing_source_dates, expected_hashes):
+    """Each spawned process owns one read-only connection and fixed inputs."""
+    global _WORKER_STATE
+    if IMPORTED_HASHES != expected_hashes:
+        raise RuntimeError("Worker source differs from the parent's bound execution code")
+    connection = sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True)
+    connection.execute("PRAGMA query_only=ON")
+    connection.execute("PRAGMA cache_size=-4096")
+    connection.execute("PRAGMA mmap_size=0")
+    atexit.register(connection.close)
+    _WORKER_STATE = connection, dates, membership, config, missing_source_dates
+
+
+def _compute_code(code):
+    if _WORKER_STATE is None:
+        raise RuntimeError("Spawned code worker is not initialized")
+    connection, dates, membership, config, missing_source_dates = _WORKER_STATE
+    frame = pd.read_sql_query("SELECT * FROM quotes WHERE code=? ORDER BY date", connection, params=(code,))
+    observations = observations_for_code(frame, code, dates, membership, config)
+    observations = mark_history_source_uncertainty(observations, missing_source_dates)
+    coverage = dict(code=code, identity_status=config["identity_status_by_code"][code], raw_rows=len(frame),
+        first_observed=frame.date.min() if len(frame) else None,
+        last_observed=frame.date.max() if len(frame) else None,
+        missing_calendar_rows=len(dates) - len(frame),
+        membership_months=sum(code in (members or set()) for members in membership.values()),
+        eligible_months=int(observations.eligibility_status.eq("ELIGIBLE").sum()),
+        paired_months=int(observations.pair_status.eq("PAIRED").sum()))
+    return observations, coverage
+
+
+def iter_code_observations(database, codes, dates, membership, config, missing_source_dates, workers=4):
+    """Spawn independent code calculations, yielding the original sorted order.
+
+    Small map batches bound buffered DataFrames even when CSV output is slow.
+    A worker failure propagates; no failed identity is omitted or substituted.
+    """
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise ValueError("Use one through four ordinary spawned workers")
+    ordered = sorted(codes)
+    if len(ordered) != len(set(ordered)):
+        raise ValueError("Duplicate calculation identity")
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn"),
+            initializer=_initialize_code_worker,
+            initargs=(str(database), dates, membership, config, missing_source_dates, IMPORTED_HASHES)) as pool:
+        for first in range(0, len(ordered), 2 * workers):
+            yield from pool.map(_compute_code, ordered[first:first + 2 * workers], chunksize=1)
+
+
+def run(config_path, source, output, calendar_path=None, workers=4):
     if {p: sha(ROOT / p) for p in CODE_FILES} != IMPORTED_HASHES:
         raise RuntimeError("Source changed after import; restart before binding execution")
     config = load_json(config_path)
@@ -151,14 +203,11 @@ def run(config_path, source, output, calendar_path=None):
         accumulator = MarketPoolAccumulator(metadata, analysis_config)
         missing_source_dates = [x["date"] for x in bundle["partition_coverage"]
                                 if x["kind"] == "daily" and x["status"] != "SUCCESS"]
-        connection = sqlite3.connect(str(database))
-        connection.execute("PRAGMA cache_size=-16384"); connection.execute("PRAGMA mmap_size=0")
         coverage, first = [], True
+        results = iter_code_observations(database, candidates, bundle["days"], membership,
+                                         analysis_config, missing_source_dates, workers)
         try:
-            for ordinal, code in enumerate(sorted(candidates)):
-                frame = pd.read_sql_query("SELECT * FROM quotes WHERE code=? ORDER BY date", connection, params=(code,))
-                observations = observations_for_code(frame, code, bundle["days"], membership, analysis_config)
-                observations = mark_history_source_uncertainty(observations, missing_source_dates)
+            for ordinal, (observations, code_coverage) in enumerate(results):
                 accumulator.add_frame(observations)
                 if first and "f10_required_dates" in observations:
                     fields = ["month", "f10_dependency_start", "f10_dependency_end", "f10_required_dates"]
@@ -173,17 +222,11 @@ def run(config_path, source, output, calendar_path=None):
                 observations.to_csv(output / "OBSERVATIONS.csv", mode="w" if first else "a", index=False,
                                     header=first, float_format="%.17g")
                 first = False
-                coverage.append(dict(code=code, identity_status=candidates[code], raw_rows=len(frame),
-                    first_observed=frame.date.min() if len(frame) else None,
-                    last_observed=frame.date.max() if len(frame) else None,
-                    missing_calendar_rows=len(bundle["days"]) - len(frame),
-                    membership_months=sum(code in (members or set()) for members in membership.values()),
-                    eligible_months=int(observations.eligibility_status.eq("ELIGIBLE").sum()),
-                    paired_months=int(observations.pair_status.eq("PAIRED").sum())))
+                coverage.append(code_coverage)
                 if ordinal % 200 == 0:
                     print(json.dumps(dict(stage="ANALYSING_FIXED_DATA", codes_complete=ordinal+1, codes_total=len(candidates))), flush=True)
         finally:
-            connection.close()
+            results.close()
         monthly, summary = accumulator.finalize()
         total_pairs = int(monthly.n_pairs.sum())
         summary.update(analysis_id=config["analysis_id"], eligibility_version=config["eligibility_version"],
@@ -207,6 +250,8 @@ def run(config_path, source, output, calendar_path=None):
             source_artifact_index_sha256=bundle["artifact_index_sha256"], source_path=str(bundle["source"]),
             source_recovery_registration_sha256=sha(ROOT / "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json") if bundle["source_recovery"] else None,
             plan_sha256=sha(ROOT / "docs/M12_CONTINUATION_PLAN.md"), real_accounts=0, holdout_open=False,
+            execution_parallelism=dict(workers=workers, start_method="spawn", aggregation_order="sorted(candidates)",
+                                       maximum_submitted_codes=2 * workers),
             paper_live=False, data_origin="REAL_DERIVED", completed_at=datetime.now(timezone.utc).isoformat()))
         write_json(output / "RUN_STATUS.json", dict(status="COMPLETE", observation_count=summary["observation_count"],
             month_count=108, pipeline_runs=1, actual_price_research_runs=1 if total_pairs else 0, total_eligible_pairs=total_pairs,
@@ -222,8 +267,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", required=True); p.add_argument("--source", required=True)
     p.add_argument("--output", required=True); p.add_argument("--calendar")
+    p.add_argument("--workers", type=int, choices=range(1, 5), default=4)
     a = p.parse_args()
-    summary = run(a.config, a.source, a.output, a.calendar)
+    summary = run(a.config, a.source, a.output, a.calendar, a.workers)
     print(json.dumps({"status": summary["study_status"], "observations": summary["observation_count"],
                       "source_status": summary["source_partition_status"], "real_accounts": 0}))
 

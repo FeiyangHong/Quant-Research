@@ -599,9 +599,14 @@ def save_result(receipt, records, payload):
         receipt.state["transport_failure_streak"] += 1
     if receipt.state["transport_failure_streak"] >= 10:
         receipt.state["stop_reason"] = "TEN_CONSECUTIVE_TRANSPORT_FAILURES"
+    authentication_lost = str(payload.get("error_code", "")) == "10001001"
+    if authentication_lost:
+        receipt.state["stop_reason"] = "SOURCE_AUTHENTICATION_LOST"
+        receipt.state.setdefault("authentication_loss", {"query": query, "attempt": attempt,
+            "error_code": "10001001", "response_sha256": item["sha256"]})
     atomic_json(receipt.output / "queries" / (key + ".json"), entry)
     receipt.save()
-    return payload["retryable"] and attempt < 2 and payload["query_attempt_consumed"]
+    return not authentication_lost and payload["retryable"] and attempt < 2 and payload["query_attempt_consumed"]
 
 
 def run(config, receipt, slots, records, plan, sdk_path, worker_target=source_worker, wall_seconds=None):
