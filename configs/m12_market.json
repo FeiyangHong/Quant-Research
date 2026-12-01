@@ -31,7 +31,8 @@
   "label_type": "simple_reference_chain_price_return",
   "risk_ddof": 1,
   "purge_labels_crossing_period": true,
-  "limits": {"source_attempts": 3192, "sample_source_attempts": 56, "overall_source_equivalents": 3200, "reserved_external_equivalents": 8, "saved_response_bytes": 3221225472, "aggregate_agent_hours": 10},
+  "transport": {"idle_socket_seconds": 25, "message_deadline_seconds": 60, "normal_max_query_attempts": 2, "prior_timeout_retry": {"prior_receipt_sha256": "c6aeb06a0ac4a18de8eaf25fb21a6ba2200895c07de2917e361ae8531dc613f7", "query_ids": ["daily_2015-01-05", "daily_2016-01-04", "daily_2017-01-26", "daily_2018-11-16", "daily_2020-07-31", "daily_2022-04-08"], "max_total_query_attempts": 3}},
+  "limits": {"source_attempts": 3192, "sample_source_attempts": 96, "overall_source_equivalents": 3200, "reserved_external_equivalents": 8, "saved_response_bytes": 3221225472, "aggregate_agent_hours": 10},
   "real_accounts_authorized": false,
   "holdout_open": false,
   "paper_live": false
