@@ -1,4 +1,10 @@
-# 当前校园网电脑检出（2026-11-18）
+# 当前M12执行电脑（2026-12-01开始）
+
+本轮安全工作区`F:/QuantTrade/Quant-Research-M9`，本地分支`codex/m12-market-price-volume`。原件仍在`F:/QuantTrade/Quant-Research/data/`；当前不是下方校园电脑。已核对M11远端`188b1d19d4fbdf987a12306140852231d1671fdf`与本地`1f7da5613098f3df47448d339e7f9d2aad1bd01b`源码树相同，保留两条提交链。Git网络传输故障时通过GitHub对象接口安全快进，实际远端SHA在发布核对中确认，不force或合并main。
+
+2026-12-01 23:56（Asia/Shanghai）一次RQData访问元数据探针仍返回EDUCATION_NETWORK_REQUIRED，0行情。继续已登记BaoStock按日批量来源，不绕教育网限制。先读[M12_PLAN](M12_PLAN.md)，四只旧缺口不再作为全池研究启动门槛；2025以后序列、账户和R2/R3保持关闭。
+
+## 历史校园电脑检出（2026-11-18）
 
 本机当前安全检出是 `F:/Quant_Trade/Quant-Research`，分支 `codex/m10-r2-data-and-screen`，从已核实公开基线 `21f279fe0a73375cd26c3fb044e58c955874646f` 正常跟踪切换。没有强制覆盖、回退、重写或合并main。Python 3.11.15的新 `.venv` 与ignored `work/m10_activation/sdk` 独立安装；`rqsdk.env` 本地忽略，不提交。
 

@@ -84,3 +84,6 @@ review_code/m10_activation/** -text whitespace=cr-at-eol
 docs/M11_PLAN.md -text whitespace=cr-at-eol
 reports/m11_price_volume/** -text whitespace=cr-at-eol
 review_code/m11/** -text whitespace=cr-at-eol
+docs/M12_PLAN.md -text whitespace=cr-at-eol
+reports/m12_market/** -text whitespace=cr-at-eol
+review_code/m12/** -text whitespace=cr-at-eol
