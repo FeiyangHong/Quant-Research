@@ -1,0 +1,33 @@
+{
+  "status": "PASS_FROZEN_PARTIAL_INTEGRITY",
+  "checked_at": "2026-12-02T07:00:20.092422+00:00",
+  "source_receipt_sha256": "70237974d86617c12cd679b139662af5a2f743dda24c8adceffa813adb386f13",
+  "query_count": 2544,
+  "partition_status_counts": {
+    "BUDGET_STOP": 1,
+    "FAILED": 87,
+    "INTERRUPTED": 3,
+    "ISOLATED_EXHAUSTED": 1,
+    "NOT_ATTEMPTED": 23,
+    "SUCCESS": 2424
+  },
+  "combined_gap_used": {
+    "connect": 17,
+    "saved_response_bytes": 129409076,
+    "send_msg": 181,
+    "source_attempts": 198
+  },
+  "unknown_incomplete_bytes": true,
+  "source_admission": "CONDITIONAL_PARTITIONS_NOT_FULL_PIT",
+  "original_probe": "FAILED_PRESERVED",
+  "assertions": [
+    "immutable ancestry and artifact hashes",
+    "full fixed scope and original query order",
+    "request/response accounting and monotone cumulative budgets",
+    "bounded retries and transport evidence",
+    "fixed deadline and terminal source"
+  ],
+  "packaging_incident": "First verifier returned successfully; dumping its internal set failed. This compact report reruns verification; no source request or mutation.",
+  "registered_research_partitions": 2539,
+  "auxiliary_inherited_queries": 5
+}

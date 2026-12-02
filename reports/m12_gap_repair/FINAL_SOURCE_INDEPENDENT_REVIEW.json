@@ -1,0 +1,90 @@
+{
+  "status": "PASS_LIMITED_INDEPENDENT_FINAL_SOURCE_SCOPE_AND_ACCOUNTING",
+  "non_author": true,
+  "source_requests_by_reviewer": 0,
+  "scope": "Read both serial SDK ledgers, terminal receipts, original coverage, final index, all 259 target manifests and the isolated legacy manifest; checked failed new attempt payload hashes. Full multi-GB success and projection rehash is delegated to the separate production source admission. No IC or post-2024 observations read.",
+  "earlier_receipt_sha256": "561de5d707ede57692177ea1c17896d3c3d21f0bcacf95085b19795e29a0052d",
+  "final_receipt_sha256": "70237974d86617c12cd679b139662af5a2f743dda24c8adceffa813adb386f13",
+  "initial_three_probe": "FAILED_PRESERVED",
+  "initial_probe_error": {
+    "id": 3199,
+    "key": "daily_2024-06-27",
+    "stage": 1,
+    "socket_received": 131400,
+    "elapsed_seconds": 40.40600000042468,
+    "last_error": "timeout",
+    "decoded_bytes": 0
+  },
+  "recorded_short_transport_pair": [
+    "daily_2024-06-27",
+    "daily_2024-12-30"
+  ],
+  "short_transport_scope": "First two complete market dates on the same new connection; historical short transfer evidence only. Later transport reconnects occurred.",
+  "source_status": "PARTIAL_SOURCE",
+  "source_stop": "WALL_CLOCK_RESERVE_FOR_INFLIGHT",
+  "absolute_deadline": "2026-12-02T06:58:08.442336+00:00",
+  "final_source_ended": "2026-12-02T06:57:48.037761+00:00",
+  "seconds_before_original_deadline": 20.404575,
+  "registered_partitions": 2539,
+  "new_fixed_targets": 259,
+  "distinct_targets_with_a_charged_market_send": 147,
+  "new_complete": {
+    "universe": 1,
+    "daily": 144
+  },
+  "unrepaired_new_fixed_targets": 114,
+  "targets_with_new_sends_but_no_complete_result": {
+    "daily_2024-07-15": 2,
+    "daily_2024-07-23": 1
+  },
+  "target_ids_without_new_send": 112,
+  "final_all_partition_status": {
+    "SUCCESS": 2424,
+    "INTERRUPTED": 3,
+    "ISOLATED_EXHAUSTED": 1,
+    "FAILED": 87,
+    "BUDGET_STOP": 1,
+    "NOT_ATTEMPTED": 23
+  },
+  "final_complete_by_kind": {
+    "daily": 2316,
+    "universe": 108
+  },
+  "final_unresolved_daily_including_preexisting_isolation": 115,
+  "isolated_2017_01_26_total_attempts": 3,
+  "failed_new_attempt_error_counts": {
+    "ReceiveFailure": 17
+  },
+  "new_phase_consumption": [
+    {
+      "connect": 1,
+      "saved_response_bytes": 1040915,
+      "send_msg": 6,
+      "source_attempts": 7
+    },
+    {
+      "connect": 16,
+      "saved_response_bytes": 128368161,
+      "send_msg": 175,
+      "source_attempts": 191
+    }
+  ],
+  "cumulative_new_consumption": {
+    "connect": 17,
+    "source_attempts": 198,
+    "saved_response_bytes": 129409076,
+    "send_msg": 181
+  },
+  "named_round_unused_equivalents": 314,
+  "named_round_unused_decoded_bytes": 675897292,
+  "global_known_used": {
+    "saved_response_bytes": 1701493545,
+    "source_attempts": 3582
+  },
+  "charged_legacy_unarchived_decoded_bytes": 88,
+  "unknown_partial_wire_bytes": null,
+  "conclusion": "Sealed partial source scope and metered usage verified. Market completeness and signal results are outside this check.",
+  "activity_start_utc": "2026-12-02T06:59:02+00:00",
+  "activity_end_utc": "2026-12-02T06:59:51.145191+00:00",
+  "elapsed_seconds": 49.145191
+}
