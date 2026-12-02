@@ -1,0 +1,45 @@
+{
+  "data_revision_id": "M12_GAP_REPAIR_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "prior_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "gap_query_plan_path": "reports/m12_gap_repair/QUERY_PLAN.json",
+  "gap_query_plan_sha256": "b154f17f7eea50a819f08287b4a22dec09b1e02deecdd8a2db0d3c65e3bc4c04",
+  "max_workers": 1,
+  "wall_seconds": 5400,
+  "max_new_query_attempts": 2,
+  "session_limits": {
+    "source_attempts": 512,
+    "saved_response_bytes": 805306368,
+    "aggregate_agent_hours": 4
+  },
+  "cumulative_limits": {
+    "source_attempts": 3704,
+    "saved_response_bytes": 2333242544
+  },
+  "stability_query_ids": [
+    "daily_2022-03-16",
+    "daily_2024-06-27",
+    "daily_2024-12-30"
+  ],
+  "exclude_query_ids": [
+    "daily_2017-01-26"
+  ],
+  "research_config_path": "configs/m12_continuation.json",
+  "research_config_sha256": "57992d8532acf51ac2b72adba20f0c60dee9c6c4a354959c9aae2c59ee286879",
+  "known_global_prior": {
+    "source_equivalents": 3384,
+    "charged_response_bytes": 1572084469,
+    "agent_session_hours_upper": 18.724458
+  },
+  "global_limits": {
+    "source_equivalents": 4096,
+    "charged_response_bytes": 8589934592,
+    "agent_session_hours": 24
+  },
+  "real_accounts_authorized": false,
+  "holdout_open": false,
+  "paper_live": false,
+  "fixed_missing_query_count": 259,
+  "base_public_commit": "c8afaca471fc6b82f292f78e4ff984df18cf2fa2",
+  "base_local_commit": "e9d85a9a7ce2cc575790edaa5de3947c7c517848"
+}

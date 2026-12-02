@@ -1,0 +1,16 @@
+{
+  "registration": "PRE_SOURCE_COLLECTION",
+  "registered_at": "2026-12-02T05:19:05.651228+00:00",
+  "data_revision_id": "M12_GAP_REPAIR_V1",
+  "research_config_sha256": "57992d8532acf51ac2b72adba20f0c60dee9c6c4a354959c9aae2c59ee286879",
+  "query_plan_sha256": "b154f17f7eea50a819f08287b4a22dec09b1e02deecdd8a2db0d3c65e3bc4c04",
+  "gap_config_sha256": "dc553fa543de7681475c17994889a47a87491bf7146a0218cd47008b043050a5",
+  "prior_source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "hypothesis": "unchanged frozen F10 price-rank relationship",
+  "comparison": "data revision of observed study, not independent replication",
+  "output": "runs/m12_gap_repair_v1",
+  "new_stock_accounts": 0,
+  "new_signals": 0,
+  "intervals": 2,
+  "source_authorization": "User2026-12-02 requests completion of finite gap repair and unchanged signal review"
+}
