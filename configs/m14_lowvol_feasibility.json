@@ -1,0 +1,99 @@
+{
+  "study_id": "M14_LOWVOL_30_FEASIBILITY_V1",
+  "purpose": "OBSERVED_HISTORICAL_ACCOUNT_FEASIBILITY",
+  "base_public_commit": "4cc826450e6d9af53c958258c89479a481bb09a9",
+  "base_local_commit": "173e71d972e33f7c49dfae85cebcf1e4717f56a3",
+  "data_origin": "REAL",
+  "synthetic": false,
+  "capital": 100000,
+  "arms": [
+    "LOW",
+    "FULL"
+  ],
+  "slots": 30,
+  "weight_per_slot": "1/30",
+  "priority_salt": "M14-representative-v1|",
+  "priority_algorithm": "SHA256_UTF8_CODE_ASC",
+  "canonical_code": "lowercase exchange dot six digits",
+  "topup_unaffordable": false,
+  "months_start": "2016-01",
+  "months_end": "2024-12",
+  "account_first_anchor": "2022-01",
+  "account_end": "2023-12-29",
+  "first_two_rebalances": [
+    "2022-01",
+    "2022-02"
+  ],
+  "source_m13": "runs/m13_lowvol_v1",
+  "source_m12": "runs/m12_gap_repair_v1",
+  "input_hashes": {
+    "m13_observations": "b64abc34bb39d53c8241c8300c52919aa630dd7604269c3696fe441afd1e9b36",
+    "m12_sqlite": "25efc39f68c80f141919b246f52f4e0d3f61cab0e42992aa5f58f294d4f5a0a6",
+    "calendar": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103"
+  },
+  "calendar": "tests/fixtures/m5_verified_calendar_2015_2024.json",
+  "static_reference": "D_UNADJUSTED_CLOSE",
+  "static_cash_reserve": "PER_SLOT_CASH_INCLUDES_COMMISSION_AND_CONDITIONAL_TRANSFER",
+  "static_slippage": 0,
+  "share_lot": 100,
+  "tick_size": "0.01",
+  "commission_rate": "0.0003",
+  "commission_min": "5.00",
+  "commission_includes": [
+    "exchange_handling",
+    "regulatory"
+  ],
+  "account_slippage_bps": 10,
+  "transfer_schedule": [
+    {
+      "start": "2016-01-01",
+      "end": "2022-04-28",
+      "rate": "0.00002"
+    },
+    {
+      "start": "2022-04-29",
+      "end": "2024-12-31",
+      "rate": "0.00001"
+    }
+  ],
+  "statutory_unverified_static_status": "CONDITIONAL_FEE_ESTIMATE_NOT_FORMAL_ACCOUNT",
+  "release_offset_sessions": 1,
+  "release_time": "21:00:00+08:00",
+  "execution_offset_sessions": 2,
+  "observation_cutoff": "D",
+  "industry": "CSRC2012_MAJOR_LATEST_OFFICIALLY_AVAILABLE_BY_D",
+  "stock_weight_cap": 0.05,
+  "industry_weight_cap": 0.2,
+  "industry_full_slots": 6,
+  "unknown_industry": "KEEP_RAW_TARGETS_BLOCK_FORMAL_RISK_ADMISSION",
+  "missing_anchor": "UNKNOWN_NOT_CASH_SIGNAL",
+  "actual_book": "ONE_INITIAL_INJECTION_SELF_FINANCING_NO_RESET",
+  "pretrade_quote": "KNOWN_BEFORE_MATCH_ONLY",
+  "actual_daily_liquidity": "FILL_CEILING_ONLY",
+  "missing_rights": "KEEP_PREFIX_UNKNOWN_NAV_AFTER_GAP",
+  "cash_return": 0,
+  "complete_account_only_descriptive_beta_reference": "0.70",
+  "new_significance_tests": 0,
+  "holdout_open": false,
+  "paper_live": false,
+  "R2_R3_enabled": false,
+  "new_purchase": 0,
+  "source_routes": [
+    "OFFICIAL_CSRC_QUARTERLY_ORIGINALS",
+    "REGISTERED_FEE_URLS_AND_ARCHIVES",
+    "EXISTING_AUTHORIZED_RQDATA_TARGETED_BATCH",
+    "ONE_JUSTIFIED_EXISTING_FREE_BATCH_EVENT_FALLBACK"
+  ],
+  "resources": {
+    "root_start_utc": "2026-12-02T12:25:50Z",
+    "prior_agent_hours_upper": 23.092447011388888,
+    "current_agent_hours_cap": 4,
+    "global_agent_hours_cap": 27.092447011388888,
+    "new_source_equivalents_max": 64,
+    "new_saved_bytes_max": 268435456,
+    "inherited_source_equivalents": 3582,
+    "global_equivalents_cap": 4096,
+    "inherited_charged_bytes": 1701493545,
+    "global_bytes_cap": 8589934592
+  }
+}

@@ -97,3 +97,8 @@ docs/M13_PLAN.md -text whitespace=cr-at-eol
 docs/M13_CODEX_HANDOFF_2026-12-02.md -text whitespace=cr-at-eol,-blank-at-eof
 reports/m13_lowvol/** -text whitespace=cr-at-eol
 review_code/m13/** -text whitespace=cr-at-eol
+
+configs/m14_lowvol_feasibility.json -text whitespace=cr-at-eol
+docs/M14* -text whitespace=cr-at-eol,-blank-at-eof
+reports/m14*/** -text whitespace=cr-at-eol
+review_code/m14/** -text whitespace=cr-at-eol
