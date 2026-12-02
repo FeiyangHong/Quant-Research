@@ -1,4 +1,36 @@
-# 当前交接：M11量价信号有限研究（2026-12-01）
+# M12最新修订：固定缺口补采及F10独立复核已完成
+
+2026-12-02完成 M12_GAP_REPAIR_V1：固定F10、4,745历史身份、108月/512,460格、182,215合法配对；本轮真实价格研究1次，股票账户0。开发31/72有效月，均值0.010513、95%[-0.044405,0.053244]；已观察验证从6/36增至29/36，均值−0.020840、95%[-0.066379,0.036417]，两期均INCONCLUSIVE。当前配置不晋级，不反转信号或调参；这些是价格RankIC，不是收益率、成本后Alpha或盲测。
+
+新增144日线+1名单，来源现为2,316/2,431日线及108/108名单；余115日线明确UNKNOWN。2017-01-26隔离不重试，原失败及旧结果保留。唯一传输恢复沿原5,400秒窗口，原三探针FAILED不改写，截止已到并停止。新增198来源等价/129,409,076解码字节；继承口径累计3,582等价/1,701,493,545字节，88旧已扣未归档和未知wire仍单列。
+
+非作者AI复算两区间、三个固定Decimal案例及12个原件端点全部一致；原184,508有限F10、296,398有限标签与98,447旧pair无损保留。新增23个验证月均值为负；共同6月中3个截面也因资格改善变化。详见[集中审查](../reports/m12_gap_repair/REVIEW_PACKET.md)、[实际结果](../reports/m12_gap_repair/RESULTS.md)、[独立复核](../reports/m12_gap_repair/INDEPENDENT_REVIEW.md)、[后续决定](../reports/m12_gap_repair/NEXT_RESEARCH_DECISION.md)和[复现](../reports/m12_gap_repair/REPRODUCE.md)。
+
+安全分支codex/m12-market-price-volume；实际执行本地a6cabf48cf47ebe9a0c2dcff6d78d5023f8cedb8对应公开659ee089d41c07c59747ffebedcc78f9086f1f28，最终交付SHA/CI按GitHub对应HEAD与交付回执核实。原始响应、SQLite和完整观察表本地保存。来源和实验均已停止，不自动续开pilot或新信号；财报/新闻/行业不强加为本量价研究门槛。R2/R3、ETF搜索、2025以后留出、paper/live和采购继续关闭。下列内容保留为较早版本快照，不能替代本段与新审查包。
+
+# 当前交接：M12完成一次条件研究，来源请求已停止
+
+2026-12-02按用户授权保留局部UNKNOWN后，已完成一次固定F10真实价格研究：历史候选4745，完整108月网格512460格，合法配对98447。开发31/72有效月，平均RankIC 0.010513，95%[-0.044405,0.053244]（INCONCLUSIVE）；已观察验证6/36有效月，平均RankIC 0.039071，95%[null,null]（INSUFFICIENT_VALID_MONTHS）。这些是条件价格排序统计，不能当作账户收益或成本后Alpha；验证已观察，最终留出未打开。
+
+固定来源取得2172/2431完整日线、107/108月末名单；日线229失败、4中断、1原隔离、1预算拒绝、24未尝试全部保留。后段222次未登录错误是采集失败，不证明当年无行情。源累计3192调用已停止；预算扣记1527936176字节（88已扣未归档），可核已归档1527936088字节，未知网络仍null。原WinError5档普通验收FAIL保持，仅具名哈希例外恢复原未尝试日期，未重置预算/截止。
+
+串行离线尝试保留为ABORTED_COMPUTE_TIME_FEASIBILITY，没有SUMMARY/月度IC；唯一计算恢复用四工作进程按原排序汇总相同公式。旧partial、原M12/M11及ETF结果都保留。最后完整结果以本轮RUN_STATUS/SUMMARY为准，原EXPERIMENT_REGISTRY和RUN_REGISTRATION是当时冻结快照，不改写成事后注册。
+
+详情见[本轮结果](../reports/m12_continuation/RESULTS.md)、[独立核验](../reports/m12_continuation/FINAL_INDEPENDENT_REVIEW.md)、[覆盖与复现](../reports/m12_continuation/REPRODUCE.md)。原始来源/全长OBSERVATIONS/SQLite只在本地，公开派生表和代码/配置/源/结果哈希。财报/新闻/行业不是本轮前置；股票账户0，原R2/R3、ETF搜索、采购、paper/live及2025以后留出保持关闭。
+
+安全检出F:/QuantTrade/Quant-Research-M9，分支codex/m12-market-price-volume。完整最终目录runs/m12_continuation_parallel_v1；原serial在runs/m12_continuation_v1，不能当完成研究。源在F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1及绑定祖先。按实际PROVENANCE与公开等树提交映射复现，不重复采集/改原数据、不把缺月压缩成完整历史。来源未登录保护只加固后续代码，没有回填原采集或借余量重开请求。最终交付SHA/CI以远端对应HEAD及交付回复核验，不合并main。
+
+# 历史交接：M12全市场量价路线，来源样本与时间门禁未通过
+
+先读[M12结果](../reports/m12_market/RESULTS.md)、[计划](M12_PLAN.md)、[实际来源门禁](../reports/m12_market/SOURCE_GATE.json)、[独立核验](../reports/m12_market/INDEPENDENT_REVIEW.md)、[运行说明](../reports/m12_market/REPRODUCE.md)和[下一数据输入规格](../reports/m12_market/SOURCE_DELIVERY_REQUIREMENTS.md)。安全工作目录F:/QuantTrade/Quant-Research-M9，分支codex/m12-market-price-volume，公开基线188b1d19；本地/公开登记等树映射见REGISTRATION_COMMITS.json。先读最新远端增量，不覆盖或回退旧档。
+
+用户已授权从20股试点推进历史全池量价研究，不再把旧四股缺口或R2财务/人验当作前置。实际得到8/8历史名单与7/8全市场日线，共27,721证券日记录，116旧原价行复核一致；2017-01-26日线在允许的第三次仍未完整返回。七成功批次中位耗时29秒，仅日线线性外推约19.58小时；冻结保守门禁估计44.23小时，均非实际已耗时间。本轮停止SOURCE_SAMPLE_AND_TIME_GATE_FAILED，不发第四次，不自动开同源新pilot。
+
+采集累计77次已知等价/6,435,928保存解码字节（v1的56次完整继承，v2只增21）；另5次文档查询/阅读和1次RQData访问元数据计入总83等价，底层HTTP/RQ RPC及wire未知。RQ当前教育网限制，无行情/财务调用。数据、身份302、停牌及空量额不造值；当前原始来源并未完成2015—2024全历史。
+
+生产入口、SQLite流式研究、独立oracle和本地1127通过/10旧档案跳过已交付；真实M12价格信号分析0、股票账户0，IC/CI/收益null。不能用sample目录运行full、把七日称全历史，或把旧M1120股结果称全市场结论。下一实际输入优先是用户已有校园权限内稳定历史量价及历史身份导出，具体字段/日期见规格；不是新财报、新闻或更多手工卡。原ETF/M10/M11结果、R2/R3、2025以后留出、采购和paper/live保持。最终远端SHA和真实CI按PR5/交付回复核验，不自动合并。
+
+# 历史交接：M11量价信号有限研究（2026-12-01）
 
 先读[M11结果](../reports/m11_price_volume/RESULTS.md)、[冻结计划](M11_PLAN.md)、[数据审计](../reports/m11_price_volume/DATA_AUDIT.json)、[核验](../reports/m11_price_volume/VERIFICATION.json)与[独立检查](../reports/m11_price_volume/INDEPENDENT_REVIEW.md)。当前路线由用户改为价格/量额/趋势/风险，不含财务、新闻、行业分类，不是R2/R3删门槛。
 

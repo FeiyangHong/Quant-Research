@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-02T05:27:17.409209+00:00",
+  "source_requests": 0,
+  "parent_archive": "PASS_READ_ONLY_HASH_BOUND_AUDIT",
+  "related_tests": {
+    "passed": 53,
+    "seconds": 24.8
+  },
+  "final_frozen_guard_and_independent_tests": {
+    "passed": 21,
+    "seconds": 1.08
+  },
+  "overlap_note": "Test groups overlap, not additive unique counts",
+  "real_accounts": 0,
+  "human_signatures_claimed": 0
+}

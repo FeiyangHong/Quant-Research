@@ -1,0 +1,43 @@
+{
+  "status": "FROZEN_INPUTS_AWAITING_OFFLINE_AUDIT_AND_RUN",
+  "analysis_id": "M12_LOCAL_GAPS_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "registered_at": "2026-12-01T20:42:22.782829+00:00",
+  "original_preregistration_sha256": "f0b7d86f15397c4ae85edaa48c33055347ae79ff60cd608cbefa67e6b467583d",
+  "config_sha256": "57992d8532acf51ac2b72adba20f0c60dee9c6c4a354959c9aae2c59ee286879",
+  "plan_sha256": "e92d1431c6fef8e52331532d53311cf794987b6e71e7df84dd73ea2cb672b4f2",
+  "code_commit": "56d2ecc1bfa43740160153759df43e0da39be040",
+  "code_hashes": {
+    "scripts/m12_run.py": "9f28846922abcaac583218f5df257d1ecb5a6be110aa484c6efe0814e6012eda",
+    "scripts/m12_collect.py": "1f0d0c975b21fcd4a1efaf797a99cf53a43805d021c369bdbc83cc3c07928521",
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832",
+    "scripts/m12_continue_collect.py": "db5561ffa9681847d89e7c8602675e32d20be108e6c98d61077fb3578fb8abb5",
+    "scripts/m12_continue_run.py": "059b0e2bfab8f6d573023ccdddb594900afce75d7946de26eb38eab67de36c0e",
+    "src/quant_research/market_price_volume_partial.py": "759d61ea07f0a156ef2bddb51963be3b6aac5df3580785c168a1617766e12026",
+    "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json": "ea3da3c534c9a226390dcddd44f7c84c126e049487050e130d3482c12aa74b47"
+  },
+  "source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "source_artifact_index_sha256": "63ed051ee3c2b12bbdc3e141480c948b90fc91c475bc75139aff2cbef665c4cb",
+  "source_request_ledger_sha256": "a35dfab9909f9396f609cf52248ec411cbfc36d84bfe38ebfc7285f8f36d5a80",
+  "recovery_registration_sha256": "ea3da3c534c9a226390dcddd44f7c84c126e049487050e130d3482c12aa74b47",
+  "source_used": {
+    "connect": 149,
+    "saved_response_bytes": 1527936176,
+    "send_msg": 3043,
+    "source_attempts": 3192
+  },
+  "charged_unarchived_bytes": 88,
+  "ordinary_interrupted_archive_audit": "FAIL_PRESERVED",
+  "explicit_reconciliation_required": true,
+  "source_path": "F:\\QuantTrade\\Quant-Research\\data\\raw_m12\\continuation_recovery_v1",
+  "planned_output": "runs/m12_continuation_v1",
+  "planned_price_studies": 1,
+  "real_accounts": 0,
+  "holdout_open": false,
+  "paper_live": false,
+  "hypothesis_or_parameters_changed": false,
+  "mean_monthly_ic": null,
+  "confidence_interval": null
+}

@@ -1,0 +1,81 @@
+{
+  "producer_local_commit": "27f1f2ff1df12904ad06db43ff25349f32193c84",
+  "producer_public_equivalent": "d29cc6335156fd229635709c217572c3e80239d7",
+  "producer_tree": "df5474917f5ab796a1e315aacb1eb910d8f043de",
+  "code_config_data_provenance": "PROVENANCE.json",
+  "source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "requirements_lock_sha256": "c1b6ea2e01384d9949a1e8eafa51996ff94ffbf8bfbc5f0412f5ed973c3abf71",
+  "actual_command": "python scripts/m12_continue_run.py --config configs/m12_continuation.json --source F:/QuantTrade/Quant-Research/data/raw_m12/continuation_recovery_v1 --output runs/m12_continuation_parallel_v1 --workers 4",
+  "source_status": "PARTIAL_SOURCE_WITH_EXPLICIT_REGISTERED_RECONCILIATION",
+  "ordinary_initial_archive_audit": "FAIL_PRESERVED",
+  "local_checks": [
+    {
+      "scope": "M12 continuation before incident",
+      "passed": 140,
+      "skipped": 0,
+      "seconds": 133.98
+    },
+    {
+      "scope": "incident recovery author/new and old collector",
+      "passed": 28,
+      "skipped": 0
+    },
+    {
+      "scope": "incident independent",
+      "passed": 5,
+      "skipped": 0
+    },
+    {
+      "scope": "authentication-loss guard",
+      "passed": 4,
+      "skipped": 0
+    },
+    {
+      "scope": "parallel author and existing runner",
+      "passed": 9,
+      "skipped": 0
+    },
+    {
+      "scope": "parallel independent actual spawn4",
+      "passed": 3,
+      "skipped": 0
+    }
+  ],
+  "note": "Local check groups overlap; do not sum them as unique tests.",
+  "producer_ci": {
+    "commit": "d29cc6335156fd229635709c217572c3e80239d7",
+    "run_id": 46743800273,
+    "job_id": 142987830749,
+    "status": "success",
+    "passed": 1214,
+    "skipped": 12,
+    "warnings": 1,
+    "seconds": 213.95,
+    "url": "https://github.com/FeiyangHong/Quant-Research/actions/runs/46743800273"
+  },
+  "ci_skips": {
+    "m5_original_pdfs": 6,
+    "m5_real_account_integration": 1,
+    "m5_original_market_cap": 1,
+    "m6_original_source_or_real_accounts": 4,
+    "reason": "Existing original private archives are absent from public CI; no skipped real-source path is counted as PASS",
+    "m12_skips": 0
+  },
+  "final_head_ci": "Verify final pushed HEAD separately in the delivery receipt, PR5 and final reply; producer CI is not substituted for later HEAD",
+  "completed_price_studies": 1,
+  "real_accounts": 0,
+  "human_review_passes_claimed": 0,
+  "holdout_open": false,
+  "paper_live": false,
+  "public_reproduction": "Source and synthetic mechanisms plus published aggregates; full raw-source and long-form replication requires locally retained hash-bound archives",
+  "completed_run": {
+    "status": "COMPLETE",
+    "observation_count": 512460,
+    "month_count": 108,
+    "pipeline_runs": 1,
+    "actual_price_research_runs": 1,
+    "total_eligible_pairs": 98447,
+    "real_accounts": 0,
+    "completed_at": "2026-12-01T21:18:16.935242+00:00"
+  }
+}

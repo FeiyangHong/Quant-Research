@@ -1,0 +1,19 @@
+{
+  "final_source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "final_source_artifact_index_sha256": "63ed051ee3c2b12bbdc3e141480c948b90fc91c475bc75139aff2cbef665c4cb",
+  "final_source_request_ledger_sha256": "a35dfab9909f9396f609cf52248ec411cbfc36d84bfe38ebfc7285f8f36d5a80",
+  "interrupted_source_receipt_sha256": "b91a3364abad08d045b491b8fb9e4d1e0781767212d7b2e56f0f75adb74c5c03",
+  "raw_source_publication": false,
+  "raw_source_location": "F:\\QuantTrade\\Quant-Research\\data\\raw_m12\\continuation_recovery_v1",
+  "raw_parent_archive_preserved": true,
+  "charged_but_unarchived_bytes": 88,
+  "terminal_queries": {
+    "BUDGET_STOP": 1,
+    "FAILED": 230,
+    "INTERRUPTED": 4,
+    "ISOLATED_EXHAUSTED": 1,
+    "NOT_ATTEMPTED": 24,
+    "SUCCESS": 2279
+  },
+  "nonrandom_missingness": "Not random: fixed calendar shards can have uneven coverage when collection stops. Conditions and all NaN months are retained."
+}

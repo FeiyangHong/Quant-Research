@@ -1,0 +1,139 @@
+{
+  "status": "PASS_FIXED_DECIMAL_SPOTS",
+  "source_receipt_sha256": "70237974d86617c12cd679b139662af5a2f743dda24c8adceffa813adb386f13",
+  "cases": [
+    {
+      "code": "sz.000001",
+      "month": "2018-07",
+      "anchor": "2018-07-31",
+      "f10_dependency_start": "2018-01-23",
+      "f10_dependency_end": "2018-07-02",
+      "f10_missing_dates": [],
+      "f10_invalid_dates": [],
+      "expected_f10_decimal": "-0.517077815025040738485157753288947187964773034514855871503940",
+      "actual_f10": -0.5170778150250404,
+      "label_start": "2018-08-02",
+      "label_end": "2018-08-29",
+      "label_missing_dates": [],
+      "expected_label_decimal": "0.12486308871851040525739320920043811610076670317634173055861",
+      "actual_label": 0.12486308871850978,
+      "pair_status": "PAIRED",
+      "label_status": "VALID"
+    },
+    {
+      "code": "sz.000001",
+      "month": "2022-07",
+      "anchor": "2022-07-29",
+      "f10_dependency_start": "2022-01-20",
+      "f10_dependency_end": "2022-06-30",
+      "f10_missing_dates": [],
+      "f10_invalid_dates": [],
+      "expected_f10_decimal": "-0.0966444028174615062489559208735735523201691145839333287590854",
+      "actual_f10": -0.0966444028174614,
+      "label_start": "2022-08-02",
+      "label_end": "2022-08-29",
+      "label_missing_dates": [],
+      "expected_label_decimal": "0.01636661211129296235679214402618657937806873977086743044191",
+      "actual_label": 0.01636661211129297,
+      "pair_status": "PAIRED",
+      "label_status": "VALID"
+    },
+    {
+      "code": "sz.000001",
+      "month": "2017-03",
+      "anchor": "2017-03-31",
+      "f10_dependency_start": "2016-09-22",
+      "f10_dependency_end": "2017-03-02",
+      "f10_missing_dates": [
+        "2017-01-26"
+      ],
+      "f10_invalid_dates": [],
+      "expected_f10_decimal": null,
+      "actual_f10": null,
+      "label_start": "2017-04-06",
+      "label_end": "2017-05-04",
+      "label_missing_dates": [],
+      "expected_label_decimal": "-0.050000000000000000000000000000000000000000000000000000000008",
+      "actual_label": -0.05000000000000007,
+      "pair_status": "FEATURE_UNKNOWN",
+      "label_status": "VALID"
+    }
+  ],
+  "original_row_checks": [
+    {
+      "date": "2016-09-22",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "0c5a63e87e6e0ef15fc3f8b6128ec063925833ae77297a8a471b6fb12cc01184"
+    },
+    {
+      "date": "2017-03-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "7d9d0777d1024def680e091fba2385034c7ae6a1a10e6682b1dfc69cb998e589"
+    },
+    {
+      "date": "2017-04-06",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "b42684b78537aed99b57e3e0784b50cd7bcd3909e6db3a46e83db589cf0655c6"
+    },
+    {
+      "date": "2017-05-04",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "f4926f1f4dbd2499f1224ecf9b3eaa1266f2f454332bd5c1f5d5d474b5274953"
+    },
+    {
+      "date": "2018-01-23",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "778ddaadec2d3295805c43ed3363cf4402ab025f7c78acb065c1d42edef71da7"
+    },
+    {
+      "date": "2018-07-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "6cd5946d4a5fe4c0fda793e8039782b8340e3e9e26b4b3b424674896b01309d2"
+    },
+    {
+      "date": "2018-08-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "71d3442a0f045bb79fab12a21b483b651405e1f70b5aae3619de0e6faba019ed"
+    },
+    {
+      "date": "2018-08-29",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "fb48e8ad4c20c4c84f5d3f4b20d1a848b9951a94a82f224cf4a89e49548aa6a0"
+    },
+    {
+      "date": "2022-01-20",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "3b87ec6154c6db4a480545a0a61c8a20e26fa3c4e5964a6be697b00bb15c17ae"
+    },
+    {
+      "date": "2022-06-30",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "0206f01cb2aeb6d07cb433e088b478ff3694e72dd7baf87198fa3a63ac99fccb"
+    },
+    {
+      "date": "2022-08-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "1db3dd851a31aa19c46217dd98344e7e82686de5ea9093068058e9afcd6d4c5a"
+    },
+    {
+      "date": "2022-08-29",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "c881cfacf2791677f4051f84007c65c3a0ea9fef96212248cf22b87378cafe06"
+    }
+  ],
+  "source_requests": 0,
+  "additional_intervals": 0,
+  "scope": "Two fixed calendar arithmetic cases plus one fixed gap case; raw-row spot checks, not all original rows"
+}

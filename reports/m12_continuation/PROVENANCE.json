@@ -1,0 +1,36 @@
+{
+  "study_id": "M12_MARKET_PRICE_VOLUME_V1",
+  "analysis_id": "M12_LOCAL_GAPS_V1",
+  "eligibility_version": "F10_LOCAL_DEPENDENCIES_V1",
+  "code_hashes": {
+    "scripts/m12_run.py": "9f28846922abcaac583218f5df257d1ecb5a6be110aa484c6efe0814e6012eda",
+    "scripts/m12_collect.py": "1f0d0c975b21fcd4a1efaf797a99cf53a43805d021c369bdbc83cc3c07928521",
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832",
+    "scripts/m12_continue_collect.py": "d09013cce8bdca1c96acf6ce5949e16ec61f4daad07efb877ecb50d840d3c663",
+    "scripts/m12_continue_run.py": "da770858eb03e2c8ef68818cb9da1e167e3b13c0677369eb3c3a689c04a22fd2",
+    "src/quant_research/market_price_volume_partial.py": "759d61ea07f0a156ef2bddb51963be3b6aac5df3580785c168a1617766e12026",
+    "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json": "ea3da3c534c9a226390dcddd44f7c84c126e049487050e130d3482c12aa74b47"
+  },
+  "code_commit": "27f1f2ff1df12904ad06db43ff25349f32193c84",
+  "config_sha256": "57992d8532acf51ac2b72adba20f0c60dee9c6c4a354959c9aae2c59ee286879",
+  "base_config_sha256": "641784fb4aeffb956d04f8c6fb488a628c428c3c6db0ac3e4c1d22b9abf2350f",
+  "calendar_sha256": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+  "source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "source_artifact_index_sha256": "63ed051ee3c2b12bbdc3e141480c948b90fc91c475bc75139aff2cbef665c4cb",
+  "source_path": "F:\\QuantTrade\\Quant-Research\\data\\raw_m12\\continuation_recovery_v1",
+  "source_recovery_registration_sha256": "ea3da3c534c9a226390dcddd44f7c84c126e049487050e130d3482c12aa74b47",
+  "plan_sha256": "e92d1431c6fef8e52331532d53311cf794987b6e71e7df84dd73ea2cb672b4f2",
+  "real_accounts": 0,
+  "holdout_open": false,
+  "execution_parallelism": {
+    "workers": 4,
+    "start_method": "spawn",
+    "aggregation_order": "sorted(candidates)",
+    "maximum_submitted_codes": 8
+  },
+  "paper_live": false,
+  "data_origin": "REAL_DERIVED",
+  "completed_at": "2026-12-01T21:18:16.935242+00:00"
+}

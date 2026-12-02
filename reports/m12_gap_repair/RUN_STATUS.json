@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "observation_count": 512460,
+  "month_count": 108,
+  "pipeline_runs": 1,
+  "actual_price_research_runs": 1,
+  "total_eligible_pairs": 182215,
+  "real_accounts": 0,
+  "completed_at": "2026-12-02T07:25:29.397204+00:00"
+}

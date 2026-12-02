@@ -1,0 +1,653 @@
+{
+  "schema_version": "m12-source-semantics-1.0",
+  "evidence_scope": "OFFLINE_SOURCE_PRECISION_CHECK_NOT_STRATEGY_PERFORMANCE",
+  "source_requests_by_this_review": 0,
+  "credential_contents_read": false,
+  "strategy_metrics_read": false,
+  "market_dates_end_cap": "2024-12-31",
+  "inputs": {
+    "m11_receipt_path": "F:/QuantTrade/Quant-Research/data/raw_m11/m11_price_volume_v3/SOURCE_RECEIPT.json",
+    "m11_receipt_sha256": "e4a9ec76409361ab2e11b44c9cba8f4edcf53b15ad4ad70d954212a464a9bd7a",
+    "m4_daily_decoded_sha256": "fd3b7e500e062765aca29ff962a1196197266afc2a28651500a954aa853a9d68",
+    "m4_daily_parsed_sha256": "3221ea348ffecf3e57a49ef7146d110f85e9d6e42bd74c70823be9c35700417a",
+    "provider_stockKData_document_sha256": "2cdd9a72c54b18e5c7152ddce008d4e0af3e9cba53a5cd69577fc7c3e759ffd0",
+    "provider_factorInfo_document_sha256": "22c9eaa086be48508c06d76a499040a92e5f30a4ba509bd8adc843e235ebb85f"
+  },
+  "strict_equivalence": {
+    "tolerance_relative": "1e-8",
+    "arithmetic": "Decimal precision50; first-common-observation anchor; no return endpoint or IC inspected",
+    "pairs": 16,
+    "all_pass": false,
+    "results": [
+      {
+        "code": "sh.600161",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.3080126524983106e-7,
+        "max_cumulative_level_relative_error": 1.2748938122300103e-7,
+        "daily_fail_factor_dates": 5,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 1834,
+        "first_daily_failures": [
+          {
+            "date": "2017-06-19",
+            "relative_error": 8.750584428640018e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2019-06-14",
+            "relative_error": 4.612625946973303e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2020-07-15",
+            "relative_error": 8.45144937198033e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2022-07-15",
+            "relative_error": 1.3080126524983106e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2023-07-14",
+            "relative_error": 5.038641541420632e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600315",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.3140546018596273e-7,
+        "max_cumulative_level_relative_error": 8.360298106245825e-8,
+        "daily_fail_factor_dates": 9,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2343,
+        "first_daily_failures": [
+          {
+            "date": "2015-05-18",
+            "relative_error": 8.252412428816834e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2016-07-07",
+            "relative_error": 1.3140546018596273e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2018-07-26",
+            "relative_error": 8.80187132393571e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2019-08-01",
+            "relative_error": 9.136718567424252e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2020-08-13",
+            "relative_error": 7.156970140958217e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600386",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 3.040478368596659e-7,
+        "max_cumulative_level_relative_error": 2.3093406926880515e-7,
+        "daily_fail_factor_dates": 9,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2315,
+        "first_daily_failures": [
+          {
+            "date": "2015-06-26",
+            "relative_error": 2.3093406926880515e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-28",
+            "relative_error": 3.040478368596659e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2017-08-24",
+            "relative_error": 1.818014204900158e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2019-08-16",
+            "relative_error": 7.396336058864563e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2020-08-20",
+            "relative_error": 6.5218919615298e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600393",
+        "rows": 2077,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 2.0371516025628765e-7,
+        "max_cumulative_level_relative_error": 2.71860038026545e-7,
+        "daily_fail_factor_dates": 4,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2005,
+        "first_daily_failures": [
+          {
+            "date": "2015-04-23",
+            "relative_error": 2.0371516025628765e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-29",
+            "relative_error": 6.814489165240486e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2017-04-17",
+            "relative_error": 1.850593777131139e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2018-07-18",
+            "relative_error": 3.6736340343194544e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600533",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 9.15289598780495e-8,
+        "max_cumulative_level_relative_error": 1.3627833090639305e-7,
+        "daily_fail_factor_dates": 9,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2329,
+        "first_daily_failures": [
+          {
+            "date": "2015-06-05",
+            "relative_error": 4.474936693248055e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-27",
+            "relative_error": 9.15289598780495e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2017-08-10",
+            "relative_error": 7.293799883184351e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2018-07-26",
+            "relative_error": 2.382542251396738e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2019-07-26",
+            "relative_error": 1.865651763866383e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600584",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.7689373507680226e-7,
+        "max_cumulative_level_relative_error": 1.7644730092352592e-7,
+        "daily_fail_factor_dates": 8,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2090,
+        "first_daily_failures": [
+          {
+            "date": "2015-05-28",
+            "relative_error": 3.5743118024047135e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-16",
+            "relative_error": 1.3267205599934477e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2017-05-26",
+            "relative_error": 8.984313802015548e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2018-05-25",
+            "relative_error": 1.804561718252585e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2021-07-16",
+            "relative_error": 8.17897804165315e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600981",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 2.19616391656366e-7,
+        "max_cumulative_level_relative_error": 2.471417219006437e-7,
+        "daily_fail_factor_dates": 9,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2053,
+        "first_daily_failures": [
+          {
+            "date": "2015-07-24",
+            "relative_error": 1.0249180078810963e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-15",
+            "relative_error": 4.728274996602965e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2017-07-14",
+            "relative_error": 1.7370466319452983e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2018-07-05",
+            "relative_error": 1.2277362029715394e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2019-07-11",
+            "relative_error": 1.1024182202455589e-7,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sh.600988",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.766949421326658e-7,
+        "max_cumulative_level_relative_error": 2.3266559543126726e-7,
+        "daily_fail_factor_dates": 2,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 1747,
+        "first_daily_failures": [
+          {
+            "date": "2017-10-25",
+            "relative_error": 5.597066318833456e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2024-05-29",
+            "relative_error": 1.766949421326658e-7,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.000065",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.322974049194054e-7,
+        "max_cumulative_level_relative_error": 1.6459315255867254e-7,
+        "daily_fail_factor_dates": 11,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2350,
+        "first_daily_failures": [
+          {
+            "date": "2015-05-07",
+            "relative_error": 6.589509125796004e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-24",
+            "relative_error": 6.576995388290048e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2017-06-27",
+            "relative_error": 1.419136548984601e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2018-06-01",
+            "relative_error": 6.965634424779114e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2019-06-27",
+            "relative_error": 3.1636867956192116e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.000737",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 2.71521988999544e-7,
+        "max_cumulative_level_relative_error": 2.71521988999544e-7,
+        "daily_fail_factor_dates": 1,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 126,
+        "first_daily_failures": [
+          {
+            "date": "2024-06-28",
+            "relative_error": 2.71521988999544e-7,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.002313",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.6718716512384415e-7,
+        "max_cumulative_level_relative_error": 2.4747365779202113e-7,
+        "daily_fail_factor_dates": 2,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 1837,
+        "first_daily_failures": [
+          {
+            "date": "2017-06-14",
+            "relative_error": 7.991660880246817e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2018-06-19",
+            "relative_error": 1.6718716512384415e-7,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.002414",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 2.351120474187164e-7,
+        "max_cumulative_level_relative_error": 2.2053628649430608e-7,
+        "daily_fail_factor_dates": 9,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2331,
+        "first_daily_failures": [
+          {
+            "date": "2015-06-03",
+            "relative_error": 2.2053628649430608e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2016-03-29",
+            "relative_error": 1.5726176604787808e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2017-05-26",
+            "relative_error": 1.3107785545243432e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2018-06-01",
+            "relative_error": 2.351120474187164e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2019-05-08",
+            "relative_error": 4.8281739866761875e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.002630",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 3.101175034136829e-7,
+        "max_cumulative_level_relative_error": 3.101175034136829e-7,
+        "daily_fail_factor_dates": 3,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2307,
+        "first_daily_failures": [
+          {
+            "date": "2015-07-08",
+            "relative_error": 3.101175034136829e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2016-06-23",
+            "relative_error": 2.0921598707198397e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2017-06-23",
+            "relative_error": 8.533538883011738e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.002649",
+        "rows": 2431,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 1.8739085477118595e-7,
+        "max_cumulative_level_relative_error": 3.0727977962469085e-7,
+        "daily_fail_factor_dates": 10,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2100,
+        "first_daily_failures": [
+          {
+            "date": "2015-05-15",
+            "relative_error": 1.2146112879825882e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2016-05-31",
+            "relative_error": 1.2040752969170628e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2017-06-05",
+            "relative_error": 1.2473688789817738e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2018-06-07",
+            "relative_error": 1.1456205654944977e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2019-05-06",
+            "relative_error": 4.178288753636417e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.002760",
+        "rows": 2325,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 4.93100761156649e-7,
+        "max_cumulative_level_relative_error": 4.454458822689498e-7,
+        "daily_fail_factor_dates": 5,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2070,
+        "first_daily_failures": [
+          {
+            "date": "2016-06-28",
+            "relative_error": 2.9148927673610445e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2017-04-13",
+            "relative_error": 8.489377713299443e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2021-05-31",
+            "relative_error": 3.02333338232143e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2023-05-30",
+            "relative_error": 4.93100761156649e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2024-07-09",
+            "relative_error": 4.8082844432981495e-8,
+            "factor_date": true
+          }
+        ]
+      },
+      {
+        "code": "sz.300394",
+        "rows": 2400,
+        "unknown_price_dates": [],
+        "max_daily_ratio_relative_error": 2.429526196939695e-7,
+        "max_cumulative_level_relative_error": 1.6024470411115185e-7,
+        "daily_fail_factor_dates": 10,
+        "daily_fail_other_dates": 0,
+        "cumulative_level_failed_days": 2104,
+        "first_daily_failures": [
+          {
+            "date": "2015-05-21",
+            "relative_error": 4.2942914228341284e-8,
+            "factor_date": true
+          },
+          {
+            "date": "2016-05-19",
+            "relative_error": 1.6913501478145514e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2017-04-28",
+            "relative_error": 2.352790793086687e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2018-04-24",
+            "relative_error": 2.429526196939695e-7,
+            "factor_date": true
+          },
+          {
+            "date": "2019-05-21",
+            "relative_error": 2.6379003247509372e-8,
+            "factor_date": true
+          }
+        ]
+      }
+    ]
+  },
+  "source_precision_intervals": {
+    "raw_half_ulp_cny": "0.00005",
+    "adjusted_half_ulp_cny": "0.00000000005",
+    "arithmetic": "Decimal precision50; deterministic source-precision intervals, no tolerance relaxation",
+    "counts": {
+      "factor_product_rows": 38405,
+      "cumulative_compared": 38405,
+      "daily_compared": 38389,
+      "factor_day_comparisons": 120
+    },
+    "max_implied_preclose_absolute_delta_cny": 0.000012879791881411672,
+    "max_factor_day_implied_preclose_absolute_delta_cny": 0.000012879791881411672,
+    "largest_conservative_cumulative_relative_half_width": 0.07942955155428227,
+    "back_factor_decimal_places": {
+      "6": 122
+    },
+    "max_raw_times_back_factor_vs_adjusted_absolute_error": 0,
+    "per_code": [
+      {
+        "code": "sh.600161",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000033442385164926166
+      },
+      {
+        "code": "sh.600315",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.00000516237721390813
+      },
+      {
+        "code": "sh.600386",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000057769089003336524
+      },
+      {
+        "code": "sh.600393",
+        "daily_compared": 2076,
+        "max_implied_preclose_absolute_delta_cny": 0.000002322352826921679
+      },
+      {
+        "code": "sh.600533",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 4.515211123487287e-7
+      },
+      {
+        "code": "sh.600584",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000059790082455959165
+      },
+      {
+        "code": "sh.600981",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.000001340592754308474
+      },
+      {
+        "code": "sh.600988",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.000003053288600052465
+      },
+      {
+        "code": "sz.000065",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000021072693224081314
+      },
+      {
+        "code": "sz.000737",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000023975391628659733
+      },
+      {
+        "code": "sz.002313",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000047180217997948815
+      },
+      {
+        "code": "sz.002414",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.000008680308236415887
+      },
+      {
+        "code": "sz.002630",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.0000032810431861167654
+      },
+      {
+        "code": "sz.002649",
+        "daily_compared": 2430,
+        "max_implied_preclose_absolute_delta_cny": 0.000009582068450894639
+      },
+      {
+        "code": "sz.002760",
+        "daily_compared": 2324,
+        "max_implied_preclose_absolute_delta_cny": 0.000012879791881411672
+      },
+      {
+        "code": "sz.300394",
+        "daily_compared": 2399,
+        "max_implied_preclose_absolute_delta_cny": 0.00001077113995942595
+      }
+    ]
+  },
+  "factor_product_check_basis": "Before the first archived factor, infer the diagnostic segment factor from first adjusted_close/raw_close rounded to 6 decimals; thereafter use latest archived backAdjustFactor dated <= observation. This diagnostic does not supply the M12 price chain.",
+  "conclusion": "STRICT_1E_MINUS8_EQUIVALENCE_FAILED; precision-compatible independent EX_REFERENCE_CHAIN_PRICE_PROXY, not a relabeled M11 adjusted series or investor total return"
+}

@@ -1,0 +1,128 @@
+{
+  "recorded_at": "2026-12-02T07:29:39.905037+00:00",
+  "measurement": "Conservative elapsed agent-session bounds including tool waits; not human hours. Ordinary source/compute workers are not independent AI agents.",
+  "source": {
+    "new_equivalents": 198,
+    "new_connect": 17,
+    "new_send_msg": 181,
+    "new_equivalent_limit": 512,
+    "prior_baostock": 3192,
+    "cumulative_baostock": 3390,
+    "other_previous_m12_equivalents": 6,
+    "prior_project": 186,
+    "global_known_equivalents": 3582,
+    "global_limit": 4096,
+    "new_cash_spend": 0,
+    "new_rq_calls": 0,
+    "source_status": "PARTIAL_SOURCE",
+    "stop_reason": "WALL_CLOCK_RESERVE_FOR_INFLIGHT",
+    "automatic_renewal": false,
+    "attempted_distinct_targets": 147,
+    "new_successful_partitions": 145,
+    "new_failed_targets": 2,
+    "targets_without_new_send": 112,
+    "isolated_2017_01_26_total_attempts": 3
+  },
+  "response_bytes": {
+    "new_charged_decoded": 129409076,
+    "new_limit": 805306368,
+    "cumulative_m12_charged": 1657345252,
+    "cumulative_m12_archived_known": 1657345164,
+    "legacy_charged_unarchived": 88,
+    "global_charged": 1701493545,
+    "global_archived_known": 1701493457,
+    "global_limit": 8589934592,
+    "known_first_probe_partial_socket_bytes": 131400,
+    "total_wire_bytes": null,
+    "unknown_incomplete_response_bytes": true,
+    "semantics": "Decoded response charge; partial socket evidence is separate, not a total wire or disk-footprint claim"
+  },
+  "time": {
+    "root_start": "2026-12-02T05:13:00+00:00",
+    "root_hours_upper": 2.2777513991666667,
+    "other_agent_hours_upper": 0.8208934980555556,
+    "current_session_hours_upper": 3.098644897222222,
+    "delivery_reserve_hours": 0.25,
+    "upper_including_delivery_reserve": 3.348644897222222,
+    "named_round_cap": 4,
+    "prior_global_upper": 18.724458,
+    "global_upper_including_delivery_reserve": 22.07310289722222,
+    "global_cap": 24,
+    "exact_human_hours": null,
+    "exact_active_agent_hours": null,
+    "agent_windows": {
+      "initial_reviewer": {
+        "start": "2026-12-02T05:13:00Z",
+        "end": "2026-12-02T05:19:10.381133Z",
+        "observed_seconds": 141.4
+      },
+      "collector_round1": {
+        "start": "2026-12-02T05:14:58Z",
+        "end": "2026-12-02T05:25:04Z",
+        "observed_seconds": 428
+      },
+      "implementation_reviewer": {
+        "start": "2026-12-02T05:20:43Z",
+        "end": "2026-12-02T05:27:25.344Z",
+        "observed_seconds": 293.3
+      },
+      "incident_reviewer": {
+        "start": "2026-12-02T05:30:20Z",
+        "end": "2026-12-02T05:32:10Z",
+        "observed_seconds": 25
+      },
+      "collector_resume": {
+        "start": "2026-12-02T05:32:10Z",
+        "end": "2026-12-02T05:37:38Z",
+        "observed_seconds": 272
+      },
+      "resume_test_child": {
+        "start": "2026-12-02T05:32:10Z",
+        "end": "2026-12-02T05:37:38Z",
+        "observed_seconds": 100.08
+      },
+      "resume_reviewer": {
+        "start": "2026-12-02T05:34:09Z",
+        "end": "2026-12-02T05:38:30.054196Z",
+        "observed_seconds": 211.054196
+      },
+      "numeric_review_preparation": {
+        "start": "2026-12-02T06:42:00Z",
+        "end": "2026-12-02T06:43:36Z",
+        "observed_seconds": 50
+      },
+      "final_source_review": {
+        "start": "2026-12-02T06:58:00Z",
+        "end": "2026-12-02T06:59:51.145191Z",
+        "observed_seconds": 49.145191
+      },
+      "revision_checker_preparation": {
+        "start": "2026-12-02T07:07:00Z",
+        "end": "2026-12-02T07:09:32Z",
+        "observed_seconds": 93
+      },
+      "final_numerical_review": {
+        "start": "2026-12-02T07:25:29.397204+00:00",
+        "end": "2026-12-02T07:28:39.689277+00:00",
+        "observed_seconds": 163.689277,
+        "conservative_bound_seconds": 190.292073,
+        "first_observed_utc": "2026-12-02T07:25:56+00:00",
+        "basis": "Task followed source-run completion. Conservative charged start is the earlier production completion timestamp; observed time starts at the first reviewer clock observation. Includes tools and waits, not human hours.",
+        "source_requests": 0,
+        "real_accounts": 0
+      }
+    }
+  },
+  "source_window": {
+    "first_start": "2026-12-02T05:28:08.442336+00:00",
+    "last_end": "2026-12-02T06:57:48.037761+00:00",
+    "absolute_deadline": "2026-12-02T06:58:08.442336+00:00",
+    "wall_cap_seconds": 5400,
+    "elapsed_including_interruption_seconds": 5379.595425
+  },
+  "completed_price_studies": 1,
+  "real_accounts": 0,
+  "new_signals": 0,
+  "holdout_open": false,
+  "paper_live": false
+}

@@ -1,0 +1,42 @@
+{
+  "study_id": "M12_MARKET_PRICE_VOLUME_V1",
+  "status": "REGISTERED_NOT_RUN_SOURCE_GATE_FAILED",
+  "configuration_sha256": "641784fb4aeffb956d04f8c6fb488a628c428c3c6db0ac3e4c1d22b9abf2350f",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "exploratory": true,
+  "signal": "ln(P[D-21]/P[D-126])",
+  "price_basis": "EX_REFERENCE_CHAIN_PRICE_PROXY",
+  "source_gate_sha256": "90fa988b640fc623c50cc15d5c7372996aff8aa1aef6d681afc6c76034d72485",
+  "periods": [
+    {
+      "period": "development",
+      "dates": [
+        "2016-01-01",
+        "2021-12-31"
+      ],
+      "status": "NOT_RUN",
+      "reason": "SOURCE_SAMPLE_AND_TIME_GATE_FAILED",
+      "mean_monthly_rank_ic": null,
+      "confidence_interval": null,
+      "account_return": null
+    },
+    {
+      "period": "validation",
+      "dates": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "status": "NOT_RUN",
+      "reason": "SOURCE_SAMPLE_AND_TIME_GATE_FAILED",
+      "mean_monthly_rank_ic": null,
+      "confidence_interval": null,
+      "account_return": null
+    }
+  ],
+  "actual_price_research_runs": 0,
+  "actual_accounts": 0,
+  "old_m11_recomputed": false,
+  "holdout_open": false,
+  "replacement_pool_selected": false,
+  "reverse_signal_selected": false
+}

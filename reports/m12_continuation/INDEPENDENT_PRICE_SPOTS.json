@@ -1,0 +1,211 @@
+{
+  "status": "PASS_FIXED_DECIMAL_SPOTS",
+  "source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "cases": [
+    {
+      "code": "sz.000001",
+      "month": "2018-07",
+      "anchor": "2018-07-31",
+      "f10_dependency_start": "2018-01-23",
+      "f10_dependency_end": "2018-07-02",
+      "f10_missing_dates": [],
+      "f10_invalid_dates": [],
+      "expected_f10_decimal": "-0.517077815025040738485157753288947187964773034514855871503940",
+      "actual_f10": -0.5170778150250404,
+      "label_start": "2018-08-02",
+      "label_end": "2018-08-29",
+      "label_missing_dates": [],
+      "expected_label_decimal": "0.12486308871851040525739320920043811610076670317634173055861",
+      "actual_label": 0.12486308871850978,
+      "pair_status": "PAIRED",
+      "label_status": "VALID"
+    },
+    {
+      "code": "sz.000001",
+      "month": "2022-07",
+      "anchor": "2022-07-29",
+      "f10_dependency_start": "2022-01-20",
+      "f10_dependency_end": "2022-06-30",
+      "f10_missing_dates": [
+        "2022-03-16",
+        "2022-03-17",
+        "2022-03-18",
+        "2022-03-21",
+        "2022-03-22",
+        "2022-03-23",
+        "2022-03-24",
+        "2022-03-25",
+        "2022-03-28",
+        "2022-03-29",
+        "2022-03-30",
+        "2022-03-31",
+        "2022-04-01",
+        "2022-04-06",
+        "2022-04-07",
+        "2022-04-11",
+        "2022-04-12",
+        "2022-04-13",
+        "2022-04-14",
+        "2022-04-15",
+        "2022-04-18",
+        "2022-04-19",
+        "2022-04-20",
+        "2022-04-21",
+        "2022-04-22",
+        "2022-04-25",
+        "2022-04-26",
+        "2022-04-27",
+        "2022-04-28",
+        "2022-04-29",
+        "2022-05-05",
+        "2022-05-06",
+        "2022-05-09",
+        "2022-05-10",
+        "2022-05-11",
+        "2022-05-12",
+        "2022-05-13",
+        "2022-05-16",
+        "2022-05-17",
+        "2022-05-18",
+        "2022-05-19",
+        "2022-05-20",
+        "2022-05-23",
+        "2022-05-24",
+        "2022-05-25",
+        "2022-05-26",
+        "2022-05-27",
+        "2022-05-30",
+        "2022-05-31",
+        "2022-06-01",
+        "2022-06-02",
+        "2022-06-06",
+        "2022-06-07",
+        "2022-06-08",
+        "2022-06-09",
+        "2022-06-10",
+        "2022-06-13",
+        "2022-06-14",
+        "2022-06-15",
+        "2022-06-16",
+        "2022-06-17",
+        "2022-06-20",
+        "2022-06-21",
+        "2022-06-22",
+        "2022-06-23",
+        "2022-06-24",
+        "2022-06-27",
+        "2022-06-28",
+        "2022-06-29",
+        "2022-06-30"
+      ],
+      "f10_invalid_dates": [],
+      "expected_f10_decimal": null,
+      "actual_f10": null,
+      "label_start": "2022-08-02",
+      "label_end": "2022-08-29",
+      "label_missing_dates": [
+        "2022-08-19"
+      ],
+      "expected_label_decimal": null,
+      "actual_label": null,
+      "pair_status": "FEATURE_UNKNOWN",
+      "label_status": "UNKNOWN_LABEL_ROWS"
+    },
+    {
+      "code": "sz.000001",
+      "month": "2017-03",
+      "anchor": "2017-03-31",
+      "f10_dependency_start": "2016-09-22",
+      "f10_dependency_end": "2017-03-02",
+      "f10_missing_dates": [
+        "2017-01-26"
+      ],
+      "f10_invalid_dates": [],
+      "expected_f10_decimal": null,
+      "actual_f10": null,
+      "label_start": "2017-04-06",
+      "label_end": "2017-05-04",
+      "label_missing_dates": [],
+      "expected_label_decimal": "-0.050000000000000000000000000000000000000000000000000000000008",
+      "actual_label": -0.05000000000000007,
+      "pair_status": "FEATURE_UNKNOWN",
+      "label_status": "VALID"
+    }
+  ],
+  "original_row_checks": [
+    {
+      "date": "2016-09-22",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "0c5a63e87e6e0ef15fc3f8b6128ec063925833ae77297a8a471b6fb12cc01184"
+    },
+    {
+      "date": "2017-03-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "7d9d0777d1024def680e091fba2385034c7ae6a1a10e6682b1dfc69cb998e589"
+    },
+    {
+      "date": "2017-04-06",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "b42684b78537aed99b57e3e0784b50cd7bcd3909e6db3a46e83db589cf0655c6"
+    },
+    {
+      "date": "2017-05-04",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "f4926f1f4dbd2499f1224ecf9b3eaa1266f2f454332bd5c1f5d5d474b5274953"
+    },
+    {
+      "date": "2018-01-23",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "778ddaadec2d3295805c43ed3363cf4402ab025f7c78acb065c1d42edef71da7"
+    },
+    {
+      "date": "2018-07-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "6cd5946d4a5fe4c0fda793e8039782b8340e3e9e26b4b3b424674896b01309d2"
+    },
+    {
+      "date": "2018-08-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "71d3442a0f045bb79fab12a21b483b651405e1f70b5aae3619de0e6faba019ed"
+    },
+    {
+      "date": "2018-08-29",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "fb48e8ad4c20c4c84f5d3f4b20d1a848b9951a94a82f224cf4a89e49548aa6a0"
+    },
+    {
+      "date": "2022-01-20",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "3b87ec6154c6db4a480545a0a61c8a20e26fa3c4e5964a6be697b00bb15c17ae"
+    },
+    {
+      "date": "2022-06-30",
+      "status": "FAILED",
+      "checked": false
+    },
+    {
+      "date": "2022-08-02",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "1db3dd851a31aa19c46217dd98344e7e82686de5ea9093068058e9afcd6d4c5a"
+    },
+    {
+      "date": "2022-08-29",
+      "status": "MATCH",
+      "checked": true,
+      "raw_sha256": "c881cfacf2791677f4051f84007c65c3a0ea9fef96212248cf22b87378cafe06"
+    }
+  ],
+  "source_requests": 0,
+  "additional_intervals": 0,
+  "scope": "Two fixed calendar arithmetic cases plus one fixed gap case; raw-row spot checks, not all original rows"
+}

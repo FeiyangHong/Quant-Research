@@ -1,0 +1,30 @@
+{
+  "analysis_id": "M12_LOCAL_GAPS_V1",
+  "purpose": "IDENTICAL_ORDERED_CALCULATION_RECOVERY",
+  "registered_at": "2026-12-01T20:57:19.619227+00:00",
+  "workers": 4,
+  "aggregation_order": "sorted(candidates)",
+  "maximum_pending_code_results": 8,
+  "source_receipt_sha256": "a1e80c8b872515ba3a757dd13287e2f881ee4fb310a582deada61b59518f9867",
+  "config_sha256": "57992d8532acf51ac2b72adba20f0c60dee9c6c4a354959c9aae2c59ee286879",
+  "original_run_registration_sha256": "79ed99b212e068e373ff19f07b37c31ec39f57591d5bd01a403289afcc89cff1",
+  "aborted_run_status_sha256": "e3d3bb996b1fe3bd69871cec9cc2ffcf6298497c68fcd124c640177c2121d31f",
+  "code_hashes": {
+    "scripts/m12_run.py": "9f28846922abcaac583218f5df257d1ecb5a6be110aa484c6efe0814e6012eda",
+    "scripts/m12_collect.py": "1f0d0c975b21fcd4a1efaf797a99cf53a43805d021c369bdbc83cc3c07928521",
+    "scripts/m11_collect.py": "8c7b7ba0bc6d8e7e8bedf4177ecf12fd6f841d4d927737d9e1abac04f2648dbd",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832",
+    "scripts/m12_continue_collect.py": "d09013cce8bdca1c96acf6ce5949e16ec61f4daad07efb877ecb50d840d3c663",
+    "scripts/m12_continue_run.py": "da770858eb03e2c8ef68818cb9da1e167e3b13c0677369eb3c3a689c04a22fd2",
+    "src/quant_research/market_price_volume_partial.py": "759d61ea07f0a156ef2bddb51963be3b6aac5df3580785c168a1617766e12026",
+    "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json": "ea3da3c534c9a226390dcddd44f7c84c126e049487050e130d3482c12aa74b47"
+  },
+  "planned_output": "runs/m12_continuation_parallel_v1",
+  "new_source_requests": 0,
+  "complete_price_studies_before": 0,
+  "real_accounts": 0,
+  "holdout_open": false,
+  "paper_live": false,
+  "outcome_selected_change": false
+}

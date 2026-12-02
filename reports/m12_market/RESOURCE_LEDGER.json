@@ -1,0 +1,88 @@
+{
+  "as_of": "2026-12-01T16:37:50.579265+00:00",
+  "measurement": "Observed elapsed session upper bounds including inactive gaps; not human hours. Concurrent agents counted separately. Tool waiting included.",
+  "source_known_equivalents": {
+    "baostock_connect": 16,
+    "baostock_send_msg": 61,
+    "baostock_total": 77,
+    "documentation_operations": 5,
+    "rqdata_sdk_init": 1,
+    "total": 83,
+    "prior_global": 186,
+    "cumulative_global": 269,
+    "source_wire_packets": null,
+    "documentation_underlying_http": null,
+    "rqdata_internal_rpc": null,
+    "statement": "Known equivalences; documentation/SDK internal transport remains unobservable"
+  },
+  "responses": {
+    "baostock_decoded_saved_bytes": 6435928,
+    "prior_global_saved_bytes": 44148293,
+    "known_cumulative_saved_bytes": 50584221,
+    "wire_bytes": null,
+    "partial_socket_payload_is_not_a_complete_saved_response": true,
+    "documentation_new_raw_files_saved": false,
+    "rqdata_raw_response_bytes": null
+  },
+  "stage_accounting": {
+    "sample_v1_attempts": 56,
+    "sample_v2_new_attempts": 21,
+    "sample_cumulative": 77,
+    "initial_sample_limit": 56,
+    "registered_revised_cumulative_sample_limit": 96,
+    "overall_collector_limit": 3192,
+    "m12_overall_known_source_limit": 3200,
+    "global_limit": 4096,
+    "no_counter_reset": true
+  },
+  "time": {
+    "agent_windows": [
+      {
+        "agent": "root",
+        "start_bound": "2026-12-01T15:39:12+00:00",
+        "end_observed": "2026-12-01T16:37:50.579265+00:00",
+        "upper_bound_hours": 0.9773831291666666,
+        "exact_active_hours": null
+      },
+      {
+        "agent": "data_engineer",
+        "start_bound": "2026-12-01T15:39:12+00:00",
+        "end_observed": "2026-12-01T16:20:19+00:00",
+        "upper_bound_hours": 0.6852777777777778,
+        "exact_active_hours": null
+      },
+      {
+        "agent": "backtesting_engineer",
+        "start_bound": "2026-12-01T15:39:12+00:00",
+        "end_observed": "2026-12-01T16:23:28+00:00",
+        "upper_bound_hours": 0.7377777777777778,
+        "exact_active_hours": null
+      },
+      {
+        "agent": "activation_review",
+        "start_bound": "2026-12-01T15:39:12+00:00",
+        "end_observed": "2026-12-01T16:34:52+00:00",
+        "upper_bound_hours": 0.9277777777777778,
+        "exact_active_hours": null
+      }
+    ],
+    "conservative_aggregate_hours_as_of": 3.3282164624999995,
+    "reserved_remaining_delivery_hours": 0.5,
+    "total_upper_bound_with_delivery_reserve": 3.8282164624999995,
+    "m12_cap_hours": 10,
+    "prior_global_reserved_hours": 8.851223,
+    "global_upper_with_delivery_reserve": 12.6794394625,
+    "global_cap_hours": 24,
+    "exact_active_agent_hours": null,
+    "user_waiting_charged_as_human_hours": false
+  },
+  "byte_limits": {
+    "m12_saved_response_bytes": 3221225472,
+    "global_saved_response_bytes": 8589934592
+  },
+  "new_cash_spend": 0,
+  "license_or_supplier_contacts": 0,
+  "real_price_research_runs": 0,
+  "real_accounts": 0,
+  "stop": "Mandatory source partition failed after registered attempts and full-collection time gate failed; unused request quota does not authorize more trials"
+}

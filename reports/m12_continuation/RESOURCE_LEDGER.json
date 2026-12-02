@@ -1,0 +1,72 @@
+{
+  "observed_at": "2026-12-01T21:24:29.643933+00:00",
+  "measurement": "Observed elapsed agent session upper bounds including tool waits, not human hours; ordinary compute/download processes not counted as independent agents",
+  "source": {
+    "baostock_connect": 149,
+    "baostock_send_msg": 3043,
+    "baostock_cumulative": 3192,
+    "previous_m12_documentation_and_access_equivalents": 6,
+    "m12_known_source_equivalents": 3198,
+    "m12_limit": 3200,
+    "prior_global": 186,
+    "global_known_source_equivalents": 3384,
+    "global_limit": 4096,
+    "underlying_wire_packets": null,
+    "wire_bytes": null,
+    "new_cash_spend": 0,
+    "additional_rqdata_calls": 0,
+    "status": "SOURCE_ATTEMPT_LIMIT_STOP_NO_AUTOMATIC_RENEWAL"
+  },
+  "response_bytes": {
+    "charged": 1527936176,
+    "actually_archived_known_decoded": 1527936088,
+    "charged_unarchived": 88,
+    "unknown_partial_response_bytes": null,
+    "m12_limit": 3221225472,
+    "prior_global": 44148293,
+    "global_charged": 1572084469,
+    "global_known_archived": 1572084381,
+    "global_limit": 8589934592,
+    "semantics": "Decoded response accounting, not total disk footprint of duplicated JSON projections or network bytes"
+  },
+  "time": {
+    "root_start": "2026-12-01T16:58:20+00:00",
+    "root_observed_hours": 4.436012203611111,
+    "other_agents_upper_hours_before_final_review": 1.198889,
+    "final_review_seconds": 210.0,
+    "continuation_observed_upper_hours": 5.693234536944445,
+    "remaining_delivery_reserve_hours": 0.18,
+    "continuation_upper_with_reserve": 5.8732345369444445,
+    "continuation_cap_hours": 6,
+    "prior_m12_reserved_hours": 4,
+    "m12_upper_with_reserve": 9.873234536944445,
+    "m12_cap_hours": 10,
+    "prior_global_reserved_hours": 8.851223,
+    "global_upper_with_reserve": 18.724457536944442,
+    "global_cap_hours": 24,
+    "exact_active_agent_hours": null,
+    "session_details": "Initial three agents bounded by root16:58:20 to17:11:04/17:08:01/17:11:35; review prep218s; incident author528s/reviewer594s; final source reviewer282s; auth preparation122s; parallel author212s/reviewer220s; final reviewer supplied separately",
+    "final_review_clock_observed_seconds": 148,
+    "final_review_bound_basis": "210 seconds conservatively spans source-run completion21:18:16 to reviewer delivery21:21:46; independently logged activity21:19:00-21:21:28 is148 seconds"
+  },
+  "source_sessions": [
+    {
+      "path": "continuation_v1",
+      "started_at": "2026-12-01T17:10:46.203642+00:00",
+      "ended_at": "2026-12-01T19:24:33.405930+00:00",
+      "status": "COORDINATOR_ERROR_PRESERVED"
+    },
+    {
+      "path": "continuation_recovery_v1",
+      "started_at": "2026-12-01T19:35:35.479257+00:00",
+      "ended_at": "2026-12-01T20:41:32.540739+00:00",
+      "status": "PARTIAL_SOURCE"
+    }
+  ],
+  "frozen_original_source_deadline": "2026-12-01T21:10:46.203642+00:00",
+  "offline_pipeline_attempts": 2,
+  "completed_price_studies": 1,
+  "aborted_serial_attempts": 1,
+  "real_accounts": 0,
+  "source_or_experiment_restart_after_budget": false
+}

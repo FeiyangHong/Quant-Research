@@ -1,0 +1,64 @@
+{
+  "status": "PASS_INDEPENDENT_FINAL_OUTPUT_CHECK",
+  "analysis_id": "M12_LOCAL_GAPS_V1",
+  "observations": 512460,
+  "instruments": 4745,
+  "months": 108,
+  "registered_partitions": 2539,
+  "partition_status_counts": {
+    "SUCCESS": 2279,
+    "INTERRUPTED": 4,
+    "ISOLATED_EXHAUSTED": 1,
+    "FAILED": 230,
+    "BUDGET_STOP": 1,
+    "NOT_ATTEMPTED": 24
+  },
+  "total_pairs": 98447,
+  "max_spearman_absolute_error": 5.551115123125783e-17,
+  "independent_intervals": {
+    "development": {
+      "n_months": 72,
+      "n_valid_months": 31,
+      "n_missing_months": 41,
+      "mean": 0.01051286175326377,
+      "confidence_level": 0.95,
+      "ci_low": -0.04440479742206257,
+      "ci_high": 0.053243691544898074,
+      "block_months": 6,
+      "draws_requested": 5000,
+      "seed": 20261201,
+      "n_valid_draws": 4999,
+      "n_undefined_draws": 1,
+      "status": "VALID",
+      "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+    },
+    "validation": {
+      "n_months": 36,
+      "n_valid_months": 6,
+      "n_missing_months": 30,
+      "mean": 0.039070696338555665,
+      "confidence_level": 0.95,
+      "ci_low": null,
+      "ci_high": null,
+      "block_months": 6,
+      "draws_requested": 5000,
+      "seed": 20261201,
+      "n_valid_draws": 0,
+      "n_undefined_draws": 0,
+      "status": "INSUFFICIENT_VALID_MONTHS",
+      "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+    }
+  },
+  "artifact_hashes": {
+    "OBSERVATIONS.csv": "6b897d9dd13250e881c556c3a17d6963b55525dff643f5512d62ffa69364ec9c",
+    "MONTHLY_IC.csv": "6889497ea99a2bdad599a27f99a76e015a83c44c5dd685ba234436f1640c8d7e",
+    "PARTITION_COVERAGE.csv": "10b38c33343aad452717a1488b8e1c7d4d62104112473577d45b2c6a0cd85862",
+    "SUMMARY.json": "e6ecfe4b680f851e070ded8839023d5ce69cfbfac0e90a790d572203b6a0b117",
+    "RUN_STATUS.json": "462a22087ba15ae6f6e4e50ced59eeff960ffe16c552eb47ce1a1bed32a08c40",
+    "PROVENANCE.json": "f8f947e657b120bfa3ded317110a6c434720c6c6183b83f05be5f1431fa0bf57",
+    "DATA_AUDIT.json": "46c0f182ad74a44e06e48e7d6a89a0a642d7acdec3fadd80a29d7ed329e26235"
+  },
+  "real_accounts": 0,
+  "source_requests": 0,
+  "scope": "Derived-output arithmetic/integrity; not independent raw-source or exchange-census certification"
+}
