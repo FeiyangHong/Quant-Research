@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN_BEFORE_NEW_BASKET_AND_ACCOUNT_RESULTS",
+  "registered_at": "2026-12-02T12:31:33.711372+00:00",
+  "config_sha256": "c9fcc596a52bdd6c3edd394b743f63e4b88946ede67dbb1259817fd4ae4e414c",
+  "attachment_sha256": "e15651d1af593fa62b3d0fd3a001cd4102007f3fbd728f2d390a7e4ab89077a3",
+  "plan_sha256": "066973f09de1beeadc89c58d0e4fba6ad555ef29a93611f291c530f2a788ec9a",
+  "planned_month_arm_rows": 216,
+  "planned_continuous_accounts": 2,
+  "planned_new_signals": 0,
+  "planned_new_intervals": 0,
+  "first_checkpoint": "ORIGINAL_2022_01_AND_2022_02_REBALANCES",
+  "no_outcome_dependent_continuation": true
+}

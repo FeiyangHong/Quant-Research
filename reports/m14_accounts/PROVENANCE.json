@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-12-02T12:50:47.795116+00:00",
+  "completed_at": "2026-12-02T12:50:48.818929+00:00",
+  "git_commit": "d81573787d6a22e09c3749614b9f15bb8bcdc0ea",
+  "config_sha256": "c9fcc596a52bdd6c3edd394b743f63e4b88946ede67dbb1259817fd4ae4e414c",
+  "static_provenance_sha256": "eb15c401c30c5581ffdf9a56339a9a415d468844d2f2119d46d41808ee052e3a",
+  "source_artifacts_sha256": "5f18c7b7f6e2b378fda8148079ee7cc22008ec828476228e2b967d4ab6fecb78",
+  "source_artifacts": {
+    "raw_target_sha256": "9be5299f72a2e6e0d50c5292076db10cffa2e0c42192838a47dea3ce83a887a1",
+    "public": {
+      "EVENT_COVERAGE.json": "7cbcb2ab62c8ee6d4548d117868a3bd5384f20b6a7e3219641965197bfab0a3f",
+      "FIRST_DISTRIBUTION_CHECK.json": "e8a4430d79e836ebfa8de3778695d2fab7bd87fbb541831aaa55f3e978a3cf96",
+      "INDUSTRY_COVERAGE.csv": "c02e7c070e8a6be15c9ebda2026ad33f2d73eb72dc4e3863294da220c0fb097f",
+      "RULE_GATE.json": "3bdfe7fc27969f3e8d54467b77d94446f1325b84e5822fa815d7c4b741915e30",
+      "SOURCE_RECEIPT.json": "fabc79cd12ffc227adbf2f9ccf1d384d6a3ea05025c0164aa3e5ed3e306f891e"
+    },
+    "private": {
+      "INDUSTRY.csv": "3d5f0fb0e83a9168979c04d1bfb9262b17beb7143d74f57a3934a6a5ba4297f7",
+      "DISTRIBUTION_ROWS.csv": "b7b6b2f8a7e4fcd1165b588c3cbca033eff9dae3aa7c16b9fb57cff0c307ef9c",
+      "SHARE_CHANGE_FIRST_TWO.csv": "a84075136e35c7e8dc473a4c72e16f54d18020bf485218ba9b06940d353dfaa7",
+      "EVENT_FIELDS_FIRST_TWO.csv": "dcfbdbec74678e46d94d526754309ad879de7e94d173c0882f5d02bab5ef7407"
+    },
+    "selected_mapping_rows": 4800,
+    "private_relative_root": "data/raw_m14"
+  },
+  "code_sha256": {
+    "scripts/m14_accounts.py": "2fdb590a96d7f07ac2acea3df4c9507dfb2bcf5e4d205f476723cc913f7677b4",
+    "src/quant_research/m14_account.py": "73602aeff852f28fa5a6dbe7cf3b1e13f53cd3fabddf02fdf6239bf9d76b1b8a",
+    "src/quant_research/execution.py": "a72e5b447d33d8e95c3142cc9d6e9f11ede225ab1952448c6629428a92d86fc2"
+  },
+  "artifact_sha256": {
+    "OPENING_INTENTS.csv": "233f4ff95842582e52623c6e72cd0ddd956b67705c681b1fdbfbf9f41212a372",
+    "OPENING_INTENTS_PUBLIC.csv": "5c5dc24b4d1aee67657a327203e81ba6e134f985afe51be238a5f9c1588adae5",
+    "BLOCKERS.csv": "859b670cb92dce128eadbd823e1e60c7c284f1ad8c6ddf3fb86439dfd703a66d",
+    "CHECKPOINT_TARGETS.csv": "f9faf508d3daa15656a88952e40c918ff47f9de546c08e6fd1eb6239310f0a3a",
+    "POTENTIAL_EXITS.csv": "d95aef8aa481d0d0b86826f2614747b5a40eef3154fcba40ebe229789bafd84a",
+    "CASH_PREFIX.csv": "9ef8e124a2145e1a05a1c8a9f012bd9ee99058ea01d5f1b8122cfddf0cbe3f5e",
+    "ACCOUNT_STATUS.csv": "c7c029090711a1c199ed753d9c9ffeda428ee832a4c3bfee71b19abdcb96b1f8",
+    "PRIVATE_QUOTE_INPUTS.csv": "5ea794393bb7c66199f6851fd056a422ff81ff32cc4baeb2d1c3a4f39afe105a",
+    "SUMMARY.json": "712f0808a87e203e7c7aa307ce9b2e5c95663a0a6e67a1a1f6c5e33eb0789c50"
+  },
+  "private_files": [
+    "PRIVATE_QUOTE_INPUTS.csv",
+    "OPENING_INTENTS.csv"
+  ],
+  "ordinary_compute_workers": 1,
+  "revision": "M14_ACCOUNT_DEPENDENCY_AUDIT_V2",
+  "supersedes": "accounts v1: omitted five prior-only possible exits; original outputs retained unchanged"
+}

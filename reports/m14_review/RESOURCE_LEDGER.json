@@ -1,0 +1,48 @@
+{
+  "recorded_through_utc": "2026-12-02T13:04:37.713372+00:00",
+  "root_start_utc": "2026-12-02T12:25:50+00:00",
+  "root_conservative_active_seconds": 2327.713372,
+  "workers": [
+    {
+      "role": "targets",
+      "seconds": 525,
+      "basis": "12:28:40—12:37:25 UTC conservative envelope, including 115 seconds waiting"
+    },
+    {
+      "role": "sources",
+      "seconds": 1300,
+      "basis": "12:25:50—12:47:30 UTC conservative envelope"
+    },
+    {
+      "role": "independent_reviewer",
+      "seconds": 907,
+      "basis": "220+157+530 seconds; actual windows in INDEPENDENT_REVIEW"
+    }
+  ],
+  "new_aggregate_conservative_hours_through_snapshot": 1.4054759366666667,
+  "delivery_and_ci_remaining_reserve_seconds": 900,
+  "new_conservative_upper_including_delivery_reserve": 1.6554759366666667,
+  "prior_cumulative_conservative_hours": 23.092447011388888,
+  "cumulative_upper_including_delivery_reserve": 24.747922948055553,
+  "new_cap_hours": 4,
+  "cumulative_cap_hours": 27.092447011388888,
+  "clock_basis": "observable agent session envelopes, includes tool/CI waiting and parallel sum; not human hours; no user waiting charged",
+  "final_observed_receipt": "PR #7 delivery receipt, with actual final SHA/CI; do not portray unused reserve as actual consumption",
+  "ordinary_compute_workers": 1,
+  "static_runs": 1,
+  "stock_account_admission_attempts": 2,
+  "account_audit_versions": 2,
+  "main_engine_cash_prefix_calls_across_both_versions": 4,
+  "completed_stock_accounts": 0,
+  "stock_fills": 0,
+  "source_receipt_sha256": "fabc79cd12ffc227adbf2f9ccf1d384d6a3ea05025c0164aa3e5ed3e306f891e",
+  "new_source_equivalents": 28,
+  "new_saved_response_bytes": 6054138,
+  "cumulative_equivalents": 3610,
+  "cumulative_known_charged_response_bytes": 1707547683,
+  "unarchived_search_response_bytes": null,
+  "sdk_internal_requests": null,
+  "wire_bytes": null,
+  "cash_purchase": 0,
+  "external_requests_by_reviewer": 0
+}

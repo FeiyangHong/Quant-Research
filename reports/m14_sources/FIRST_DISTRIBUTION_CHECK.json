@@ -1,0 +1,29 @@
+{
+  "instrument_id": "sz.002546",
+  "issuer_notice_id": "2022-015",
+  "source": "https://static.cninfo.com.cn/finalpage/2022-03-25/1212668462.PDF",
+  "sha256": "4424ce779d9737299d4cad553761ff46f22157872670c099c1d6cc700c2d162d",
+  "pages": [
+    1,
+    2
+  ],
+  "signed_date": "2022-03-24",
+  "disclosure_date": "2022-03-25",
+  "date_only_available_at": "2022-03-28T21:00:00+08:00",
+  "registry_close": "2022-03-30",
+  "ex_date": "2022-03-31",
+  "cash_date": "2022-03-31",
+  "payment_time_of_day": null,
+  "gross_cny_per_share": "0.12",
+  "stock_bonus_shares": 0,
+  "capital_reserve_shares": 0,
+  "ordinary_domestic_individual_initial_withholding": 0,
+  "tax_collection": "DEFERRED_ON_DISPOSAL_FIFO",
+  "month_or_less_tax_cny_per_share": "0.024",
+  "over_month_to_year_tax_cny_per_share": "0.012",
+  "over_year_tax_cny_per_share": "0",
+  "both_february_arms_selected": true,
+  "registered_account_quantity": null,
+  "registered_account_gross_receivable": null,
+  "note": "Issuer specifies settlement through CSDC Shenzhen for ordinary managed accounts; identified self-paying shareholders excluded. Actual account share count and tax lots unknown."
+}

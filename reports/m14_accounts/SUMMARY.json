@@ -1,0 +1,56 @@
+{
+  "study_id": "M14_LOWVOL_30_FEASIBILITY_V1",
+  "actual_admission_attempts": 2,
+  "main_engine_cash_prefix_calls": 2,
+  "completed_stock_accounts": 0,
+  "stock_fills": 0,
+  "first_two_rebalances_reconciled": false,
+  "attempts": [
+    {
+      "arm": "LOW",
+      "status": "BLOCKED_BEFORE_FIRST_FILL",
+      "initial_cash": 100000,
+      "account_start": "2022-01-28",
+      "last_verified_date": "2022-02-07",
+      "first_blocked_date": "2022-02-08",
+      "intended_positive_orders": 30,
+      "reserved_intention_total": 86833.74,
+      "filled_orders": 0,
+      "actual_transaction_fees": 0,
+      "period_return": null,
+      "max_drawdown": null,
+      "low_minus_control_net": null,
+      "descriptive_beta_070_difference": null
+    },
+    {
+      "arm": "FULL",
+      "status": "BLOCKED_BEFORE_FIRST_FILL",
+      "initial_cash": 100000,
+      "account_start": "2022-01-28",
+      "last_verified_date": "2022-02-07",
+      "first_blocked_date": "2022-02-08",
+      "intended_positive_orders": 26,
+      "reserved_intention_total": 76479.5,
+      "filled_orders": 0,
+      "actual_transaction_fees": 0,
+      "period_return": null,
+      "max_drawdown": null,
+      "low_minus_control_net": null,
+      "descriptive_beta_070_difference": null
+    }
+  ],
+  "continuation": "STOP_AT_SPECIFIC_UNRESOLVED_SOURCE_DEPENDENCIES",
+  "full_window_comparison": null,
+  "source_boundaries": [
+    "settlement/payment date",
+    "rights issues",
+    "merger/exchange/cancellation entitlements",
+    "relisting/special limits",
+    "terminal recoveries",
+    "absence of all holder events"
+  ],
+  "preliminary_industry_first_two": "LATEST_AVAILABLE_CSRC2012_SNAPSHOT_NOT_TRUE_CONTEMPORARY_OPERATIONS",
+  "period": "2022-01-28/2023-12-29",
+  "holdout_open": false,
+  "paper_live": false
+}

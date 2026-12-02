@@ -261,3 +261,19 @@ User authorizes the attached M13 handoff on the immutable final M12 dataset. H05
 ## D139: M13 frozen low-volatility evidence and finite stop (2026-12-02)
 
 Completed one real offline price study, no accounts or source requests. Rebuilt D-day eligibility without F10/pair-status filters; preserved 4745 identities x 108 months and all missing labels. 202802 pairs; development 42/72 months, IC mean .0733296802 and 95% [.0382069093,.1056097501]; observed validation 29/36, .0960795073 and [.0605886273,.1375817266]. Low-minus-full observable price means are -.0014499201 and +.0053060558, respectively; the adverse development contrast is retained. Independent whole-grid, group, raw-price spot and two-interval audit passed. All three registered promotion conditions are true, hence SUBMIT_EXECUTION_FEASIBILITY_REVIEW, not a new account authorization or net-Alpha finding. 115 missing source days, 37 missing IC months, endpoint suspensions, incomplete source census and observed-validation/search history limit inference. Original M12/ETF results unchanged; no parameter search, holdout, R2/R3 or paper/live. See reports/m13_lowvol/REVIEW_PACKET.md and its source/code/config/result hashes. Finish and safely publish this bounded study; do not automatically continue another pilot.
+
+
+## D140: M14 fixed 30-slot low-volatility feasibility authorized (2026-12-02)
+
+User accepts the M13 feasibility-review candidate and authorizes two observed-history offline accounts, not paper/live. Freeze 108 monthly LOW/FULL hash-ordered 30-slot targets, CNY100000, original timing and risk/fee constraints, then original January/February 2022 reconciliation and the full 2022-2023 window only when necessary evidence is sufficient. Missing historical industries/events/fees must yield precise blocked orders or unknown balances, never completed cash performance. Preserve raw selections, unaffordable slots, source limits and negative findings. New M14 named budget is four aggregate agent hours inclusive of old headroom, cumulative upper27.092447; targeted sources64/256MiB under inherited global budget. Prior studies/holdout unchanged. See M14_PLAN and frozen configuration/registry.
+
+
+## D141｜M14实算结果与有限停止（2026-12-02）
+
+依据D140冻结登记完成108月双组目标/资金实算（80已知、28未知），未按未来标签换股。低波/全池固定30席可买中位数29/27；个股低波暴露保持，目标换手负担更高，未能转化为已核成本后结论。
+
+原首两次行业120席及前改革费用核验通过，已取得sz.002546真实分红条款。RQData教育认证要求校园网；唯一免费事件路线不能证明全类别无事件，历史逐股价带和交易例外缺覆盖。两臂2022-02-08前停止，保留初始现金连续前缀，后期账未知。不能把未知写现金信号或零收益；完整股票账户0、成交0、0.70对照未运行。
+
+非作者发现v1第二次调仓遗漏5个prior-only潜在退出，已预登记v2纠错并原样保留v1；公开意向剔除原价/ADV，仅派生白名单。没有改选股、参数、来源或旧策略结果。完成账户路径的主链/FIFO转换尚待数据满足后核验，不能宣称仅差一个开关。
+
+状态PARTIAL_STATIC_PASSED_ACCOUNTS_DATA_BLOCKED。停止现有有限来源路线，候选保留但无成本后晋级；不再自动重试pilot，不加盐/产品/年份。下一项需已有许可内的实际历史价带、例外状态与持有人权益覆盖，先闭合2022-02-08—03-02；全窗另需行业接续和费用完整原件。预算及具体订单/字段在reports/m14_review和m14_accounts，28来源等价/6,054,138保存字节。安全公开分支codex/m14-lowvol-feasibility，PR #7；2025+和paper/live仍关闭。

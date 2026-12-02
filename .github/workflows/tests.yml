@@ -15,3 +15,4 @@ jobs:
       - run: python -m pip install --no-deps --no-build-isolation -e .
       - run: python -m pytest -q -rs tests review_code
       - run: python review_code/m13/public_check.py --results reports/m13_lowvol
+      - run: python review_code/m14/public_check.py

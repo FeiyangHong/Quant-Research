@@ -1,0 +1,43 @@
+{
+  "git_commit": "d6d7f2cdc5bad1958dff44dd366830c1dc1b3ee7",
+  "config_sha256": "c9fcc596a52bdd6c3edd394b743f63e4b88946ede67dbb1259817fd4ae4e414c",
+  "input_sha256": {
+    "observations": "b64abc34bb39d53c8241c8300c52919aa630dd7604269c3696fe441afd1e9b36",
+    "quotes": "25efc39f68c80f141919b246f52f4e0d3f61cab0e42992aa5f58f294d4f5a0a6",
+    "calendar": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+    "coverage": "d5aa4090c7716c99bc9f82d56b8aa22f2d5260ed2060090f954180260b29a32d",
+    "dependencies": "1231189c062894478dfa9acf60a8ea5637ccac8a1125d5308299f73735b82eea"
+  },
+  "artifact_sha256": {
+    "RAW_TARGETS.csv": "9be5299f72a2e6e0d50c5292076db10cffa2e0c42192838a47dea3ce83a887a1",
+    "PRIVATE_STATIC_LOTS.csv": "f8dea0e284065cb5a721c7bfaf954b22d8e1a61c19b8eea18109cb7c380c5dc8",
+    "MONTHLY_TARGETS.csv": "df4f0481c2a1423595072dbe1b6ad336d8cdd1903128dc9125a7bddb5fc4729d",
+    "MONTHLY_LABEL_COVERAGE.csv": "7e90a03402601ce54cfbf69ad0f01c967083a635fec24483a1de1c579e8403e3"
+  },
+  "code_sha256": {
+    "scripts/m14_targets.py": "c266f32549431f34b88e993b0f617deeb0d0ad2e1475f6b8a581e9cd2ff7334c",
+    "src/quant_research/lowvol_feasibility.py": "396f1fccce5ad92aa62f8cd19c794eefbbd69d4fc542098e61f7b016742c7b6b",
+    "src/quant_research/execution.py": "a72e5b447d33d8e95c3142cc9d6e9f11ede225ab1952448c6629428a92d86fc2",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f"
+  },
+  "python": "3.9.19",
+  "pandas": "2.2.3",
+  "numpy": "1.26.4",
+  "started_at": "2026-12-02T12:36:44.608958+00:00",
+  "completed_at": "2026-12-02T12:36:53.056289+00:00",
+  "selected_using": [
+    "code",
+    "in_low_group",
+    "in_full_pool"
+  ],
+  "published": [
+    "MONTHLY_TARGETS.csv",
+    "MONTHLY_LABEL_COVERAGE.csv",
+    "STATIC_PROVENANCE.json"
+  ],
+  "private": [
+    "RAW_TARGETS.csv",
+    "PRIVATE_STATIC_LOTS.csv"
+  ],
+  "ordinary_compute_workers": 1
+}
