@@ -1,0 +1,101 @@
+{
+  "known_arm_months": 160,
+  "unknown_arm_months": 56,
+  "adjacent_arm_pairs": 146,
+  "first_two": [
+    {
+      "month": "2022-01",
+      "arm": "FULL",
+      "anchor": "2022-01-28",
+      "released": "2022-02-07",
+      "earliest_trade": "2022-02-08",
+      "selected": 30,
+      "static_affordable": 26,
+      "overlap": 5,
+      "gross_cny": "75914.00",
+      "commission_cny": "130.00",
+      "conditional_transfer_cny": "1.49",
+      "static_cash_cny": "23954.51"
+    },
+    {
+      "month": "2022-01",
+      "arm": "LOW",
+      "anchor": "2022-01-28",
+      "released": "2022-02-07",
+      "earliest_trade": "2022-02-08",
+      "selected": 30,
+      "static_affordable": 30,
+      "overlap": 5,
+      "gross_cny": "85857.00",
+      "commission_cny": "150.00",
+      "conditional_transfer_cny": "1.70",
+      "static_cash_cny": "13991.30"
+    },
+    {
+      "month": "2022-02",
+      "arm": "FULL",
+      "anchor": "2022-02-28",
+      "released": "2022-03-01",
+      "earliest_trade": "2022-03-02",
+      "selected": 30,
+      "static_affordable": 25,
+      "overlap": 5,
+      "gross_cny": "70983.00",
+      "commission_cny": "125.00",
+      "conditional_transfer_cny": "1.39",
+      "static_cash_cny": "28890.61"
+    },
+    {
+      "month": "2022-02",
+      "arm": "LOW",
+      "anchor": "2022-02-28",
+      "released": "2022-03-01",
+      "earliest_trade": "2022-03-02",
+      "selected": 30,
+      "static_affordable": 30,
+      "overlap": 5,
+      "gross_cny": "84607.00",
+      "commission_cny": "150.00",
+      "conditional_transfer_cny": "1.66",
+      "static_cash_cny": "15241.34"
+    }
+  ],
+  "affordable_seats_on_known_months": {
+    "LOW": {
+      "min": 24,
+      "median": 29.0,
+      "max": 30,
+      "n": 80
+    },
+    "FULL": {
+      "min": 21,
+      "median": 27.0,
+      "max": 29,
+      "n": 80
+    }
+  },
+  "raw_slots": 4800,
+  "selected_slots_with_missing_forward_label": {
+    "LOW": 287,
+    "FULL": 292
+  },
+  "identity_months": 512460,
+  "source_sha256": {
+    "observations": "b64abc34bb39d53c8241c8300c52919aa630dd7604269c3696fe441afd1e9b36",
+    "quotes": "25efc39f68c80f141919b246f52f4e0d3f61cab0e42992aa5f58f294d4f5a0a6",
+    "calendar": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+    "coverage": "d5aa4090c7716c99bc9f82d56b8aa22f2d5260ed2060090f954180260b29a32d",
+    "dependencies": "1231189c062894478dfa9acf60a8ea5637ccac8a1125d5308299f73735b82eea"
+  },
+  "target_files_sha256": {
+    "RAW_TARGETS.csv": "9be5299f72a2e6e0d50c5292076db10cffa2e0c42192838a47dea3ce83a887a1",
+    "PRIVATE_STATIC_LOTS.csv": "f8dea0e284065cb5a721c7bfaf954b22d8e1a61c19b8eea18109cb7c380c5dc8",
+    "MONTHLY_TARGETS.csv": "df4f0481c2a1423595072dbe1b6ad336d8cdd1903128dc9125a7bddb5fc4729d",
+    "MONTHLY_LABEL_COVERAGE.csv": "7e90a03402601ce54cfbf69ad0f01c967083a635fec24483a1de1c579e8403e3"
+  },
+  "aggregate_rows": 216,
+  "cash_method": "independent Decimal exhaustive feasible-lot scan per seat",
+  "reviewer_is_human": false,
+  "complete_accounts_verified": null,
+  "reviewed_at": "2026-12-02T12:39:15.658119+00:00"
+}

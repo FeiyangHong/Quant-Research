@@ -1,0 +1,179 @@
+{
+  "archive_originals": [
+    {
+      "category": "EXCHANGE_GENERAL_RULE",
+      "archive_relative": "data/raw_policy/sse_rules_2020_bc0abb073a04.docx",
+      "sha256": "bc0abb073a0463e3b9e0a3d8d0fa190ffee44286fdae8bf431f1f64fb8eccb2f",
+      "source_url": "https://www.sse.com.cn/lawandrules/sselawsrules/repeal/rules/c/10118619/files/b39b8db2daa74eac916d8b3d6907af51.docx",
+      "bytes": 37763
+    },
+    {
+      "category": "EXCHANGE_GENERAL_RULE",
+      "archive_relative": "data/raw_policy/szse_rules_2016_0e593f31e0d5.pdf",
+      "sha256": "0e593f31e0d519d61c65707afe07f046a441d3b412804d8ade8d6bd126b61db5",
+      "source_url": "https://docs.static.szse.cn/www/aboutus/trends/news/W020180328463044335575.pdf",
+      "bytes": 2908746
+    },
+    {
+      "category": "EXCHANGE_GENERAL_RULE",
+      "archive_relative": "data/raw_policy/sse_rules_2023_full_7aa2319f6dcf.docx",
+      "sha256": "7aa2319f6dcf597be1e86b3b69d7c2ad0e6acb2a5d0cc6be48a01af602fded40",
+      "source_url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/10824490/files/dcbe58edb194451d93f19b1f7dd8fb4c.docx",
+      "bytes": 51948
+    },
+    {
+      "category": "EXCHANGE_GENERAL_RULE",
+      "archive_relative": "data/raw_policy/szse_rules_2023_full_7018114a6e11.pdf",
+      "sha256": "7018114a6e11deb239c2a72e71e49defc6e8841b3e2c093b3bbf809282c67222",
+      "source_url": "https://docs.static.szse.cn/www/lawrules/rule/repeal/rules/W020230217564423808793.pdf",
+      "bytes": 620843
+    },
+    {
+      "category": "mof_2008_stamp",
+      "archive_relative": "data/raw_m6/objects/4edaa053cbc7c2727e183a27f2e974aabb3534e4485522e3675f40ca7a6d8263.bin",
+      "sha256": "4edaa053cbc7c2727e183a27f2e974aabb3534e4485522e3675f40ca7a6d8263",
+      "source_url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/200809/t20080919_76432.htm",
+      "bytes": 20049
+    },
+    {
+      "category": "sse_2015_joint_fees",
+      "archive_relative": "data/raw_m6/objects/fcf430cc9809007752f34eb6b6bec594ffb1ea81a70e558cce37c9ea79675491.bin",
+      "sha256": "fcf430cc9809007752f34eb6b6bec594ffb1ea81a70e558cce37c9ea79675491",
+      "source_url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20150912_3988866.shtml",
+      "bytes": 26858
+    },
+    {
+      "category": "sse_2019_trading_mechanism_qa",
+      "archive_relative": "data/raw_m6/objects/97b3485e67a58760ede8c7fe10ed2058890288695e01ae638ba0bfcd634b796d.bin",
+      "sha256": "97b3485e67a58760ede8c7fe10ed2058890288695e01ae638ba0bfcd634b796d",
+      "source_url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20190301_4729501.shtml",
+      "bytes": 39019
+    },
+    {
+      "category": "dividend_2015_101",
+      "archive_relative": "work/equity_execution/dividend_2015_101.html",
+      "sha256": "2dd4edb94577ba25fb4fe0249c56225890e7f2f29f84a42126d24a0028ba70d3",
+      "source_url": "https://www.mof.gov.cn/gp/xxgkml/szs/201509/t20150907_2510529.htm",
+      "bytes": 10428
+    },
+    {
+      "category": "dividend_fifo_2015_qa",
+      "archive_relative": "work/equity_execution/dividend_fifo_2015_qa.html",
+      "sha256": "87cc6cb1dc2bd6c4e960ce8448ecebcc2adadd854d4c8627119078572c760188",
+      "source_url": "https://szs.mof.gov.cn/zhengcejiedu/201509/t20150909_1455696.htm",
+      "bytes": 17978
+    },
+    {
+      "category": "stamp_2023_39",
+      "archive_relative": "work/equity_execution/stamp_2023_39.html",
+      "sha256": "bdad8369ee854d205de9a1e355beecc4fa7841f7293e332997e6cadd2b923c35",
+      "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211343/content.html",
+      "bytes": 36736
+    },
+    {
+      "category": "chinext_20200821",
+      "archive_relative": "work/equity_execution/chinext_20200821.html",
+      "sha256": "3da75fdcef06621a9e80761b28e56662b8ec4082c372bc15f14eb20afc5a7ae9",
+      "source_url": "https://www.szse.cn/aboutus/trends/conference/t20200821_580925.html",
+      "bytes": 34969
+    },
+    {
+      "category": "chinext_st_transition_2020",
+      "archive_relative": "work/equity_execution/chinext_st_transition_2020.pdf",
+      "sha256": "9155115a7344627da69c5ab8139dbf00a93d53278c99d83b9a246ddf014edd1d",
+      "source_url": "https://www.szse.cn/lawrules/rule/repeal/rules/P020231230545303417288.pdf",
+      "bytes": 78507
+    },
+    {
+      "category": "capital_reserve_tax_2018",
+      "archive_relative": "work/equity_execution/capital_reserve_tax_2018.html",
+      "sha256": "a9488bb4119675807b0d799a85814cce9f066954030b2dcc9fbeca8630fd6f0e",
+      "source_url": "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20180723150417790.shtml",
+      "bytes": 31856
+    },
+    {
+      "category": "main_reform_effective_2023",
+      "archive_relative": "work/equity_execution/main_reform_effective_2023.pdf",
+      "sha256": "9540ba342ab92b6cb464d24cd2e7acfa45db2847ea3a6832a8767bc60f6c9029",
+      "source_url": "https://www.szse.cn/www/marketServices/technicalservice/doc/P020230724535729507237.pdf",
+      "bytes": 5562125
+    }
+  ],
+  "first_two_execution_dates": [
+    "2022-02-08",
+    "2022-03-02"
+  ],
+  "dated_fee_schedule": [
+    {
+      "start": "2022-01-01",
+      "end": "2022-04-28",
+      "buy_stamp": 0,
+      "sell_stamp": 0.001,
+      "both_transfer": 2e-05,
+      "status": "PRIMARY_EVIDENCE_ACCEPTED_FOR_HUSHEN_A",
+      "transfer_evidence": "sse_2015_joint_fees"
+    },
+    {
+      "start": "2022-04-29",
+      "end": "2023-08-27",
+      "buy_stamp": 0,
+      "sell_stamp": 0.001,
+      "both_transfer": 1e-05,
+      "status": "BROKER_NOTICE_AND_SETTLEMENT_CHRONOLOGY_CORROBORATE_TERMS_OLD_NORMATIVE_GATE_UNVERIFIED"
+    },
+    {
+      "start": "2023-08-28",
+      "end": "2023-12-29",
+      "buy_stamp": 0,
+      "sell_stamp": 0.0005,
+      "both_transfer": 1e-05,
+      "status": "STAMP_PRIMARY_TRANSFER_CORROBORATED_OLD_NORMATIVE_GATE_UNVERIFIED"
+    }
+  ],
+  "transfer_2022": {
+    "publisher_notice_date": "2022-04-28",
+    "effective_date": "2022-04-29",
+    "broker_publication_date": "2022-04-28",
+    "intraday_publication_time": null,
+    "conservative_date_only_available_at": "2022-04-29T21:00:00+08:00",
+    "settlement_timeline_sha256": "68e696f45bbbcabc7ec6fbd93c6af9d0fc3c280fdf6f4d45cee09171e56004df",
+    "broker_notice_sha256": "4d051fc8663e3f17e2c21e5fab5f6580f40e6988fd33c99e789428ac0ea3e595",
+    "missing": "CSDC normative notice itself or authenticated official full republication; broker notice is signed by broker"
+  },
+  "stock_commission": {
+    "rate": 0.0003,
+    "minimum_cny": 5,
+    "included": [
+      "exchange_handling",
+      "regulatory"
+    ],
+    "status": "RESEARCH_ASSUMPTION",
+    "slippage_bps_each_side": 10
+  },
+  "daily_limit_rules": {
+    "main_ordinary_pct": 10,
+    "main_ST_pct": 5,
+    "chinext_ordinary_and_ST_pct": 20,
+    "tick_cny": 0.01,
+    "buy_lot": 100,
+    "next_session_sellability": true,
+    "first_two_dates": "GENERAL_FORMULA_SUPPORTED; PER_SECURITY_EXCEPTION_STATUS_UNVERIFIED",
+    "daily_price_limit_up_down_observed": false,
+    "additional_required": "pre-open exchange reference and exception status/explicit upper and lower prices for each order; trade status/isST and recent bars alone do not identify resumption/relisting or exchange-designated exceptions"
+  },
+  "ordinary_cash_dividend_tax": {
+    "domestic_individual_market_acquired_shares": true,
+    "fifo": true,
+    "holding_month_or_less": 0.2,
+    "over_month_to_year_inclusive": 0.1,
+    "over_year": 0,
+    "event_fields_required": [
+      "taxable amount",
+      "registry date",
+      "ex date",
+      "payable date",
+      "share source",
+      "FIFO lot intervals"
+    ]
+  }
+}

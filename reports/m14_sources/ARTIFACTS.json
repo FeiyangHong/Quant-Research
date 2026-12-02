@@ -1,0 +1,18 @@
+{
+  "raw_target_sha256": "9be5299f72a2e6e0d50c5292076db10cffa2e0c42192838a47dea3ce83a887a1",
+  "public": {
+    "EVENT_COVERAGE.json": "7cbcb2ab62c8ee6d4548d117868a3bd5384f20b6a7e3219641965197bfab0a3f",
+    "FIRST_DISTRIBUTION_CHECK.json": "e8a4430d79e836ebfa8de3778695d2fab7bd87fbb541831aaa55f3e978a3cf96",
+    "INDUSTRY_COVERAGE.csv": "c02e7c070e8a6be15c9ebda2026ad33f2d73eb72dc4e3863294da220c0fb097f",
+    "RULE_GATE.json": "3bdfe7fc27969f3e8d54467b77d94446f1325b84e5822fa815d7c4b741915e30",
+    "SOURCE_RECEIPT.json": "fabc79cd12ffc227adbf2f9ccf1d384d6a3ea05025c0164aa3e5ed3e306f891e"
+  },
+  "private": {
+    "INDUSTRY.csv": "3d5f0fb0e83a9168979c04d1bfb9262b17beb7143d74f57a3934a6a5ba4297f7",
+    "DISTRIBUTION_ROWS.csv": "b7b6b2f8a7e4fcd1165b588c3cbca033eff9dae3aa7c16b9fb57cff0c307ef9c",
+    "SHARE_CHANGE_FIRST_TWO.csv": "a84075136e35c7e8dc473a4c72e16f54d18020bf485218ba9b06940d353dfaa7",
+    "EVENT_FIELDS_FIRST_TWO.csv": "dcfbdbec74678e46d94d526754309ad879de7e94d173c0882f5d02bab5ef7407"
+  },
+  "selected_mapping_rows": 4800,
+  "private_relative_root": "data/raw_m14"
+}

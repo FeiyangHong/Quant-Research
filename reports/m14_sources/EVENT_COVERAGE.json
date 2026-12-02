@@ -1,0 +1,47 @@
+{
+  "first_two_distinct_securities": 59,
+  "window_distinct_securities": 134,
+  "query_window": [
+    "2022-02-08",
+    "2022-03-02"
+  ],
+  "first_two_distribution_result_code": 9201,
+  "first_two_reported_distribution_exdates": 0,
+  "window_query": [
+    "2022-02-08",
+    "2023-12-29"
+  ],
+  "window_reported_distributions": 208,
+  "window_pages": 1,
+  "first_window_exdate": "2022-03-31",
+  "window_rows_endpoint_semantics": "implemented cash / bonus / reserve distributions selected by ex-date; security union, not proven holdings",
+  "first_two_share_changes": 8,
+  "share_change_types": {
+    "高管股份变动": 1,
+    "股份性质变更": 1,
+    "债转股上市,高管股份变动": 1,
+    "回购": 1,
+    "网下配售股份上市": 1,
+    "限制性股票": 1,
+    "债转股上市": 1,
+    "期权行权": 1
+  },
+  "first_two_distributions_coverage": "EMPTY_FOR_FILTERED_PROVIDER_DATASET; no authoritative no-event certification",
+  "first_two_share_change_coverage": "8 issuer capital changes; no direct evidence of cash or share entitlement to an ordinary shareholder",
+  "verified_payments": 1,
+  "individual_issuer_implementation_check": "FIRST_DISTRIBUTION_CHECK.json",
+  "fallback_fields_without_payable_date": true,
+  "issuer_notice_lookup_note": "SZSE fixed-date locator returned HTTP 500; CNInfo fixed-code/date/title query returned five same-date metadata titles; only the exact requested issuer/code/title PDF was opened.",
+  "unverified_categories": [
+    "settlement/payment date",
+    "rights issues",
+    "merger/exchange/cancellation entitlements",
+    "relisting/special limits",
+    "terminal recoveries",
+    "absence of all holder events"
+  ],
+  "rqdata_initialization": "EDUCATION_NETWORK_REQUIRED",
+  "sdk_market_calls": 0,
+  "auth_retries": 0,
+  "net_returns_available": false
+}
