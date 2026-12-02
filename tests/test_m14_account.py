@@ -16,6 +16,8 @@ def test_industry_reduces_inside_fixed_seats_and_expiry_unknown():
     r = risk_targets(seats, industry, "2022-01-28")
     assert [x["risk_target_weight"] for x in r] == [1/30]*6 + [0.,0.]
     assert all(x["risk_target_weight"] is None for x in risk_targets(seats,industry,"2022-08-31"))
+    industry[seats[0]["code"]]["available_at"]="2022-01-28T23:00:00+08:00"
+    assert risk_targets(seats,industry,"2022-01-28")[0]["risk_target_weight"] is None
 
 
 def test_prerelease_reservation_never_reads_future_bars_or_labels():

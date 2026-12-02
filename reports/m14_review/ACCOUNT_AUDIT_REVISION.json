@@ -1,0 +1,19 @@
+{
+  "revision": "M14_ACCOUNT_DEPENDENCY_AUDIT_V2",
+  "reason": "Non-author review found five LOW prior-only positive intentions absent from the second-checkpoint dependency list. If originally held, zero target would imply contingent exit; actual quantities must remain unknown.",
+  "original_run": "runs/m14_feasibility_v1/accounts",
+  "corrected_run": "runs/m14_feasibility_v1/accounts_v2",
+  "original_status": "PRESERVED_SUPERSEDED_INCOMPLETE_DEPENDENCY_AUDIT",
+  "changes": [
+    "Add five possible prior-only exit dependencies dated 2022-03-02; do not add or replace raw seats",
+    "Publish allowlisted derived intentions only; full quote/ADV input intentions remain private"
+  ],
+  "selection_changed": false,
+  "sources_changed": false,
+  "account_parameters_changed": false,
+  "source_requests_added": 0,
+  "completed_stock_accounts": 0,
+  "stock_fills": 0,
+  "original_production_commit": "2b5d905",
+  "registered_before_corrected_audit": true
+}

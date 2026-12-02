@@ -90,7 +90,7 @@ def run(output, private_root):
     db_path=ROOT/config["source_m12"]/"quotes.sqlite"
     verify(db_path,config["input_hashes"]["m12_sqlite"])
     db=sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)
-    intents, blockers, checkpoints, quote_rows, prefixes, timelines, attempts = [], [], [], [], [], [], []
+    intents, blockers, checkpoints, quote_rows, prefixes, timelines, attempts, exits = [], [], [], [], [], [], [], []
     try:
         for arm in config["arms"]:
             for month in config["first_two_rebalances"]:
@@ -153,10 +153,28 @@ def run(output, private_root):
                             gate="PRIOR_ACCOUNT_STATE",missing_fields="prior_positions|cash|receivables|NAV",
                             affected_quantity=None,affected_balance="rebalance_delta|sellable_FIFO|buy_cash",
                             resolution="Close the original February8 account path; do not inject fresh capital"))
+                    current_codes={r["code"] for r in seats}
+                    for before in (r for r in intents if r["arm"]==arm and
+                                   r["code"] not in current_codes and (r["desired_quantity"] or 0)>0):
+                        exit_id=f"M14_{arm}_{month}_{before['code']}_POTENTIAL_EXIT"
+                        exits.append(dict(arm=arm,code=before["code"],anchor=day,release=release,execution=execution,
+                            order_id=exit_id,target_weight=0,prior_intended_quantity=before["desired_quantity"],
+                            actual_prior_quantity=None,actual_sellable_quantity=None,sell_quantity=None,
+                            status="CONTINGENT_EXIT_IF_ORIGINAL_INTENT_FILLED; ACTUAL_PRIOR_STATE_UNKNOWN"))
+                        blockers.append(dict(arm=arm,code=before["code"],date=execution,anchor=day,order_id=exit_id,
+                            gate="PRIOR_ACCOUNT_STATE_POTENTIAL_EXIT",missing_fields="prior_positions|sellable_FIFO|locked_shares|rights",
+                            affected_quantity=None,affected_balance="contingent_sale_cash|remaining_shares|dividend_tax",
+                            resolution="Reconcile original first-fill and intervening rights; target zero is not proof of sale"))
     finally:
         db.close()
     output.mkdir(parents=True,exist_ok=False)
-    frames={"OPENING_INTENTS.csv":intents,"BLOCKERS.csv":blockers,"CHECKPOINT_TARGETS.csv":checkpoints,
+    public_fields=("arm","code","order_id","priority_rank","decision_anchor","decision_at","execution_date",
+        "industry","risk_target_weight","desired_quantity","pretrade_reserved_quantity","pretrade_reserved_cny",
+        "estimated_commission","estimated_transfer","actual_filled_quantity","actual_fee_paid","admission_status",
+        "reference_basis","reservation_basis")
+    public_intents=[{k:r[k] for k in public_fields} for r in intents]
+    frames={"OPENING_INTENTS.csv":intents,"OPENING_INTENTS_PUBLIC.csv":public_intents,
+            "BLOCKERS.csv":blockers,"CHECKPOINT_TARGETS.csv":checkpoints,"POTENTIAL_EXITS.csv":exits,
             "CASH_PREFIX.csv":prefixes,"ACCOUNT_STATUS.csv":timelines,"PRIVATE_QUOTE_INPUTS.csv":quote_rows}
     for name,rows in frames.items():
         pd.DataFrame(rows).to_csv(output/name,index=False,lineterminator="\n")
@@ -174,7 +192,9 @@ def run(output, private_root):
         source_artifacts_sha256=sha(source/"ARTIFACTS.json"),source_artifacts=artifacts,
         code_sha256={p:sha(ROOT/p) for p in code},
         artifact_sha256={p:sha(output/p) for p in [*frames,"SUMMARY.json"]},
-        private_files=["PRIVATE_QUOTE_INPUTS.csv"],ordinary_compute_workers=1)
+        private_files=["PRIVATE_QUOTE_INPUTS.csv","OPENING_INTENTS.csv"],ordinary_compute_workers=1,
+        revision="M14_ACCOUNT_DEPENDENCY_AUDIT_V2",
+        supersedes="accounts v1: omitted five prior-only possible exits; original outputs retained unchanged")
     write(output/"PROVENANCE.json",provenance)
     print(json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False))
 
