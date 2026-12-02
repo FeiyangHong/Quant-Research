@@ -1,0 +1,25 @@
+{
+  "study_id": "M13_LOWVOL_V1",
+  "decision": "SUBMIT_EXECUTION_FEASIBILITY_REVIEW",
+  "registered_conditions": {
+    "validation_ci_low_gt_zero": true,
+    "development_mean_ic_gt_zero": true,
+    "validation_low_minus_pool_mean_gt_zero": true
+  },
+  "counterevidence_retained": [
+    "Development low-group minus full-pool price difference is negative",
+    "Only 42/72 development and 29/36 already-observed validation months",
+    "2020 has one valid month; 2024 has five",
+    "Endpoint suspension labels remain missing and selected",
+    "Source missingness is not established to be random",
+    "Industry, size, market sensitivity and trading constraints are competing explanations"
+  ],
+  "price_studies_completed": 1,
+  "real_accounts": 0,
+  "additional_studies_automatically_authorized": false,
+  "requires_new_account_feasibility_registration": true,
+  "account_performance": null,
+  "net_alpha": null,
+  "holdout_open": false,
+  "paper_live": false
+}

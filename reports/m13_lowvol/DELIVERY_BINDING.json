@@ -1,0 +1,13 @@
+{
+  "base_public": "b1059c26788e5e14d3a1ce813d0ad225ee5cf73c",
+  "registration_public": "b1ec283ec3f6abc69d3a28dcf22fd7cc5607a8ed",
+  "execution_local": "1bc0b26f8fb471eec08ad3c87a447785956bc3d1",
+  "execution_public": "2896527f87e2ca2886e686217f6cb4b34f8bd0c7",
+  "execution_tree": "fcdb63870ea3a2f5dce423692c40d1cc7cf6e376",
+  "final_branch": "codex/m13-lowvol",
+  "final_sha_record_location": "https://github.com/FeiyangHong/Quant-Research/pull/6",
+  "final_ci_record_location": "https://github.com/FeiyangHong/Quant-Research/pull/6",
+  "private_ancestors_pushed": false,
+  "raw_data_published": false,
+  "automatic_merge": false
+}

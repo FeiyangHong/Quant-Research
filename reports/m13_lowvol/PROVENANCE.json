@@ -1,0 +1,44 @@
+{
+  "study_id": "M13_LOWVOL_V1",
+  "git_commit": "1bc0b26f8fb471eec08ad3c87a447785956bc3d1",
+  "code_hashes": {
+    "scripts/m13_run.py": "3e06e39989a3d3749b198c67dd907be8a1d37d7b0e7b9b4d0d52777c04826eb3",
+    "src/quant_research/low_volatility.py": "396bdcf04df6375deb45d415be77b5be476df019f2a6bd266f0179ff56938de0",
+    "src/quant_research/market_price_volume.py": "40bc0a5514ac0b3ba00d39d0375b912433888d1b77d3b71e4f82add772c3117f",
+    "src/quant_research/price_volume.py": "245b2af980b6ca236654bb18d6700d6e945c492f723a073532d2ca0319a44832"
+  },
+  "config_sha256": "95781efd0f98ba334557516721c1dcef0131ab4c3c07e3077a3e98fd3aa49e84",
+  "inputs": {
+    "OBSERVATIONS.csv": "0e0007b7a2990edc16c680f26243ed719ce21408350b7ef492be559e014bcd1f",
+    "quotes.sqlite": "25efc39f68c80f141919b246f52f4e0d3f61cab0e42992aa5f58f294d4f5a0a6",
+    "PROVENANCE.json": "4ec8e76ed71a15ca13aecf7a12dc5d6a530db72e90eb0f441ef2351e0eeb5721",
+    "PARTITION_COVERAGE.csv": "7d71d3a38f88837517a3cbdb3da9c260cfe821bcfab7c2a5d749720780589919",
+    "calendar": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+    "source_receipt": "70237974d86617c12cd679b139662af5a2f743dda24c8adceffa813adb386f13",
+    "public_m12_manifest": "c27dd2baed15004ca4438a796ed11afa8757c8890839dc1462cdca68b760e9d4"
+  },
+  "source_revision": "M12_GAP_REPAIR_V1",
+  "source_run": "m12_gap_repair_v1",
+  "ordinary_compute_workers": 1,
+  "public_results": [
+    "MONTHLY_IC.csv",
+    "GROUP_COVERAGE.csv",
+    "YEARLY_COVERAGE.csv",
+    "SUMMARY.json"
+  ],
+  "private_results": [
+    "OBSERVATIONS.csv"
+  ],
+  "results_sha256": {
+    "OBSERVATIONS.csv": "b64abc34bb39d53c8241c8300c52919aa630dd7604269c3696fe441afd1e9b36",
+    "MONTHLY_IC.csv": "2ef7a373f881c5995d5d1d13cf57fe1fcecbff0875b957be4ad893693d637b3b",
+    "GROUP_COVERAGE.csv": "d5aa4090c7716c99bc9f82d56b8aa22f2d5260ed2060090f954180260b29a32d",
+    "YEARLY_COVERAGE.csv": "048ee962ed19ac50b2e21399e8a6f39a99cafde393cf951c8b77b9c20204020e",
+    "SUMMARY.json": "58c6e5fa28ec6d24d5cc7df199b9901bcc3d4a8775dccaaa1996fffeea5cafdd"
+  },
+  "python_version": "3.9.19",
+  "pandas_version": "2.2.3",
+  "numpy_version": "1.26.4",
+  "started_at": "2026-12-02T11:29:49.437917+00:00",
+  "completed_at": "2026-12-02T11:30:15.383412+00:00"
+}

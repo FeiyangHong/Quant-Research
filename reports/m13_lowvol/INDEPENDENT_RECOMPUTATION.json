@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "n_instruments": 4745,
+  "n_observations": 512460,
+  "independent_spots": {
+    "continuous_eligible": {
+      "code": "sh.600000",
+      "month": "2016-01",
+      "eligible": true,
+      "label_status": "LABEL_ENDPOINT_SUSPENDED",
+      "suspended_sessions": 0,
+      "raw_volatility_defined": true,
+      "absolute_error": 5.551115123125783e-17,
+      "label_absolute_error": null,
+      "diagnostic_date": null
+    },
+    "eligible_missing_label": {
+      "code": "sh.600000",
+      "month": "2016-01",
+      "eligible": true,
+      "label_status": "LABEL_ENDPOINT_SUSPENDED",
+      "suspended_sessions": 0,
+      "raw_volatility_defined": true,
+      "absolute_error": 5.551115123125783e-17,
+      "label_absolute_error": null,
+      "diagnostic_date": null
+    },
+    "known_suspension": {
+      "code": "sh.600000",
+      "month": "2016-02",
+      "eligible": false,
+      "label_status": "LABEL_ENDPOINT_SUSPENDED",
+      "suspended_sessions": 10,
+      "raw_volatility_defined": true,
+      "absolute_error": 0.0,
+      "label_absolute_error": null,
+      "diagnostic_date": null
+    },
+    "traded_zero_change": {
+      "code": "sh.600000",
+      "month": "2016-03",
+      "eligible": false,
+      "label_status": "VALID",
+      "suspended_sessions": 18,
+      "raw_volatility_defined": true,
+      "absolute_error": 0.0,
+      "label_absolute_error": 5.898059818321144e-17,
+      "diagnostic_date": "2016-03-29"
+    },
+    "reference_differs_previous_close": {
+      "code": "sh.600000",
+      "month": "2016-06",
+      "eligible": true,
+      "label_status": "VALID",
+      "suspended_sessions": 0,
+      "raw_volatility_defined": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "label_absolute_error": 1.942890293094024e-16,
+      "diagnostic_date": "2016-06-23"
+    }
+  },
+  "eligible_with_missing_old_f10": 36147,
+  "insufficient_observed_history_by_source_evidence": {
+    "OBSERVED_ROWS_NOT_LEGAL_LISTING_AGE": 92931,
+    "UNKNOWN_HISTORY_SOURCE_COVERAGE": 23753
+  },
+  "n_months": 108,
+  "n_groups": 216,
+  "n_years": 9,
+  "total_pairs": 202802,
+  "artifact_hashes": {
+    "OBSERVATIONS.csv": "b64abc34bb39d53c8241c8300c52919aa630dd7604269c3696fe441afd1e9b36",
+    "MONTHLY_IC.csv": "2ef7a373f881c5995d5d1d13cf57fe1fcecbff0875b957be4ad893693d637b3b",
+    "GROUP_COVERAGE.csv": "d5aa4090c7716c99bc9f82d56b8aa22f2d5260ed2060090f954180260b29a32d",
+    "YEARLY_COVERAGE.csv": "048ee962ed19ac50b2e21399e8a6f39a99cafde393cf951c8b77b9c20204020e",
+    "SUMMARY.json": "58c6e5fa28ec6d24d5cc7df199b9901bcc3d4a8775dccaaa1996fffeea5cafdd",
+    "PROVENANCE.json": "a27cb35a9e35ae4f2b65774284fe3ed94f08b367a93061cf85eac6be0f5ae6ff"
+  },
+  "max_spearman_absolute_error": 5.551115123125783e-17,
+  "independent_periods": {
+    "development": {
+      "bootstrap": {
+        "n_months": 72,
+        "n_valid_months": 42,
+        "n_missing_months": 30,
+        "mean": 0.073329680225559,
+        "confidence_level": 0.95,
+        "ci_low": 0.03820690926168508,
+        "ci_high": 0.10560975007744579,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 5000,
+        "n_undefined_draws": 0,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "n_long_months": 42,
+      "low_minus_full_mean": -0.001449920083784757,
+      "low_mean": 0.009068164779329788,
+      "full_mean": 0.010518084863114546
+    },
+    "validation": {
+      "bootstrap": {
+        "n_months": 36,
+        "n_valid_months": 29,
+        "n_missing_months": 7,
+        "mean": 0.09607950732063948,
+        "confidence_level": 0.95,
+        "ci_low": 0.060588627317962426,
+        "ci_high": 0.13758172657309062,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 5000,
+        "n_undefined_draws": 0,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "n_long_months": 29,
+      "low_minus_full_mean": 0.005306055836212881,
+      "low_mean": 0.004806394588883442,
+      "full_mean": -0.0004996612473294377
+    }
+  },
+  "scope": "Full grid and aggregates from frozen M12 inputs, selected raw numerical spots; source requests 0"
+}

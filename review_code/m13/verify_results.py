@@ -196,6 +196,10 @@ def grid(source, results, days):
     positions = {d:i for i,d in enumerate(days)}
     anchors = {d[:7]:i for i,d in enumerate(days)}
     ends = np.array([anchors[m] for m in MONTHS])
+    clocks = {}
+    for month, anchor in zip(MONTHS, ends):
+        release, opening, closing = [days[anchor+n] if anchor+n < len(days) else "" for n in (1,2,21)]
+        clocks[month] = (release, release+"T21:00:00+08:00" if release else "", opening, closing)
     pools = {month:[] for month in MONTHS}
     reported = {month:set() for month in MONTHS}
     spots = {}
@@ -227,6 +231,8 @@ def grid(source, results, days):
                     base = base_state(row)
                     eligible, signal = decision(row, int(suspended), int(unknown))
                     require(row["anchor_date"] == days[end], loc+"source anchor")
+                    require(tuple(row[field] for field in ("release_date","release_at","label_open_date",
+                            "label_close_date")) == clocks[month], loc+"calendar-based release/evaluation dates")
                     for field in ("anchor_date", "period", "release_date", "release_at", "label_open_date",
                                   "label_close_date", "membership_status", "identity_status", "label_status"):
                         require(actual[field] == row[field], loc+field)
@@ -298,6 +304,14 @@ def verify_group(actual, rows, expected):
                          ("next_unknown",sum(r[5] == "UNKNOWN_MEMBERSHIP" for r in rows))):
         same_number(actual["n_"+field], count, field)
         same_number(actual["share_"+field], count/n if n else None, field+" share")
+    for field, matches in (("endpoint_suspended",lambda r:r[6] == 1),
+                           ("internal_suspended",lambda r:r[7] == 1),
+                           ("future_st",lambda r:r[8] == 1),
+                           ("next_not_member",lambda r:r[5] == "NOT_HISTORICAL_MEMBER"),
+                           ("next_unknown",lambda r:r[5] == "UNKNOWN_MEMBERSHIP")):
+        count = sum(r[3] is None and matches(r) for r in rows)
+        same_number(actual["n_missing_with_"+field],count,"missing with "+field)
+        same_number(actual["share_missing_with_"+field],count/n if n else None,"missing with "+field+" share")
 
 
 def verify(results, source=SOURCE_DIR, calendar=CALENDAR):
@@ -323,7 +337,7 @@ def verify(results, source=SOURCE_DIR, calendar=CALENDAR):
     groups = read_table(results/"GROUP_COVERAGE.csv")
     by_group = {(r["month"],r["group"]):r for r in groups}
     require(len(by_group) == len(groups) == 216, "Group grid")
-    correlations, diffs, years = [], [], Counter()
+    correlations, diffs, absolute_means, years = [], [], [], Counter()
     errors = []
     for row in monthly:
         month = row["month"]
@@ -341,13 +355,15 @@ def verify(results, source=SOURCE_DIR, calendar=CALENDAR):
             verify_group(by_group[(month,name)],rows,measures)
         correlations.append(rank["rank_ic"])
         diffs.append(diff if rank["rank_ic"] is not None else None)
+        absolute_means.append((low["mean"],full["mean"]) if diffs[-1] is not None else None)
         years[month[:4],"n_valid_months"] += int(rank["rank_ic"] is not None)
         years[month[:4],"n_pairs"] += rank["n_pairs"]
+        years[month[:4],"n_eligible"] += full["selected"]
     yearly = read_table(results/"YEARLY_COVERAGE.csv")
     require([r["year"] for r in yearly] == [str(y) for y in range(2016,2025)], "Annual grid")
     for row in yearly:
         require(int(row["n_months"]) == 12, "Annual scheduled months")
-        for key in ("n_valid_months","n_pairs"):
+        for key in ("n_valid_months","n_pairs","n_eligible"):
             require(int(row[key]) == years[row["year"],key], row["year"]+" "+key)
     summary = read_json(results/"SUMMARY.json")
     require(summary["n_months"] == 108 and summary["n_candidates"] == 4745 and summary["n_security_months"] == 512460,
@@ -368,7 +384,12 @@ def verify(results, source=SOURCE_DIR, calendar=CALENDAR):
         require(len(spread) == periods[period]["n_long_months"], period+" group coverage")
         mean = statistics.fmean(spread) if spread else None
         same_number(periods[period]["low_minus_full_mean"],mean,period+" equal-month group difference")
-        intervals[period] = dict(bootstrap=expected, n_long_months=len(spread), low_minus_full_mean=mean)
+        group_means = [v for v in absolute_means[sl] if v is not None]
+        means = {name:statistics.fmean(pair[i] for pair in group_means) if group_means else None
+                 for i,name in enumerate(("low_mean","full_mean"))}
+        for name,value in means.items():
+            same_number(periods[period][name],value,period+" "+name)
+        intervals[period] = dict(bootstrap=expected, n_long_months=len(spread), low_minus_full_mean=mean, **means)
     return dict(status="PASS", **checks, n_months=len(monthly), n_groups=len(groups), n_years=len(yearly),
         total_pairs=sum(int(m["n_pairs"]) for m in monthly), artifact_hashes=hashes,
         max_spearman_absolute_error=max(errors,default=None), independent_periods=intervals,
