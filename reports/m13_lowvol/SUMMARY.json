@@ -1,0 +1,60 @@
+{
+  "study_id": "M13_LOWVOL_V1",
+  "n_candidates": 4745,
+  "n_months": 108,
+  "n_security_months": 512460,
+  "n_pairs": 202802,
+  "periods": {
+    "development": {
+      "bootstrap": {
+        "n_months": 72,
+        "n_valid_months": 42,
+        "n_missing_months": 30,
+        "mean": 0.073329680225559,
+        "confidence_level": 0.95,
+        "ci_low": 0.038206909261685074,
+        "ci_high": 0.10560975007744579,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 5000,
+        "n_undefined_draws": 0,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "n_pairs": 96827,
+      "n_long_months": 42,
+      "low_mean": 0.009068164779329792,
+      "full_mean": 0.010518084863114546,
+      "low_minus_full_mean": -0.001449920083784757
+    },
+    "validation": {
+      "bootstrap": {
+        "n_months": 36,
+        "n_valid_months": 29,
+        "n_missing_months": 7,
+        "mean": 0.09607950732063948,
+        "confidence_level": 0.95,
+        "ci_low": 0.06058862731796244,
+        "ci_high": 0.13758172657309065,
+        "block_months": 6,
+        "draws_requested": 5000,
+        "seed": 20261201,
+        "n_valid_draws": 5000,
+        "n_undefined_draws": 0,
+        "status": "VALID",
+        "time_grid": "ORIGINAL_CALENDAR_MONTHS_WITH_NAN"
+      },
+      "n_pairs": 105975,
+      "n_long_months": 29,
+      "low_mean": 0.004806394588883444,
+      "full_mean": -0.0004996612473294385,
+      "low_minus_full_mean": 0.0053060558362128816
+    }
+  },
+  "real_accounts": 0,
+  "new_market_requests": 0,
+  "new_cash_spend": 0,
+  "holdout_open": false,
+  "n_unavailable_source_dates": 115
+}

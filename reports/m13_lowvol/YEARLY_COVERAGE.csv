@@ -1,0 +1,10 @@
+year,period,n_months,n_valid_months,n_pairs,n_eligible
+2016,development,12,7,12964,17673
+2017,development,12,8,16023,16374
+2018,development,12,8,15401,17409
+2019,development,12,11,28807,31503
+2020,development,12,1,2839,8989
+2021,development,12,7,20793,27063
+2022,validation,12,12,41192,41271
+2023,validation,12,12,44351,44391
+2024,validation,12,5,20432,24136

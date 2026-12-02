@@ -92,3 +92,8 @@ docs/M12_CONTINUATION_PLAN.md -text whitespace=cr-at-eol
 reports/m12_continuation/** -text whitespace=cr-at-eol
 docs/M12_GAP_REPAIR_PLAN.md -text whitespace=cr-at-eol
 reports/m12_gap_repair/** -text whitespace=cr-at-eol
+
+docs/M13_PLAN.md -text whitespace=cr-at-eol
+docs/M13_CODEX_HANDOFF_2026-12-02.md -text whitespace=cr-at-eol,-blank-at-eof
+reports/m13_lowvol/** -text whitespace=cr-at-eol
+review_code/m13/** -text whitespace=cr-at-eol

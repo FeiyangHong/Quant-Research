@@ -1,0 +1,106 @@
+{
+  "study_id": "M13_LOWVOL_V1",
+  "purpose": "PRICE_SIGNAL_RESEARCH_NOT_ACCOUNT_PERFORMANCE",
+  "research_status": "EXPLORATORY_AFTER_OBSERVED_M11_M12",
+  "data_origin": "REAL_DERIVED",
+  "base_public_commit": "b1059c26788e5e14d3a1ce813d0ad225ee5cf73c",
+  "input_run": "runs/m12_gap_repair_v1",
+  "input_hashes": {
+    "COVERAGE.csv": "5c3732e9beb045c03eb34df41baf5beaf4760abc0d6c85db01768575aef27024",
+    "DATA_AUDIT.json": "93e98a481b796760f89d49fd251a8b5b19dd7ac3e95b2762a52813d00e5dff43",
+    "DEPENDENCY_CALENDAR.json": "23c686b207ae2246ba7cf44fd0cd70ac52395a4fe88451fa930773f5dfa13d15",
+    "MONTHLY_IC.csv": "fd1f35fcf46c19c73fcd2e066d52ce8ed999aa387461ebcd7b2821b1a7f16c17",
+    "OBSERVATIONS.csv": "0e0007b7a2990edc16c680f26243ed719ce21408350b7ef492be559e014bcd1f",
+    "PARTITION_COVERAGE.csv": "7d71d3a38f88837517a3cbdb3da9c260cfe821bcfab7c2a5d749720780589919",
+    "PROVENANCE.json": "4ec8e76ed71a15ca13aecf7a12dc5d6a530db72e90eb0f441ef2351e0eeb5721",
+    "quotes.sqlite": "25efc39f68c80f141919b246f52f4e0d3f61cab0e42992aa5f58f294d4f5a0a6",
+    "RUN_STATUS.json": "f40aee42f66a45df540ed283673c0bc9b429bf4fbdc7531d13425172322174ca",
+    "SUMMARY.json": "9e34e990fef3af11f5ebf7b99c79008aa40c1477d344abeb1f10c7cd263f4def"
+  },
+  "source_receipt": "F:/QuantTrade/Quant-Research/data/raw_m12/gap_repair_resume_v1/SOURCE_RECEIPT.json",
+  "source_receipt_sha256": "70237974d86617c12cd679b139662af5a2f743dda24c8adceffa813adb386f13",
+  "calendar": "tests/fixtures/m5_verified_calendar_2015_2024.json",
+  "calendar_sha256": "d2975e5273586d38907a6cb0784a70d0b92261d57cca54cb9015539809538103",
+  "start": "2015-01-01",
+  "end": "2024-12-31",
+  "development": [
+    "2016-01-01",
+    "2021-12-31"
+  ],
+  "validation": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "signal": {
+    "field": "volatility60",
+    "sign": -1,
+    "window_returns": 60,
+    "required_price_rows": 61,
+    "ddof": 1,
+    "annualization": 252
+  },
+  "qualification": {
+    "minimum_history": 252,
+    "liquidity_window": 20,
+    "median_amount_min_cny": 20000000,
+    "continuous_trade_days": 60
+  },
+  "group": {
+    "fraction": 0.2,
+    "rounding": "ceil",
+    "min_pool": 8,
+    "tie_break": "code_ascending"
+  },
+  "minimum_cross_section": 8,
+  "bootstrap": {
+    "block_months": 6,
+    "draws": 5000,
+    "seed": 20261201,
+    "minimum_valid_months": 12,
+    "confidence_level": 0.95
+  },
+  "primary_period": "validation",
+  "primary_endpoint": "mean_monthly_spearman_negative_volatility60_forward_reference_price_return",
+  "signal_release_delay": 1,
+  "label_open_offset": 2,
+  "label_close_offset": 21,
+  "release_clock": "21:00:00+08:00",
+  "price_basis": "EX_REFERENCE_CHAIN_PRICE_PROXY",
+  "risk_numeric_check": {
+    "abs_tolerance": 1e-12,
+    "rel_tolerance": 1e-12
+  },
+  "decision": {
+    "archive": "validation_ci_high <= 0",
+    "inconclusive": "interval crosses zero or missing",
+    "execution_feasibility_candidate": "validation_ci_low > 0 AND development_mean > 0 AND validation_low_minus_pool_mean > 0",
+    "missing_labels": "Always disclose full ex-ante selected denominators and unidentified outcomes; no invented materiality cutoff or zero imputation"
+  },
+  "diagnostics": [
+    "group_label_status_counts",
+    "suspended_and_ST_label_sessions",
+    "next_snapshot_membership_not_dated_exit",
+    "decision_day_amount_distribution"
+  ],
+  "forbidden_selection_columns": [
+    "f10",
+    "trend200",
+    "eligibility_status",
+    "pair_status",
+    "label_status",
+    "label_return"
+  ],
+  "ordinary_compute_workers": 1,
+  "real_accounts_authorized": false,
+  "holdout_open": false,
+  "paper_live": false,
+  "new_market_requests": 0,
+  "new_cash_spend": 0,
+  "resources": {
+    "prior_global_agent_hours_upper": 22.07310289722222,
+    "pre_attachment_reserved_agent_hours": 0.2,
+    "this_execution_agent_hours_cap": 1.7,
+    "global_agent_hours_cap": 24,
+    "root_start": "2026-12-02T11:20:50Z"
+  }
+}

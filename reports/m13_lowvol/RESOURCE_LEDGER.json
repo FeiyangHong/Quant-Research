@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-12-02T11:37:44.638811+00:00",
+  "measurement": "Conservative agent-session elapsed bounds including tools, not human work hours; idle between review sessions and user wait excluded",
+  "source": {
+    "new_market_requests": 0,
+    "new_response_bytes": 0,
+    "new_cash_spend": 0,
+    "inherited_known_source_equivalents": 3582,
+    "inherited_charged_bytes": 1701493545,
+    "legacy_charged_unarchived_bytes": 88,
+    "total_wire_bytes": null,
+    "literature_web_operations": 2,
+    "literature_operations_are_not_market_data": true,
+    "git_and_ci_network_are_delivery_only": true
+  },
+  "time": {
+    "root_start": "2026-12-02T11:20:50+00:00",
+    "root_elapsed_seconds_at_recording": 1014.638811,
+    "author_seconds_upper": 401,
+    "independent_preparation_seconds_upper": 485,
+    "independent_actual_review_seconds": 149,
+    "other_agent_seconds_upper": 1035,
+    "current_agent_hours_upper_at_recording": 0.5693441141666666,
+    "delivery_reserve_hours": 0.25,
+    "current_cap_agent_hours": 1.7,
+    "prior_global_upper_including_its_delivery_reserve": 22.07310289722222,
+    "pre_attachment_preflight_reserved_hours": 0.2,
+    "global_upper_including_delivery_reserve": 23.092447011388888,
+    "global_cap_agent_hours": 24,
+    "human_hours": null
+  },
+  "ordinary_compute": {
+    "production_workers": 1,
+    "production_elapsed_seconds": 25.945495,
+    "independent_verifier_workers": 1,
+    "local_pytest_seconds": 247.53,
+    "workers_are_not_additional_AI_agents": true
+  },
+  "price_studies_completed": 1,
+  "failed_or_aborted_new_studies": 0,
+  "real_accounts": 0,
+  "holdout_open": false,
+  "paper_live": false,
+  "stop_reason": "FIXED_REGISTERED_STUDY_AND_INDEPENDENT_REVIEW_COMPLETE",
+  "automatic_renewal": false
+}
