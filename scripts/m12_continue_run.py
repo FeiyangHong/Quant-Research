@@ -30,7 +30,7 @@ from quant_research.market_price_volume_partial import observations_for_code, Ma
 
 sha, load_json, write_json = original_runner.sha, original_runner.load_json, original_runner.write_json
 CODE_FILES = tuple(dict.fromkeys(original_runner.CODE_FILES + (
-    "scripts/m12_continue_collect.py", "scripts/m12_continue_run.py",
+    "scripts/m12_continue_collect.py", "scripts/m12_continue_run.py", "scripts/m12_gap_collect.py",
     "src/quant_research/market_price_volume_partial.py",
     "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json")))
 IMPORTED_HASHES = {name: sha(ROOT / name) for name in CODE_FILES}
@@ -101,6 +101,46 @@ def partition_selection(plan, entries):
                              source_hash=entry.get("sha256")))
     success_plan = [q for q in plan if entries[original_collector.query_id(q)]["status"] == "SUCCESS"]
     return success_plan, coverage
+
+
+def audit_gap_bundle(source, config_path, calendar_path, registration_path):
+    """Use a separately authorized source revision with unchanged research maths."""
+    import m12_gap_collect as gap_collector
+    source = Path(source).resolve()
+    registration_path = Path(registration_path).resolve()
+    registration = load_json(registration_path)
+    if (registration["research_config_sha256"] != sha(config_path)
+            or registration.get("real_accounts_authorized") is not False
+            or registration.get("holdout_open") is not False
+            or registration.get("paper_live") is not False):
+        raise ValueError("Gap repair must bind unchanged research and closed account/holdout gates")
+    checked = gap_collector.verify_archive(source / "SOURCE_RECEIPT.json")
+    receipt, entries = checked["state"], checked["queries"]
+    if (not receipt.get("ended_at") or receipt.get("status") not in {"COMPLETE", "PARTIAL_SOURCE"}
+            or receipt.get("inflight") != []):
+        raise ValueError("Gap analysis requires a frozen terminal source")
+    reference = receipt["gap_registration"]
+    if (reference["sha256"] != sha(registration_path)
+            or load_json(source / reference["path"], sha(registration_path)) != registration):
+        raise ValueError("Gap source registration differs from the authorized data revision")
+    parent = receipt["prior_receipt"]
+    if parent["sha256"] != registration["prior_receipt_sha256"]:
+        raise ValueError("Gap source cannot substitute its parent archive")
+    bundle = audit_bundle(Path(parent["path"]).parent, config_path, calendar_path)
+    if checked["plan"] != bundle["registered_plan"]:
+        raise ValueError("Gap repair cannot shrink the original date denominator")
+    plan, coverage = partition_selection(bundle["registered_plan"], entries)
+    bundle.update(source=source, roots=bundle["roots"] | {source}, receipt=receipt,
+                  entries=entries, plan=plan, partition_coverage=coverage,
+                  source_receipt_sha256=sha(source / "SOURCE_RECEIPT.json"),
+                  artifact_index_sha256=receipt["artifact_index_sha256"],
+                  unknown_incomplete_response_bytes=receipt.get("incomplete_response_bytes_unknown", False),
+                  data_revision=dict(id=registration["data_revision_id"],
+                      registration_sha256=sha(registration_path),
+                      gap_query_plan_sha256=reference["query_plan_sha256"],
+                      parent_source_receipt_sha256=parent["sha256"],
+                      plan_sha256=sha(ROOT / "docs/M12_GAP_REPAIR_PLAN.md")))
+    return bundle
 
 
 def mark_history_source_uncertainty(observations, missing_source_dates):
@@ -177,12 +217,13 @@ def iter_code_observations(database, codes, dates, membership, config, missing_s
             yield from pool.map(_compute_code, ordered[first:first + 2 * workers], chunksize=1)
 
 
-def run(config_path, source, output, calendar_path=None, workers=4):
+def run(config_path, source, output, calendar_path=None, workers=4, gap_registration=None):
     if {p: sha(ROOT / p) for p in CODE_FILES} != IMPORTED_HASHES:
         raise RuntimeError("Source changed after import; restart before binding execution")
     config = load_json(config_path)
     calendar_path = Path(calendar_path) if calendar_path else ROOT / config["calendar"]
-    bundle = audit_bundle(source, config_path, calendar_path)
+    bundle = (audit_gap_bundle(source, config_path, calendar_path, gap_registration)
+              if gap_registration else audit_bundle(source, config_path, calendar_path))
     output = Path(output).resolve(); output.mkdir(parents=True, exist_ok=False)
     write_json(output / "RUN_STATUS.json", dict(status="VERIFYING_PARTITIONS", started_at=datetime.now(timezone.utc).isoformat()))
     database = output / "quotes.sqlite"
@@ -236,6 +277,9 @@ def run(config_path, source, output, calendar_path=None, workers=4):
             identity_status="UNRESOLVED_IDENTITIES" if audit["unknown_identity_codes"] else "NO_UNRESOLVED_PREFIX_IDENTITIES",
             independent_exchange_pit_certification=False, real_accounts=0,
             source_missingness="Not random: fixed calendar shards can have uneven coverage when collection stops. Conditions and all NaN months are retained.")
+        if bundle.get("data_revision"):
+            summary["data_revision"] = bundle["data_revision"]
+            summary["source_missingness"] = "Fixed dependency-priority gap repair after observed results; conditional sample, not random missingness or independent blind validation."
         monthly.to_csv(output / "MONTHLY_IC.csv", index=False, float_format="%.17g")
         pd.DataFrame(coverage).to_csv(output / "COVERAGE.csv", index=False)
         write_json(output / "SUMMARY.json", summary)
@@ -248,6 +292,7 @@ def run(config_path, source, output, calendar_path=None, workers=4):
             config_sha256=bundle["config_sha256"], base_config_sha256=config["base_config_sha256"],
             calendar_sha256=bundle["calendar_sha256"], source_receipt_sha256=bundle["source_receipt_sha256"],
             source_artifact_index_sha256=bundle["artifact_index_sha256"], source_path=str(bundle["source"]),
+            data_revision=bundle.get("data_revision"),
             source_recovery_registration_sha256=sha(ROOT / "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json") if bundle["source_recovery"] else None,
             plan_sha256=sha(ROOT / "docs/M12_CONTINUATION_PLAN.md"), real_accounts=0, holdout_open=False,
             execution_parallelism=dict(workers=workers, start_method="spawn", aggregation_order="sorted(candidates)",
@@ -268,8 +313,9 @@ def main():
     p.add_argument("--config", required=True); p.add_argument("--source", required=True)
     p.add_argument("--output", required=True); p.add_argument("--calendar")
     p.add_argument("--workers", type=int, choices=range(1, 5), default=4)
+    p.add_argument("--gap-registration", help="Explicit fixed-gap authorization; does not change the research config")
     a = p.parse_args()
-    summary = run(a.config, a.source, a.output, a.calendar, a.workers)
+    summary = run(a.config, a.source, a.output, a.calendar, a.workers, a.gap_registration)
     print(json.dumps({"status": summary["study_status"], "observations": summary["observation_count"],
                       "source_status": summary["source_partition_status"], "real_accounts": 0}))
 

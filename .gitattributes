@@ -90,3 +90,5 @@ review_code/m12/** -text whitespace=cr-at-eol
 
 docs/M12_CONTINUATION_PLAN.md -text whitespace=cr-at-eol
 reports/m12_continuation/** -text whitespace=cr-at-eol
+docs/M12_GAP_REPAIR_PLAN.md -text whitespace=cr-at-eol
+reports/m12_gap_repair/** -text whitespace=cr-at-eol

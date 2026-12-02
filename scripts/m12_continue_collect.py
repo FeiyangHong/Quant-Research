@@ -609,7 +609,8 @@ def save_result(receipt, records, payload):
     return not authentication_lost and payload["retryable"] and attempt < 2 and payload["query_attempt_consumed"]
 
 
-def run(config, receipt, slots, records, plan, sdk_path, worker_target=source_worker, wall_seconds=None):
+def run(config, receipt, slots, records, plan, sdk_path, worker_target=source_worker, wall_seconds=None,
+        result_handler=save_result):
     context = mp.get_context("spawn")
     workers, positions, assigned, waiting = {}, [0] * 4, {}, set()
     effective_wall = config["wall_seconds"] if wall_seconds is None else wall_seconds
@@ -694,7 +695,7 @@ def run(config, receipt, slots, records, plan, sdk_path, worker_target=source_wo
                     payload = message["payload"]
                     if (payload["query"], payload["attempt"]) != assigned[slot]:
                         raise ValueError("Worker returned another slot's query")
-                    retry = save_result(receipt, records, payload)
+                    retry = result_handler(receipt, records, payload)
                     assigned.pop(slot)
                     dispatch(slot, pipe, (payload["query"], payload["attempt"] + 1) if retry else None)
                 elif kind == "WORKER_ERROR":
