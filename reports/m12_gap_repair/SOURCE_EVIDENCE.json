@@ -1,0 +1,20 @@
+{
+  "source_path": "F:\\QuantTrade\\Quant-Research\\data\\raw_m12\\gap_repair_resume_v1",
+  "receipt_sha256": "70237974d86617c12cd679b139662af5a2f743dda24c8adceffa813adb386f13",
+  "artifact_index_sha256": "2f1a29b58513cd096dc7136da664f056dca4d73edaa95da9981bfd4009ecf9e9",
+  "ledger_sha256": "414a0564f14b981c200538d54ca08bb336c6a2a71911c913a7103feb78f31c64",
+  "original_gap_probe_status": "FAILED_PRESERVED",
+  "short_transport": {
+    "query_ids": [
+      "daily_2024-06-27",
+      "daily_2024-12-30"
+    ],
+    "status": "SHORT_TRANSPORT_CAPABILITY"
+  },
+  "first_gap_unarchived_partial_socket_payload_bytes": 131400,
+  "raw_publication": false,
+  "original_archives_preserved": true,
+  "legacy_charged_unarchived_decoded_bytes": 88,
+  "unknown_wire_overhead_bytes": null,
+  "source_missingness": "Fixed dependency-priority gap repair after observed results; conditional sample, not random missingness or independent blind validation."
+}

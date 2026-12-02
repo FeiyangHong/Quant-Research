@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "local": "e9d85a9a7ce2cc575790edaa5de3947c7c517848",
+    "public": "c8afaca471fc6b82f292f78e4ff984df18cf2fa2",
+    "tree": "280de47bd8e24586bdb5b92434ccc7845bc7475a"
+  },
+  "registrations": [
+    {
+      "local": "6fcf3068de9c7b2f0fd4ffea5ec8a629198bcb9f",
+      "public": "28afad9fe6ffacc8453d1f205490436b8bfb729e",
+      "tree": "4a191d88b9d6b3e10c3a08aa9857008a7f51e39e"
+    },
+    {
+      "local": "9bed35dc970f70bd16278352baab442c2a523ed7",
+      "public": "d0ca7cb197208753cea5fcd9540a9d4f1ceb84e3",
+      "tree": "53379761357876e50477e8894f2a1be69c470d76"
+    },
+    {
+      "local": "c36ee404b047a0a77b4a380fd3a7fc04ca0575a6",
+      "public": "c2664019493e819bd47a7f12d324078d5a052467",
+      "tree": "336666ddcb63a7f4030d7668edd47e507f913cf0"
+    },
+    {
+      "local": "a6cabf48cf47ebe9a0c2dcff6d78d5023f8cedb8",
+      "tree": "1ebe0508a5e730dc68806590c1e2f31cfbeba376",
+      "public": "659ee089d41c07c59747ffebedcc78f9086f1f28"
+    }
+  ],
+  "publication": "Safe public-parent fast-forward exact-tree commits; no private ancestor push or history rewrite",
+  "actual_run_local": "a6cabf48cf47ebe9a0c2dcff6d78d5023f8cedb8",
+  "actual_run_public": "659ee089d41c07c59747ffebedcc78f9086f1f28",
+  "final_delivery_sha": "Enclosing commit: report does not embed its own hash"
+}

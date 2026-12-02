@@ -1,0 +1,77 @@
+{
+  "shared_valid_months": 6,
+  "new_valid_months": 23,
+  "old_shared_mean": 0.039070696338555595,
+  "revised_shared_mean": 0.038688135919033036,
+  "new_months_mean": -0.036368696806967096,
+  "new_months": [
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2024-03",
+    "2024-04",
+    "2024-05"
+  ],
+  "shared_month_changes": [
+    {
+      "month": "2022-01",
+      "n_pairs_before": 3543,
+      "n_pairs_after": 3543,
+      "rank_ic_before": 0.0152306281043729,
+      "rank_ic_after": 0.0152306281043729
+    },
+    {
+      "month": "2023-03",
+      "n_pairs_before": 3650,
+      "n_pairs_after": 3710,
+      "rank_ic_before": 0.0270686673514389,
+      "rank_ic_after": 0.0265073931733826
+    },
+    {
+      "month": "2023-04",
+      "n_pairs_before": 3576,
+      "n_pairs_after": 3624,
+      "rank_ic_before": 0.1175281757419302,
+      "rank_ic_after": 0.1158527678122923
+    },
+    {
+      "month": "2023-12",
+      "n_pairs_before": 3996,
+      "n_pairs_after": 3996,
+      "rank_ic_before": -0.106819855777973,
+      "rank_ic_after": -0.106819855777973
+    },
+    {
+      "month": "2024-01",
+      "n_pairs_before": 4100,
+      "n_pairs_after": 4100,
+      "rank_ic_before": 0.0045944722637869,
+      "rank_ic_after": 0.0045944722637869
+    },
+    {
+      "month": "2024-02",
+      "n_pairs_before": 4204,
+      "n_pairs_after": 4205,
+      "rank_ic_before": 0.1768220903477777,
+      "rank_ic_after": 0.1767634099383365
+    }
+  ],
+  "extra_significance_tests": 0
+}
