@@ -1,0 +1,50 @@
+{
+  "verified_at_utc": "2026-12-02T12:54:28.326555+00:00",
+  "account_run_sha256": "161362aca3a5a08b6c916118d9fc48cf6418509f113fb67cbe9fb784bff586d1",
+  "code_commit": "d81573787d6a22e09c3749614b9f15bb8bcdc0ea",
+  "source_manifest_sha256": "5f18c7b7f6e2b378fda8148079ee7cc22008ec828476228e2b967d4ab6fecb78",
+  "primary_industry_pdf_reconstructed_rows": 4492,
+  "original_seats_checked": 120,
+  "distinct_checkpoint_securities": 59,
+  "pretrade_calculation": {
+    "LOW": {
+      "shares": 16700,
+      "positive": 30,
+      "gross": "86682.00",
+      "commission": "150.00",
+      "transfer": "1.74",
+      "reserved": "86833.74",
+      "unreserved_planning_cash": "13166.26"
+    },
+    "FULL": {
+      "shares": 10700,
+      "positive": 26,
+      "gross": "76348.00",
+      "commission": "130.00",
+      "transfer": "1.50",
+      "reserved": "76479.50",
+      "unreserved_planning_cash": "23520.50"
+    }
+  },
+  "opening_rows": 60,
+  "per_date_session_count": 466,
+  "known_cash_days_per_arm": 2,
+  "unknown_days_per_arm": 464,
+  "blocker_rows_by_gate": {
+    "HISTORICAL_DAILY_LIMITS": 56,
+    "TRADING_EXCEPTION_COVERAGE": 56,
+    "HOLDER_EVENT_COVERAGE": 56,
+    "PRIOR_ACCOUNT_STATE": 60,
+    "PRIOR_ACCOUNT_STATE_POTENTIAL_EXIT": 5
+  },
+  "contingent_prior_only_exits": 5,
+  "completed_position_transitions": 0,
+  "completed_accounts": 0,
+  "net_performance": null,
+  "actual_holdings_fifo_audit": null,
+  "conditional_dividend_terms_checked": true,
+  "verified_source_receipts": 28,
+  "distinct_saved_source_object_digests": 26,
+  "reviewer_is_human": false,
+  "external_requests_by_reviewer": 0
+}

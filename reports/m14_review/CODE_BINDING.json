@@ -1,0 +1,27 @@
+{
+  "reviewed_public_baseline": "4cc826450e6d9af53c958258c89479a481bb09a9",
+  "equivalent_trees": [
+    {
+      "local": "9be8dfb69d354c05273afd2b867b46514e9588a1",
+      "public": "5f865d5e0905937b8def7ce100d71361450d8330",
+      "tree": "03d3ecce41ebef9f0d61359b212459a4d8f7c9fc"
+    },
+    {
+      "local": "d6d7f2cdc5bad1958dff44dd366830c1dc1b3ee7",
+      "public": "4ae819ddf56f45265391d694f4b3c7a36bd9080c",
+      "tree": "ea9eba93dfabc05f9ed205d4ed9bb113bcf65b1e"
+    },
+    {
+      "local": "2b5d905c3c22e5b3072d2de9a1156720f60daafc",
+      "public": "21674b9f5b5004617dc2e96c3fda8ae3946b86ed",
+      "tree": "862d89c8e774b388a8973a5927f458d1e03b8fa8"
+    },
+    {
+      "local": "d81573787d6a22e09c3749614b9f15bb8bcdc0ea",
+      "public": "680f0e14c783d1dfa8fbcfe23f4e7c2af8668390",
+      "tree": "4e8bdbc83b4bd72f6df33c1e0bf69191e5fb7cca"
+    }
+  ],
+  "publication": "Safe public parent chain only; final delivery tree/SHA/CI bound in PR #7",
+  "private_ancestors_pushed": false
+}

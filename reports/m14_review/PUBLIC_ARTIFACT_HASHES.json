@@ -1,0 +1,227 @@
+{
+  "files": {
+    "configs/m14_lowvol_feasibility.json": {
+      "sha256": "c9fcc596a52bdd6c3edd394b743f63e4b88946ede67dbb1259817fd4ae4e414c",
+      "bytes": 3426
+    },
+    "docs/M14_CODEX_HANDOFF_2026-12-02.md": {
+      "sha256": "e15651d1af593fa62b3d0fd3a001cd4102007f3fbd728f2d390a7e4ab89077a3",
+      "bytes": 12110
+    },
+    "docs/M14_PLAN.md": {
+      "sha256": "066973f09de1beeadc89c58d0e4fba6ad555ef29a93611f291c530f2a788ec9a",
+      "bytes": 6721
+    },
+    "reports/m14_accounts/ACCOUNT_STATUS.csv": {
+      "sha256": "c7c029090711a1c199ed753d9c9ffeda428ee832a4c3bfee71b19abdcb96b1f8",
+      "bytes": 46231
+    },
+    "reports/m14_accounts/BLOCKERS.csv": {
+      "sha256": "859b670cb92dce128eadbd823e1e60c7c284f1ad8c6ddf3fb86439dfd703a66d",
+      "bytes": 59662
+    },
+    "reports/m14_accounts/CASH_PREFIX.csv": {
+      "sha256": "9ef8e124a2145e1a05a1c8a9f012bd9ee99058ea01d5f1b8122cfddf0cbe3f5e",
+      "bytes": 1012
+    },
+    "reports/m14_accounts/CHECKPOINT_TARGETS.csv": {
+      "sha256": "f9faf508d3daa15656a88952e40c918ff47f9de546c08e6fd1eb6239310f0a3a",
+      "bytes": 14429
+    },
+    "reports/m14_accounts/OPENING_INTENTS_PUBLIC.csv": {
+      "sha256": "5c5dc24b4d1aee67657a327203e81ba6e134f985afe51be238a5f9c1588adae5",
+      "bytes": 15901
+    },
+    "reports/m14_accounts/POTENTIAL_EXITS.csv": {
+      "sha256": "d95aef8aa481d0d0b86826f2614747b5a40eef3154fcba40ebe229789bafd84a",
+      "bytes": 987
+    },
+    "reports/m14_accounts/PROVENANCE.json": {
+      "sha256": "161362aca3a5a08b6c916118d9fc48cf6418509f113fb67cbe9fb784bff586d1",
+      "bytes": 3125
+    },
+    "reports/m14_accounts/SUMMARY.json": {
+      "sha256": "712f0808a87e203e7c7aa307ce9b2e5c95663a0a6e67a1a1f6c5e33eb0789c50",
+      "bytes": 1840
+    },
+    "reports/m14_review/ACCOUNT_AUDIT_REVISION.json": {
+      "sha256": "584446b0114804bdce67fcb142b1e369c0e5e06fe9a1c1d22bba100c992928f5",
+      "bytes": 957
+    },
+    "reports/m14_review/CODE_BINDING.json": {
+      "sha256": "f9d1cccaea201eca6a0f1a9670b7a9c21e3d6c31a5b14825989bd502146d8be3",
+      "bytes": 1018
+    },
+    "reports/m14_review/EXPERIMENT_REGISTRY.json": {
+      "sha256": "e7abd8ce507f96ae6b7590f7744d0d062ed19964ee46e0d3fff6c959757ff331",
+      "bytes": 631
+    },
+    "reports/m14_review/INDEPENDENT_ACCOUNTS.json": {
+      "sha256": "eaef13017f7f6912e489aa36fd5cfd12cd3f54ebed874d25b0a056cfc5b64d0d",
+      "bytes": 1605
+    },
+    "reports/m14_review/INDEPENDENT_ACCOUNTS.md": {
+      "sha256": "a23bb1598b73894dac04e9484d4840860dd8ba0967db3a6ec97d87ba1ab7a7fa",
+      "bytes": 4501
+    },
+    "reports/m14_review/INDEPENDENT_REVIEW.md": {
+      "sha256": "68fd683c52ec69ea01823a562eca3c64fef5cacb423e78078f7f6a27307cb068",
+      "bytes": 2228
+    },
+    "reports/m14_review/INDEPENDENT_TARGETS.json": {
+      "sha256": "b94f6311921356a001adf0dafdead2a3d3173daa3a4398b8e3c7b46dea0dbe8a",
+      "bytes": 3064
+    },
+    "reports/m14_review/INDEPENDENT_TARGETS.md": {
+      "sha256": "4ef91d6878c854e08249ad3654250aa5c259c61603b5efbcc46ace82828b1d88",
+      "bytes": 2728
+    },
+    "reports/m14_review/REPRODUCE.md": {
+      "sha256": "0206bd1305ad29f337435359ebd9afeec84f29ca6728db4333161e95f83a382e",
+      "bytes": 3218
+    },
+    "reports/m14_review/RESOURCE_LEDGER.json": {
+      "sha256": "31ca3ffdc3ab11b6541ce874c8f96b1512d7171172002add366b18c5f9fb47db",
+      "bytes": 1984
+    },
+    "reports/m14_review/RESULTS.md": {
+      "sha256": "8ea530707d294c55b6ac91b469b98c163e9bd90644664d234b7a70b7639f411f",
+      "bytes": 7814
+    },
+    "reports/m14_review/REVIEW_PACKET.md": {
+      "sha256": "599e4668fc2c11277439cff650b350bc172b6445c6d27ee3bd56bb27e720431f",
+      "bytes": 2747
+    },
+    "reports/m14_review/VERIFICATION.md": {
+      "sha256": "9d45b1d70297ecdc1cd16409152b4c0401daaf325ed65e8d129bca54e69a979d",
+      "bytes": 3098
+    },
+    "reports/m14_sources/ARTIFACTS.json": {
+      "sha256": "5f18c7b7f6e2b378fda8148079ee7cc22008ec828476228e2b967d4ab6fecb78",
+      "bytes": 1094
+    },
+    "reports/m14_sources/EVENT_COVERAGE.json": {
+      "sha256": "7cbcb2ab62c8ee6d4548d117868a3bd5384f20b6a7e3219641965197bfab0a3f",
+      "bytes": 1863
+    },
+    "reports/m14_sources/FIRST_DISTRIBUTION_CHECK.json": {
+      "sha256": "e8a4430d79e836ebfa8de3778695d2fab7bd87fbb541831aaa55f3e978a3cf96",
+      "bytes": 1177
+    },
+    "reports/m14_sources/INDUSTRY_COVERAGE.csv": {
+      "sha256": "c02e7c070e8a6be15c9ebda2026ad33f2d73eb72dc4e3863294da220c0fb097f",
+      "bytes": 13087
+    },
+    "reports/m14_sources/RULE_GATE.json": {
+      "sha256": "3bdfe7fc27969f3e8d54467b77d94446f1325b84e5822fa815d7c4b741915e30",
+      "bytes": 7742
+    },
+    "reports/m14_sources/SOURCE_RECEIPT.json": {
+      "sha256": "fabc79cd12ffc227adbf2f9ccf1d384d6a3ea05025c0164aa3e5ed3e306f891e",
+      "bytes": 13363
+    },
+    "reports/m14_sources/SOURCES_REVIEW.md": {
+      "sha256": "ab3573b8373491f2c38043b727c97e197457c317e91a55f0831b18c0cabe5c7c",
+      "bytes": 7216
+    },
+    "reports/m14_targets/DESCRIPTIVE_SUMMARY.json": {
+      "sha256": "f8d995ae310ff8c0dd2dac95b4d2b58b94ab1a692344f0a4796031b59aab6642",
+      "bytes": 16338
+    },
+    "reports/m14_targets/MONTHLY_LABEL_COVERAGE.csv": {
+      "sha256": "7e90a03402601ce54cfbf69ad0f01c967083a635fec24483a1de1c579e8403e3",
+      "bytes": 10989
+    },
+    "reports/m14_targets/MONTHLY_TARGETS.csv": {
+      "sha256": "df4f0481c2a1423595072dbe1b6ad336d8cdd1903128dc9125a7bddb5fc4729d",
+      "bytes": 109801
+    },
+    "reports/m14_targets/STATIC_PROVENANCE.json": {
+      "sha256": "eb15c401c30c5581ffdf9a56339a9a415d468844d2f2119d46d41808ee052e3a",
+      "bytes": 1941
+    },
+    "reports/m14_targets/TARGET_SEATS_PUBLIC.csv": {
+      "sha256": "a39272de637f08ced9b629f23edaa23a04e796666b0c5859fef6b91c8a6f62ea",
+      "bytes": 394648
+    },
+    "review_code/m14/__init__.py": {
+      "sha256": "99f0ac9bada5ef74ce1e37041f6304fc20cef585c3235939c26e91ee959d0ab6",
+      "bytes": 40
+    },
+    "review_code/m14/oracle.py": {
+      "sha256": "6536b654487ce1f8632141ba1176d8c94279e455acdedc0b3b9484b3e923f01f",
+      "bytes": 3081
+    },
+    "review_code/m14/public_check.py": {
+      "sha256": "61c75f08bdd64291053d5d360e5b9f2ea7b2d2240fe04f00835753d300d3c7aa",
+      "bytes": 5710
+    },
+    "review_code/m14/replay_reservation_example.py": {
+      "sha256": "1532c5e13a0303248503aeb62a0198a82b75f70532d0a4642e2e1acc5cc7532b",
+      "bytes": 1100
+    },
+    "review_code/m14/test_account_oracle.py": {
+      "sha256": "869aee783119fdeed1de85fa36eaefbc84e086f2c75399606b202809dc189aa0",
+      "bytes": 1548
+    },
+    "review_code/m14/test_oracle.py": {
+      "sha256": "77a11f642e63f42c4cddf3cbf24bc75eeeda26ca0c875f7cd0010deb875dd65a",
+      "bytes": 2761
+    },
+    "review_code/m14/verify_accounts.py": {
+      "sha256": "076ba78cb7e3e148a3a51eee2192b154694e6ee7c351e7440f25afa246776099",
+      "bytes": 16442
+    },
+    "review_code/m14/verify_targets.py": {
+      "sha256": "92765f0d6c5902d13bb0131a9efd2229c3aaacda0ccbc12d742e97ef0c5c147f",
+      "bytes": 13629
+    },
+    "scripts/m14_accounts.py": {
+      "sha256": "2fdb590a96d7f07ac2acea3df4c9507dfb2bcf5e4d205f476723cc913f7677b4",
+      "bytes": 13575
+    },
+    "scripts/m14_package.py": {
+      "sha256": "1ed61eb460e9ad983147463e7e1eaeb2016a08cbec320a13b5b53f702549023b",
+      "bytes": 3550
+    },
+    "scripts/m14_sources.py": {
+      "sha256": "a1a364cfa99794ece8e012a3948ca19dd93fed1c4e46e677c0b5bb8f3ac9d779",
+      "bytes": 13090
+    },
+    "scripts/m14_targets.py": {
+      "sha256": "c266f32549431f34b88e993b0f617deeb0d0ad2e1475f6b8a581e9cd2ff7334c",
+      "bytes": 11846
+    },
+    "src/quant_research/lowvol_feasibility.py": {
+      "sha256": "396f1fccce5ad92aa62f8cd19c794eefbbd69d4fc542098e61f7b016742c7b6b",
+      "bytes": 7001
+    },
+    "src/quant_research/m14_account.py": {
+      "sha256": "73602aeff852f28fa5a6dbe7cf3b1e13f53cd3fabddf02fdf6239bf9d76b1b8a",
+      "bytes": 6602
+    },
+    "src/quant_research/m14_sources.py": {
+      "sha256": "d283c744b8a160ad10d9b691c89f35ba9256c01ff448557c5f64acd9469adc79",
+      "bytes": 18126
+    },
+    "tests/test_m14_account.py": {
+      "sha256": "5cc291a9d373c8ad51002aa2c78a32aad59b2974272ca5e1e3d7e8583d485ed4",
+      "bytes": 2481
+    },
+    "tests/test_m14_targets.py": {
+      "sha256": "d09324c997c69a43c55e7163562c62f5ac394b5351d4bfde07b30adf972732dc",
+      "bytes": 5519
+    }
+  },
+  "excludes": [
+    "this self-referential manifest",
+    "private original data",
+    "full individual quote inputs",
+    "future Git commit metadata"
+  ],
+  "private_hash_bindings": [
+    "reports/m14_targets/STATIC_PROVENANCE.json",
+    "reports/m14_accounts/PROVENANCE.json",
+    "reports/m14_sources/ARTIFACTS.json"
+  ]
+}

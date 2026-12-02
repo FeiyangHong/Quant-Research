@@ -1,0 +1,624 @@
+{
+  "purpose": "STATIC_D_CLOSE_CASH_AFFORDABILITY_NOT_CONTINUOUS_PERFORMANCE",
+  "industry_constraint_applied": false,
+  "actual_fills": 0,
+  "summaries": [
+    {
+      "scope": "all",
+      "arm": "LOW",
+      "planned_months": 108,
+      "known_target_months": 80,
+      "unknown_target_months": 28,
+      "affordable_seats": {
+        "n": 80,
+        "mean": 28.85,
+        "median": 29.0,
+        "min": 24.0,
+        "max": 30.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 80,
+        "mean": 17401.305125000003,
+        "median": 16322.689999999999,
+        "min": 7023.17,
+        "max": 30932.31
+      },
+      "estimated_commission_cny": {
+        "n": 80,
+        "mean": 144.25,
+        "median": 145.0,
+        "min": 120.0,
+        "max": 150.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 80,
+        "mean": 0.10027139323525432,
+        "median": 0.1002611773224246,
+        "min": 0.100125786163522,
+        "max": 0.1004797441364605
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 80,
+        "mean": 0.10454604019560702,
+        "median": 0.10478141268851585,
+        "min": 0.0794280442804428,
+        "max": 0.1339032333100721
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 80,
+        "mean": 0.10405636309668047,
+        "median": 0.10460065985294426,
+        "min": 0.0794280442804428,
+        "max": 0.1317948841350434
+      },
+      "one_way_raw_target_turnover": {
+        "n": 73,
+        "mean": 0.32511415525114157,
+        "median": 0.3333333333333333,
+        "min": 0.1,
+        "max": 0.5333333333333333
+      },
+      "observed_cross_arm_overlap": {
+        "n": 80,
+        "mean": 6.5875,
+        "median": 6.0,
+        "min": 3.0,
+        "max": 10.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 80,
+        "mean": 0.033084749999999996,
+        "median": 0.033135,
+        "min": 0.03248,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 80,
+        "mean": 0.03542262799948599,
+        "median": 0.0351148241921351,
+        "min": 0.0334424430972361,
+        "max": 0.0425359911269698
+      }
+    },
+    {
+      "scope": "all",
+      "arm": "FULL",
+      "planned_months": 108,
+      "known_target_months": 80,
+      "unknown_target_months": 28,
+      "affordable_seats": {
+        "n": 80,
+        "mean": 26.9125,
+        "median": 27.0,
+        "min": 21.0,
+        "max": 29.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 80,
+        "mean": 24387.101749999998,
+        "median": 24555.865,
+        "min": 12363.26,
+        "max": 39518.78
+      },
+      "estimated_commission_cny": {
+        "n": 80,
+        "mean": 134.5625,
+        "median": 135.0,
+        "min": 105.0,
+        "max": 145.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 80,
+        "mean": 0.5001880180451119,
+        "median": 0.5001736749548047,
+        "min": 0.5001192748091603,
+        "max": 0.5002857142857143
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 80,
+        "mean": 0.4740818641242984,
+        "median": 0.46415868043432973,
+        "min": 0.3972238288027761,
+        "max": 0.5501568627450979
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 80,
+        "mean": 0.46012212299034944,
+        "median": 0.4582317650899007,
+        "min": 0.3686031317610265,
+        "max": 0.5297118404688126
+      },
+      "one_way_raw_target_turnover": {
+        "n": 73,
+        "mean": 0.0872146118721461,
+        "median": 0.0666666666666666,
+        "min": 0.0,
+        "max": 0.2666666666666666
+      },
+      "observed_cross_arm_overlap": {
+        "n": 80,
+        "mean": 6.5875,
+        "median": 6.0,
+        "min": 3.0,
+        "max": 10.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 80,
+        "mean": 0.033034375,
+        "median": 0.033104999999999996,
+        "min": 0.03192,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 80,
+        "mean": 0.03827823662149279,
+        "median": 0.0379707013740958,
+        "min": 0.0347329529197574,
+        "max": 0.0487916608155549
+      }
+    },
+    {
+      "scope": "development",
+      "arm": "LOW",
+      "planned_months": 72,
+      "known_target_months": 50,
+      "unknown_target_months": 22,
+      "affordable_seats": {
+        "n": 50,
+        "mean": 28.76,
+        "median": 29.0,
+        "min": 27.0,
+        "max": 30.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 50,
+        "mean": 18351.573000000004,
+        "median": 17359.86,
+        "min": 7023.17,
+        "max": 30676.63
+      },
+      "estimated_commission_cny": {
+        "n": 50,
+        "mean": 143.8,
+        "median": 145.0,
+        "min": 135.0,
+        "max": 150.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 50,
+        "mean": 0.1003125882207615,
+        "median": 0.1002968315453448,
+        "min": 0.1001470588235294,
+        "max": 0.1004797441364605
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 50,
+        "mean": 0.10645167559797641,
+        "median": 0.10679660192311399,
+        "min": 0.0794280442804428,
+        "max": 0.1339032333100721
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 50,
+        "mean": 0.10631938488431703,
+        "median": 0.10757863451725125,
+        "min": 0.0794280442804428,
+        "max": 0.1317948841350434
+      },
+      "one_way_raw_target_turnover": {
+        "n": 43,
+        "mean": 0.35193798449612407,
+        "median": 0.3666666666666666,
+        "min": 0.1666666666666666,
+        "max": 0.5333333333333333
+      },
+      "observed_cross_arm_overlap": {
+        "n": 50,
+        "mean": 6.88,
+        "median": 7.0,
+        "min": 3.0,
+        "max": 10.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 50,
+        "mean": 0.033082200000000006,
+        "median": 0.03312,
+        "min": 0.03248,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 50,
+        "mean": 0.035568996450213226,
+        "median": 0.0353665315359742,
+        "min": 0.0334424430972361,
+        "max": 0.0385855486490199
+      }
+    },
+    {
+      "scope": "development",
+      "arm": "FULL",
+      "planned_months": 72,
+      "known_target_months": 50,
+      "unknown_target_months": 22,
+      "affordable_seats": {
+        "n": 50,
+        "mean": 26.92,
+        "median": 27.0,
+        "min": 21.0,
+        "max": 29.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 50,
+        "mean": 24146.010799999996,
+        "median": 24644.99,
+        "min": 12363.26,
+        "max": 39518.78
+      },
+      "estimated_commission_cny": {
+        "n": 50,
+        "mean": 134.6,
+        "median": 135.0,
+        "min": 105.0,
+        "max": 145.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 50,
+        "mean": 0.5002184747639717,
+        "median": 0.5002298349540986,
+        "min": 0.5001470588235294,
+        "max": 0.5002857142857143
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 50,
+        "mean": 0.47515461233734063,
+        "median": 0.46800961520505224,
+        "min": 0.413630374895197,
+        "max": 0.5501568627450979
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 50,
+        "mean": 0.4614960322691502,
+        "median": 0.46061163955197765,
+        "min": 0.3764522697329022,
+        "max": 0.5297118404688126
+      },
+      "one_way_raw_target_turnover": {
+        "n": 43,
+        "mean": 0.12093023255813949,
+        "median": 0.1,
+        "min": 0.0333333333333333,
+        "max": 0.2666666666666666
+      },
+      "observed_cross_arm_overlap": {
+        "n": 50,
+        "mean": 6.88,
+        "median": 7.0,
+        "min": 3.0,
+        "max": 10.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 50,
+        "mean": 0.0330196,
+        "median": 0.03308,
+        "min": 0.03192,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 50,
+        "mean": 0.03825162994198227,
+        "median": 0.037922422977697046,
+        "min": 0.0347329529197574,
+        "max": 0.0487916608155549
+      }
+    },
+    {
+      "scope": "observed_validation",
+      "arm": "LOW",
+      "planned_months": 36,
+      "known_target_months": 30,
+      "unknown_target_months": 6,
+      "affordable_seats": {
+        "n": 30,
+        "mean": 29.0,
+        "median": 29.0,
+        "min": 24.0,
+        "max": 30.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 30,
+        "mean": 15817.525333333333,
+        "median": 15062.755000000001,
+        "min": 9376.11,
+        "max": 30932.31
+      },
+      "estimated_commission_cny": {
+        "n": 30,
+        "mean": 145.0,
+        "median": 145.0,
+        "min": 120.0,
+        "max": 150.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 30,
+        "mean": 0.10020273492607568,
+        "median": 0.1002009865247277,
+        "min": 0.100125786163522,
+        "max": 0.1002646280505733
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 30,
+        "mean": 0.101369981191658,
+        "median": 0.0997392909261421,
+        "min": 0.0817448751578742,
+        "max": 0.1312607475789664
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 30,
+        "mean": 0.10028466011728619,
+        "median": 0.09965737277729345,
+        "min": 0.0825435431511874,
+        "max": 0.1312607475789664
+      },
+      "one_way_raw_target_turnover": {
+        "n": 30,
+        "mean": 0.28666666666666657,
+        "median": 0.2833333333333333,
+        "min": 0.1,
+        "max": 0.4666666666666667
+      },
+      "observed_cross_arm_overlap": {
+        "n": 30,
+        "mean": 6.1,
+        "median": 6.0,
+        "min": 4.0,
+        "max": 9.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 30,
+        "mean": 0.033089,
+        "median": 0.033155000000000004,
+        "min": 0.03258,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 30,
+        "mean": 0.03517868058160727,
+        "median": 0.03493048746194565,
+        "min": 0.0336009756079099,
+        "max": 0.0425359911269698
+      }
+    },
+    {
+      "scope": "observed_validation",
+      "arm": "FULL",
+      "planned_months": 36,
+      "known_target_months": 30,
+      "unknown_target_months": 6,
+      "affordable_seats": {
+        "n": 30,
+        "mean": 26.9,
+        "median": 27.0,
+        "min": 25.0,
+        "max": 29.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 30,
+        "mean": 24788.919999999995,
+        "median": 24530.755,
+        "min": 16593.19,
+        "max": 32678.34
+      },
+      "estimated_commission_cny": {
+        "n": 30,
+        "mean": 134.5,
+        "median": 135.0,
+        "min": 125.0,
+        "max": 145.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 30,
+        "mean": 0.5001372568470122,
+        "median": 0.5001388318159425,
+        "min": 0.5001192748091603,
+        "max": 0.5001511487303507
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 30,
+        "mean": 0.47229395043589467,
+        "median": 0.46245627317098903,
+        "min": 0.3972238288027761,
+        "max": 0.5328308684110732
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 30,
+        "mean": 0.45783227419234795,
+        "median": 0.4554060802969482,
+        "min": 0.3686031317610265,
+        "max": 0.5265161459700708
+      },
+      "one_way_raw_target_turnover": {
+        "n": 30,
+        "mean": 0.038888888888888855,
+        "median": 0.0333333333333333,
+        "min": 0.0,
+        "max": 0.1
+      },
+      "observed_cross_arm_overlap": {
+        "n": 30,
+        "mean": 6.1,
+        "median": 6.0,
+        "min": 4.0,
+        "max": 9.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 30,
+        "mean": 0.033059,
+        "median": 0.03313,
+        "min": 0.03248,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 30,
+        "mean": 0.03832258108734367,
+        "median": 0.03807340996935945,
+        "min": 0.0353858884417572,
+        "max": 0.0416412290201737
+      }
+    },
+    {
+      "scope": "fixed_2022_2023",
+      "arm": "LOW",
+      "planned_months": 24,
+      "known_target_months": 24,
+      "unknown_target_months": 0,
+      "affordable_seats": {
+        "n": 24,
+        "mean": 29.291666666666668,
+        "median": 29.0,
+        "min": 28.0,
+        "max": 30.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 24,
+        "mean": 14991.97875,
+        "median": 14877.17,
+        "min": 9376.11,
+        "max": 19894.19
+      },
+      "estimated_commission_cny": {
+        "n": 24,
+        "mean": 146.45833333333334,
+        "median": 145.0,
+        "min": 140.0,
+        "max": 150.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 24,
+        "mean": 0.10020268157502361,
+        "median": 0.1002049797690879,
+        "min": 0.100125786163522,
+        "max": 0.1002646280505733
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 24,
+        "mean": 0.09794344300555335,
+        "median": 0.09895619102884655,
+        "min": 0.0817448751578742,
+        "max": 0.1146200520080901
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 24,
+        "mean": 0.09718430978124193,
+        "median": 0.09895619102884655,
+        "min": 0.0825435431511874,
+        "max": 0.1118970997020992
+      },
+      "one_way_raw_target_turnover": {
+        "n": 24,
+        "mean": 0.3,
+        "median": 0.3,
+        "min": 0.1666666666666666,
+        "max": 0.4666666666666667
+      },
+      "observed_cross_arm_overlap": {
+        "n": 24,
+        "mean": 6.125,
+        "median": 6.0,
+        "min": 4.0,
+        "max": 9.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 24,
+        "mean": 0.03307625,
+        "median": 0.033155000000000004,
+        "min": 0.03258,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 24,
+        "mean": 0.03475265004968922,
+        "median": 0.034888280734758956,
+        "min": 0.0336009756079099,
+        "max": 0.0363889083520536
+      }
+    },
+    {
+      "scope": "fixed_2022_2023",
+      "arm": "FULL",
+      "planned_months": 24,
+      "known_target_months": 24,
+      "unknown_target_months": 0,
+      "affordable_seats": {
+        "n": 24,
+        "mean": 26.666666666666668,
+        "median": 27.0,
+        "min": 25.0,
+        "max": 28.0
+      },
+      "cash_after_reservation_cny": {
+        "n": 24,
+        "mean": 25921.76125,
+        "median": 25856.754999999997,
+        "min": 18490.21,
+        "max": 32678.34
+      },
+      "estimated_commission_cny": {
+        "n": 24,
+        "mean": 133.33333333333334,
+        "median": 135.0,
+        "min": 125.0,
+        "max": 140.0
+      },
+      "mother_mean_full_pool_vol_percentile": {
+        "n": 24,
+        "mean": 0.5001404417943375,
+        "median": 0.5001419451249214,
+        "min": 0.500125786163522,
+        "max": 0.5001511487303507
+      },
+      "basket_mean_full_pool_vol_percentile": {
+        "n": 24,
+        "mean": 0.47596272754343016,
+        "median": 0.46722243945936937,
+        "min": 0.3972238288027761,
+        "max": 0.5328308684110732
+      },
+      "funded_mean_full_pool_vol_percentile": {
+        "n": 24,
+        "mean": 0.4575602223570385,
+        "median": 0.45460470868929415,
+        "min": 0.3686031317610265,
+        "max": 0.5265161459700708
+      },
+      "one_way_raw_target_turnover": {
+        "n": 24,
+        "mean": 0.04166666666666663,
+        "median": 0.0333333333333333,
+        "min": 0.0,
+        "max": 0.1
+      },
+      "observed_cross_arm_overlap": {
+        "n": 24,
+        "mean": 6.125,
+        "median": 6.0,
+        "min": 4.0,
+        "max": 9.0
+      },
+      "max_stock_weight_initial_cash": {
+        "n": 24,
+        "mean": 0.0330375,
+        "median": 0.033104999999999996,
+        "min": 0.03248,
+        "max": 0.03328
+      },
+      "stock_notional_hhi": {
+        "n": 24,
+        "mean": 0.0386913177140736,
+        "median": 0.0383627196118864,
+        "min": 0.0364659998217659,
+        "max": 0.0416412290201737
+      }
+    }
+  ],
+  "source_sha256": "df4f0481c2a1423595072dbe1b6ad336d8cdd1903128dc9125a7bddb5fc4729d"
+}
