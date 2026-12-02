@@ -1,0 +1,38 @@
+{
+  "revision": "ONE_BOUNDED_TRANSPORT_RECOVERY_NOT_NEW_PILOT",
+  "registered_at": "2026-12-02T05:33:54.538953+00:00",
+  "parent_receipt_sha256": "561de5d707ede57692177ea1c17896d3c3d21f0bcacf95085b19795e29a0052d",
+  "absolute_deadline": "2026-12-02T06:58:08.442336+00:00",
+  "gap_config_sha256": "dc553fa543de7681475c17994889a47a87491bf7146a0218cd47008b043050a5",
+  "gap_query_plan_sha256": "b154f17f7eea50a819f08287b4a22dec09b1e02deecdd8a2db0d3c65e3bc4c04",
+  "cumulative_limits": {
+    "source_attempts": 3704,
+    "saved_response_bytes": 2333242544
+  },
+  "max_combined_query_attempts": 2,
+  "max_workers": 1,
+  "resume_query_count": 257,
+  "prior_session_used": {
+    "connect": 1,
+    "saved_response_bytes": 1040915,
+    "send_msg": 6,
+    "source_attempts": 7
+  },
+  "prior_transport_failure_streak": 1,
+  "original_three_probe_status": "FAILED_PRESERVED",
+  "failed_query": "daily_2024-06-27",
+  "failure": "SOCKET_IDLE_TIMEOUT_WITH_PARTIAL_UNDECODED_RESPONSE",
+  "socket_payload_received_bytes": 131400,
+  "decoded_response_bytes": 0,
+  "error_code_10001001_observed": false,
+  "new_transport_diagnostic": "TWO_CONSECUTIVE_DISTINCT_FIXED_DATES_COMPLETE_ON_SAME_CONNECTION",
+  "scope": "Resume original pending date order, skip already successful dates; date retry counts cumulative across both archives; original isolated2017-01-26 untouched",
+  "authorization_basis": "User permits explicitly isolated local gaps and continuation of remaining fixed historical data; source timeout is not global proof of incapability",
+  "budget_reset": false,
+  "new_dates_allowed": 0,
+  "signals_or_statistics_changed": false,
+  "performance_results_read_before_registration": false,
+  "new_output": "F:/QuantTrade/Quant-Research/data/raw_m12/gap_repair_resume_v1",
+  "additional_budget_equivalents": 0,
+  "remaining_existing_equivalents": 505
+}

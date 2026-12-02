@@ -31,6 +31,7 @@ from quant_research.market_price_volume_partial import observations_for_code, Ma
 sha, load_json, write_json = original_runner.sha, original_runner.load_json, original_runner.write_json
 CODE_FILES = tuple(dict.fromkeys(original_runner.CODE_FILES + (
     "scripts/m12_continue_collect.py", "scripts/m12_continue_run.py", "scripts/m12_gap_collect.py",
+    "scripts/m12_gap_resume.py",
     "src/quant_research/market_price_volume_partial.py",
     "reports/m12_continuation/TRANSPORT_RECOVERY_REGISTRATION.json")))
 IMPORTED_HASHES = {name: sha(ROOT / name) for name in CODE_FILES}
@@ -114,7 +115,12 @@ def audit_gap_bundle(source, config_path, calendar_path, registration_path):
             or registration.get("holdout_open") is not False
             or registration.get("paper_live") is not False):
         raise ValueError("Gap repair must bind unchanged research and closed account/holdout gates")
-    checked = gap_collector.verify_archive(source / "SOURCE_RECEIPT.json")
+    candidate_receipt = load_json(source / "SOURCE_RECEIPT.json")
+    if candidate_receipt.get("collection_mode") == "M12_GAP_REPAIR_RESUME_V1":
+        import m12_gap_resume as resume_collector
+        checked = resume_collector.verify_archive(source / "SOURCE_RECEIPT.json")
+    else:
+        checked = gap_collector.verify_archive(source / "SOURCE_RECEIPT.json")
     receipt, entries = checked["state"], checked["queries"]
     if (not receipt.get("ended_at") or receipt.get("status") not in {"COMPLETE", "PARTIAL_SOURCE"}
             or receipt.get("inflight") != []):
@@ -123,14 +129,14 @@ def audit_gap_bundle(source, config_path, calendar_path, registration_path):
     if (reference["sha256"] != sha(registration_path)
             or load_json(source / reference["path"], sha(registration_path)) != registration):
         raise ValueError("Gap source registration differs from the authorized data revision")
-    parent = receipt["prior_receipt"]
+    parent = receipt.get("original_parent_receipt", receipt["prior_receipt"])
     if parent["sha256"] != registration["prior_receipt_sha256"]:
         raise ValueError("Gap source cannot substitute its parent archive")
     bundle = audit_bundle(Path(parent["path"]).parent, config_path, calendar_path)
     if checked["plan"] != bundle["registered_plan"]:
         raise ValueError("Gap repair cannot shrink the original date denominator")
     plan, coverage = partition_selection(bundle["registered_plan"], entries)
-    bundle.update(source=source, roots=bundle["roots"] | {source}, receipt=receipt,
+    bundle.update(source=source, roots=bundle["roots"] | {source} | set(checked.get("extra_roots", [])), receipt=receipt,
                   entries=entries, plan=plan, partition_coverage=coverage,
                   source_receipt_sha256=sha(source / "SOURCE_RECEIPT.json"),
                   artifact_index_sha256=receipt["artifact_index_sha256"],
@@ -139,6 +145,7 @@ def audit_gap_bundle(source, config_path, calendar_path, registration_path):
                       registration_sha256=sha(registration_path),
                       gap_query_plan_sha256=reference["query_plan_sha256"],
                       parent_source_receipt_sha256=parent["sha256"],
+                      transport_recovery=receipt.get("resume_registration"),
                       plan_sha256=sha(ROOT / "docs/M12_GAP_REPAIR_PLAN.md")))
     return bundle
 

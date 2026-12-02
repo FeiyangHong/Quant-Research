@@ -658,7 +658,8 @@ def run(config, receipt, slots, records, plan, sdk_path, worker_target=source_wo
             child.close()
             workers[slot] = (process, parent)
         while workers and time.monotonic() < deadline:
-            if time.monotonic() >= deadline - min(65, effective_wall / 2):
+            if (time.monotonic() >= deadline - min(65, effective_wall / 2)
+                    and not receipt.state.get("stop_reason")):
                 receipt.state["stop_reason"] = "WALL_CLOCK_RESERVE_FOR_INFLIGHT"
                 receipt.save()
             ready = wait([pipe for _, pipe in workers.values()], timeout=0.25)

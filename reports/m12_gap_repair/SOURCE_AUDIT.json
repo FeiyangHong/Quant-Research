@@ -1,0 +1,16 @@
+{
+  "status": "PASS_FROZEN_PARTIAL_SOURCE_AUDIT",
+  "receipt_sha256": "561de5d707ede57692177ea1c17896d3c3d21f0bcacf95085b19795e29a0052d",
+  "registered_partitions": 2539,
+  "fixed_repair_partitions": 259,
+  "new_successes": 2,
+  "source_stop": "FIXED_STABILITY_CHECK_FAILED",
+  "session_used": {
+    "connect": 1,
+    "saved_response_bytes": 1040915,
+    "send_msg": 6,
+    "source_attempts": 7
+  },
+  "real_accounts": 0,
+  "source_requests_during_audit": 0
+}
